@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>操作系统 · 期中复习题库</title>
+<style>
+:root{
+  --paper:#F2EDE0; --paper2:#FBF7EC; --paper3:#FFFDF7;
+  --ink:#191710; --ink2:#4B4536; --ink3:#7C7462;
+  --line:rgba(25,23,16,.13); --line2:rgba(25,23,16,.3);
+  --red:#BE3527; --red2:rgba(190,53,39,.085);
+  --green:#2A6749; --green2:rgba(42,103,73,.09);
+  --serif:"Source Han Serif SC","Noto Serif CJK SC","Songti SC","SimSun","STSong",serif;
+  --mono:"Cascadia Mono","Consolas","Courier New",monospace;
+  --ease:cubic-bezier(.22,.68,.24,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);
+  font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(60% 45% at 88% -6%,rgba(190,53,39,.055),transparent 70%),
+    radial-gradient(52% 40% at 4% 2%,rgba(42,103,73,.05),transparent 72%),
+    repeating-linear-gradient(90deg,rgba(25,23,16,.017) 0 1px,transparent 1px 4px);
+  background-attachment:fixed;
+}
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:9;
+  background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(60,48,30,.13) 100%);
+}
+b,strong{font-weight:700}
+
+/* ── 卷头 ───────────────────────────────── */
+.head{
+  position:sticky;top:0;z-index:8;
+  background:linear-gradient(180deg,rgba(242,237,224,.97),rgba(242,237,224,.9));
+  backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line2);
+}
+.head::after{content:'';display:block;height:3px;background:
+  repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 5px);opacity:.22}
+.head__in{
+  max-width:1520px;margin:0 auto;padding:16px clamp(16px,3vw,48px) 12px;
+  display:flex;align-items:flex-end;gap:clamp(14px,3vw,44px);flex-wrap:wrap;
+}
+.head__k{
+  margin:0 0 2px;font-family:var(--mono);font-size:10px;letter-spacing:.26em;
+  text-transform:uppercase;color:var(--ink3);
+}
+.head h1{
+  margin:0;font-size:clamp(24px,2.6vw,34px);font-weight:700;letter-spacing:.05em;line-height:1.2;
+}
+.head__sub{margin:5px 0 0;font-size:12.5px;color:var(--ink2);letter-spacing:.02em}
+.head__sub i{font-style:normal;color:var(--red);font-weight:700}
+.head__r{margin-left:auto;display:flex;align-items:center;gap:clamp(12px,2vw,26px);flex-wrap:wrap}
+.score{display:flex;align-items:baseline;gap:2px;font-family:var(--mono)}
+.score span{font-size:22px;font-weight:700;letter-spacing:.02em}
+.score i{font-style:normal;font-size:12px;color:var(--ink3);margin:0 2px}
+.score em{font-style:normal;font-family:var(--serif);font-size:11px;color:var(--ink3);margin-left:7px;letter-spacing:.14em}
+.chips{display:flex;gap:6px}
+.chip{
+  font-family:var(--serif);font-size:12px;letter-spacing:.03em;color:var(--ink2);
+  background:transparent;border:1px solid var(--line2);border-radius:2px;
+  padding:5px 11px;cursor:pointer;transition:all .3s var(--ease);
+}
+.chip:hover{background:rgba(25,23,16,.045)}
+.chip.is-on{background:var(--ink);border-color:var(--ink);color:var(--paper2)}
+.chip b{font-family:var(--mono);font-weight:700;margin-left:4px;opacity:.75}
+
+/* ── 卷面 ───────────────────────────────── */
+.wrap{
+  max-width:1520px;margin:0 auto;padding:26px clamp(16px,3vw,48px) 96px;
+  display:grid;grid-template-columns:246px minmax(0,1fr);gap:clamp(18px,3vw,54px);align-items:start;
+}
+.toc{
+  position:sticky;top:118px;max-height:calc(100vh - 150px);overflow:auto;
+  border-right:1px dashed var(--line2);padding-right:14px;
+}
+.toc::-webkit-scrollbar{width:5px}
+.toc::-webkit-scrollbar-thumb{background:var(--line2);border-radius:3px}
+.toc__t{
+  margin:0 0 10px;font-family:var(--mono);font-size:10px;letter-spacing:.3em;
+  color:var(--ink3);text-transform:uppercase;
+}
+.toc__ch{
+  margin:16px 0 6px;font-size:11.5px;letter-spacing:.1em;color:var(--ink3);
+  padding-bottom:4px;border-bottom:1px solid var(--line);
+}
+.toc__i{
+  display:flex;align-items:baseline;gap:7px;padding:4px 6px 4px 8px;margin-left:-8px;
+  color:var(--ink2);text-decoration:none;font-size:12.5px;line-height:1.45;
+  border-left:2px solid transparent;transition:all .26s var(--ease);
+}
+.toc__i:hover{color:var(--ink);background:rgba(25,23,16,.04)}
+.toc__i.is-on{color:var(--ink);border-left-color:var(--red);background:rgba(190,53,39,.05)}
+.toc__id{font-family:var(--mono);font-size:10.5px;color:var(--ink3);flex:0 0 auto;min-width:34px}
+.toc__nm{flex:1 1 auto}
+.toc__bd{font-family:var(--mono);font-size:10px;color:var(--ink3);flex:0 0 auto}
+.toc__i.is-todo .toc__nm{color:var(--ink3)}
+.toc__i.is-todo .toc__bd{color:var(--red);letter-spacing:.06em}
+
+.main{min-width:0}
+
+/* 章 */
+.ch{
+  display:flex;align-items:baseline;gap:14px;margin:0 0 18px;padding-bottom:9px;
+  border-bottom:2px solid var(--ink);
+}
+.ch:not(:first-child){margin-top:52px}
+.ch__n{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--red);font-weight:700}
+.ch h2{margin:0;font-size:20px;font-weight:700;letter-spacing:.06em}
+.ch__m{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--ink3);letter-spacing:.06em}
+
+/* 节 */
+.sec{scroll-margin-top:128px;margin-bottom:26px}
+.sec__hd{display:flex;align-items:baseline;gap:10px;margin-bottom:11px}
+.sec__id{
+  font-family:var(--mono);font-size:11px;font-weight:700;color:var(--paper2);
+  background:var(--ink);padding:1px 6px;border-radius:2px;letter-spacing:.04em;
+}
+.sec h3{margin:0;font-size:15.5px;font-weight:700;letter-spacing:.03em}
+.sec__ct{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:var(--ink3);letter-spacing:.06em}
+.sec__ct b{color:var(--red);font-weight:700}
+
+/* 题卡 */
+.q{
+  position:relative;background:var(--paper3);border:1px solid var(--line);
+  border-radius:3px;padding:15px 17px 13px;margin-bottom:11px;
+  transition:box-shadow .34s var(--ease),transform .34s var(--ease),border-color .34s var(--ease);
+}
+.q:hover{box-shadow:0 12px 26px -20px rgba(25,23,16,.75);border-color:var(--line2)}
+.q__hd{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.q__no{
+  font-family:var(--mono);font-size:11px;font-weight:700;color:var(--red);
+  letter-spacing:.04em;min-width:22px;
+}
+.q__src{
+  font-family:var(--mono);font-size:9.5px;color:var(--ink3);letter-spacing:.08em;
+  border:1px solid var(--line);border-radius:2px;padding:1px 5px;
+}
+.q__peek{
+  margin-left:auto;background:none;border:none;border-bottom:1px dotted var(--ink3);
+  font-family:var(--serif);font-size:11px;color:var(--ink3);cursor:pointer;padding:0 0 1px;
+  transition:color .25s;
+}
+.q__peek:hover{color:var(--red);border-bottom-color:var(--red)}
+.q__stem{margin:0 0 11px;font-size:15px;line-height:1.72;letter-spacing:.01em}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.opt{
+  display:flex;align-items:flex-start;gap:10px;padding:7px 12px;cursor:pointer;
+  border:1px solid var(--line);border-radius:2px;background:rgba(255,255,255,.5);
+  transition:all .28s var(--ease);
+}
+.opt:hover{border-color:var(--line2);background:#fff;transform:translateX(2px)}
+.opt b{
+  font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--ink3);
+  flex:0 0 15px;line-height:1.75;
+}
+.opt span{flex:1 1 auto;font-size:14px;line-height:1.7;color:var(--ink2)}
+.opt .mk{
+  flex:0 0 16px;font-family:var(--mono);font-size:13px;font-weight:700;
+  text-align:center;opacity:0;transform:scale(.5);transition:all .3s var(--ease);line-height:1.6;
+}
+.opt.is-ok{border-color:var(--green);background:var(--green2)}
+.opt.is-ok b,.opt.is-ok span{color:var(--green)}
+.opt.is-ok .mk{opacity:1;transform:none;color:var(--green)}
+.opt.is-ok .mk::after{content:'✓'}
+.opt.is-no{border-color:var(--red);background:var(--red2)}
+.opt.is-no b,.opt.is-no span{color:var(--red)}
+.opt.is-no .mk{opacity:1;transform:none;color:var(--red)}
+.opt.is-no .mk::after{content:'✗'}
+.q.is-locked .opt{cursor:default}
+.q.is-locked .opt:not(.is-ok):not(.is-no){opacity:.55}
+.q.is-locked .opt:hover{transform:none;background:rgba(255,255,255,.5);border-color:var(--line)}
+.exp{
+  display:none;margin-top:11px;padding:11px 13px;border-left:2px solid var(--red);
+  background:linear-gradient(90deg,var(--red2),rgba(190,53,39,.02));
+}
+.exp.is-on{display:block;animation:unfold .46s var(--ease) both}
+@keyframes unfold{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.exp__k{
+  font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--red);
+  margin-bottom:5px;text-transform:uppercase;
+}
+.exp__k b{font-size:12px;letter-spacing:.04em}
+.exp p{margin:0;font-size:13.5px;line-height:1.78;color:var(--ink2);text-align:justify}
+
+/* 待写 */
+.sec.is-todo .sec__hd h3{color:var(--ink3)}
+.todo{
+  position:relative;border:1px dashed var(--line2);border-radius:3px;
+  padding:20px 18px;background:
+    repeating-linear-gradient(-45deg,rgba(25,23,16,.022) 0 8px,transparent 8px 16px);
+  display:flex;align-items:center;gap:16px;
+}
+.todo p{margin:0;font-size:13px;color:var(--ink3);line-height:1.75;max-width:60ch}
+.todo code{
+  font-family:var(--mono);font-size:11.5px;color:var(--ink2);background:rgba(25,23,16,.05);
+  padding:1px 5px;border-radius:2px;
+}
+.stamp{
+  flex:0 0 auto;font-family:var(--serif);font-size:15px;font-weight:700;letter-spacing:.24em;
+  color:rgba(190,53,39,.72);border:2px solid rgba(190,53,39,.5);border-radius:2px;
+  padding:5px 8px 5px 12px;transform:rotate(-7deg);text-indent:.24em;
+  box-shadow:inset 0 0 0 1px rgba(190,53,39,.16);
+}
+
+/* 附加题型 */
+.extra{
+  margin-top:56px;padding-top:20px;border-top:2px solid var(--ink);
+}
+.extra__hd{display:flex;align-items:baseline;gap:12px;margin-bottom:14px}
+.extra__hd h2{margin:0;font-size:19px;letter-spacing:.06em}
+.extra__hd span{font-family:var(--mono);font-size:10.5px;color:var(--ink3);letter-spacing:.08em}
+.extra .todo{margin-bottom:10px}
+
+/* 过滤 */
+body[data-f="has"] .sec.is-todo{display:none}
+body[data-f="todo"] .sec:not(.is-todo){display:none}
+body[data-f="todo"] .ch{display:none}
+body[data-f="todo"] .ch.is-first{display:flex}
+
+/* 入场 */
+body:not(.no-anim) .head__in{animation:rise .8s var(--ease) both}
+body:not(.no-anim) .toc{animation:rise .8s .08s var(--ease) both}
+body:not(.no-anim) .main>*{animation:rise .7s var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+@media (max-width:1080px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:0}
+  .toc{position:static;max-height:none;border-right:none;border-bottom:1px dashed var(--line2);
+       padding:0 0 12px;margin-bottom:22px;display:flex;gap:6px;overflow-x:auto;white-space:nowrap}
+  .toc__t,.toc__ch{display:none}
+  .toc__i{border-left:none;border-bottom:2px solid transparent;padding:5px 9px;margin:0}
+  .toc__i.is-on{border-left:none;border-bottom-color:var(--red)}
+  .toc__nm{max-width:110px;overflow:hidden;text-overflow:ellipsis}
+}
+@media (max-width:640px){
+  .head__r{width:100%;margin-left:0}
+  .score{margin-right:auto}
+  .q{padding:13px 13px 11px}
+  .q__stem{font-size:14.5px}
+  .todo{flex-direction:column;align-items:flex-start;gap:12px}
+}
+</style>
+</head>
+<body class="no-anim" data-f="all">
+
+<header class="head">
+  <div class="head__in">
+    <div class="head__l">
+      <p class="head__k">Operating Systems · Midterm Review</p>
+      <h1>期中复习题库</h1>
+      <p class="head__sub">源卷 <i>4 章</i> · 选择题 <i>67 题</i> · 按课程小节归位，无题小节一律标注「待写」</p>
+    </div>
+    <div class="head__r">
+      <div class="score"><span id="done">0</span><i>/</i><span id="total">67</span><em>已作答</em></div>
+      <div class="chips" id="chips">
+        <button class="chip is-on" data-f="all">全部</button>
+        <button class="chip" data-f="has">有题</button>
+        <button class="chip" data-f="todo">待写</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="toc" id="toc"></nav>
+  <main class="main" id="main"></main>
+</div>
+
+<script>
+var D = /*DATA*/{"questions":[{"ch":1,"chName":"操作系统引论","no":1,"stem":"操作系统的基本定义是什么？","options":["管理系统硬件资源的软件","管理系统硬件和软件资源的软件","提供网络服务的软件","提供数据库服务的软件"],"ans":1,"explain":"操作系统是管理和控制计算机硬件与软件资源的计算机程序，是直接运行在“裸机”上的最基本的系统软件，任何其他软件都必须在操作系统的支持下才能运行。","lesson":"1.1","i":1},{"ch":1,"chName":"操作系统引论","no":2,"stem":"操作系统产生的根本原因是什么？","options":["计算机技术发展的需要","应用程序需要方便地使用计算机资源","提高计算机资源利用率","便于对计算机进行管理"],"ans":1,"explain":"操作系统产生的根本原因是应用程序需要方便地使用计算机资源，提高计算机资源利用率和便于对计算机进行管理都是操作系统发展的推动力，但不是根本原因。","lesson":"1.1","i":2},{"ch":1,"chName":"操作系统引论","no":3,"stem":"下列哪项不是操作系统的基本功能？","options":["处理机管理","存储器管理","文本编辑","设备管理"],"ans":2,"explain":"操作系统的基本功能包括处理机管理、存储器管理、设备管理和文件管理等，文本编辑是应用软件的功能，不属于操作系统的基本功能。","lesson":"1.1","i":3},{"ch":1,"chName":"操作系统引论","no":4,"stem":"以下哪项不是操作系统的类型？","options":["批处理系统","实时系统","分布式系统","杀毒软件"],"ans":3,"explain":"杀毒软件是一种应用程序，用于检测和消除计算机病毒，不属于操作系统的类型。常见的操作系统类型包括批处理系统、实时系统、分布式系统等。","lesson":"1.2","i":4},{"ch":1,"chName":"操作系统引论","no":5,"stem":"操作系统的体系结构通常不包括以下哪个部分？","options":["内核","应用程序接口","用户界面","浏览器"],"ans":3,"explain":"操作系统的体系结构通常包括内核、应用程序接口和用户界面等部分，浏览器是一种用户用于访问互联网资源的应用程序，不属于操作系统的体系结构。","lesson":"1.4","i":5},{"ch":1,"chName":"操作系统引论","no":6,"stem":"以下哪项不是操作系统的资源管理功能？","options":["进程管理","文件管理","打印机管理","应用程序开发"],"ans":3,"explain":"操作系统的资源管理功能包括处理器管理（进程管理）、存储器管理、设备管理和文件管理等。应用程序开发是程序员使用开发工具进行的活动，不属于操作系统的资源管理功能。","lesson":"1.1","i":6},{"ch":1,"chName":"操作系统引论","no":7,"stem":"哪种操作系统类型通常用于实时控制应用？","options":["批处理系统","实时系统","分布式系统","网络操作系统"],"ans":1,"explain":"实时系统能够实时响应外部事件的请求，在规定的时间内完成对该事件的处理，并控制所有实时任务协调一致地运行。因此，实时系统通常用于实时控制应用。","lesson":"1.2","i":7},{"ch":1,"chName":"操作系统引论","no":8,"stem":"分布式操作系统的特点是什么？","options":["集中控制","资源共享","单一物理地址空间","无网络通信"],"ans":1,"explain":"分布式操作系统具有统一的网络操作系统管理核心和提供了高度内聚和高度透明的网络用户接口和应用程序接口，网络中的共享资源可被网络中诸多作业和用户共同享用，这是分布式操作系统最重要的特征。","lesson":"1.2","i":8},{"ch":1,"chName":"操作系统引论","no":9,"stem":"以下哪项不是操作系统的用户界面？","options":["命令行界面","图形用户界面","网络接口","触摸屏界面"],"ans":2,"explain":"操作系统的用户界面包括命令行界面、图形用户界面等，触摸屏界面是图形用户界面的一种形式。网络接口是操作系统与外部网络进行通信的接口，不是操作系统的用户界面。","lesson":"1.4","i":9},{"ch":1,"chName":"操作系统引论","no":10,"stem":"哪种类型的操作系统最适合于个人计算机（PC）使用？","options":["批处理系统","实时系统","分布式系统","单用户多任务操作系统"],"ans":3,"explain":"单用户多任务操作系统允许用户同时运行多个任务，如Windows和MacOS，它们最适合个人计算机使用。","lesson":"1.2","i":10},{"ch":1,"chName":"操作系统引论","no":11,"stem":"在操作系统中，哪个功能用于实现内存的分配与回收？","options":["进程管理","存储器管理","设备管理","文件管理"],"ans":1,"explain":"存储器管理功能主要负责内存的分配与回收、内存的保护和内存的扩充等。","lesson":"1.1","i":11},{"ch":1,"chName":"操作系统引论","no":12,"stem":"哪种技术使得操作系统能够并发地执行多个程序？","options":["多道程序设计","虚拟化","进程调度","管道"],"ans":0,"explain":"多道程序设计技术允许多个程序同时进入内存并运行，从而实现了并发执行。","lesson":"1.2","i":12},{"ch":1,"chName":"操作系统引论","no":13,"stem":"在操作系统中，哪个功能用于管理计算机系统中的文件和目录？","options":["进程管理","存储器管理","文件管理","设备管理"],"ans":2,"explain":"文件管理功能主要负责文件的存储、检索、更新和保护，以及目录的创建、检索和维护等。","lesson":"1.1","i":13},{"ch":1,"chName":"操作系统引论","no":14,"stem":"在操作系统中，哪个功能负责确保每个进程都能公平地获得CPU时间？","options":["进程调度","存储器管理","同步与互斥","虚拟内存"],"ans":0,"explain":"进程调度功能负责决定哪个进程应该运行，何时运行，以及运行多长时间，从而确保每个进程都能公平地获得CPU时间。","lesson":"1.1","i":14},{"ch":1,"chName":"操作系统引论","no":15,"stem":"哪个术语描述了操作系统中用于保护用户数据不被非法访问的机制？","options":["访问控制","进程同步","虚拟内存","并发控制"],"ans":0,"explain":"访问控制是一种安全机制，用于限制对系统资源的访问，以防止未经授权的访问和数据泄露。","lesson":"1.3","i":15},{"ch":1,"chName":"操作系统引论","no":16,"stem":"哪种类型的操作系统支持网络中的多个计算机共享数据和资源？","options":["分布式系统","实时系统","嵌入式系统","网络操作系统"],"ans":3,"explain":"网络操作系统是一种能代替操作系统的软件程序，是网络的心脏和灵魂，是向网络计算机提供服务的特殊的操作系统。","lesson":"1.2","i":16},{"ch":2,"chName":"进程与线程","no":1,"stem":"进程的基本状态不包括以下哪项？","options":["就绪状态","阻塞状态","等待状态","运行状态"],"ans":2,"explain":"进程的基本状态包括就绪状态（Ready）、阻塞状态（Blocked）和运行状态（Running）。等待状态通常被视为阻塞状态的一种特例。","lesson":"2.1.2","i":17},{"ch":2,"chName":"进程与线程","no":2,"stem":"进程控制块（PCB）是描述系统进程状态的重要数据结构，它通常不包含以下哪项信息？","options":["进程标识符","进程当前状态","进程优先级","进程执行的程序代码"],"ans":3,"explain":"进程控制块（PCB）包含了描述系统进程状态的重要信息，如进程标识符、进程当前状态、进程优先级等，但不包含进程执行的程序代码。程序代码是进程执行的内容，存储在内存的其他区域。","lesson":"2.1.1","i":18},{"ch":2,"chName":"进程与线程","no":3,"stem":"进程控制中，原语是指什么？","options":["进程的代码段","进程的数据段","不可分割的操作","进程控制块的集合"],"ans":2,"explain":"在进程控制中，原语是指不可分割的操作，即原语的执行是原子的，在执行过程中不允许被中断。","lesson":"2.1.3","i":19},{"ch":2,"chName":"进程与线程","no":4,"stem":"进程创建原语的主要任务是什么？","options":["为新进程分配内存空间","为新进程分配CPU时间","为新进程建立PCB并插入就绪队列","将新进程加入运行队列"],"ans":2,"explain":"进程创建原语的主要任务是为新进程建立进程控制块（PCB），并为其分配唯一的标识符，然后将PCB插入到就绪队列中等待调度执行。","lesson":"2.1.3","i":20},{"ch":2,"chName":"进程与线程","no":5,"stem":"下列关于线程的说法，不正确的是？","options":["线程是进程的一个执行单元","线程共享进程的资源","线程是系统分配资源的基本单位","线程有自己的栈和寄存器状态"],"ans":2,"explain":"线程是进程的一个执行单元，它共享进程的资源，但有自己的栈和寄存器状态。系统分配资源的基本单位是进程，而不是线程。","lesson":"2.1.5","i":21},{"ch":2,"chName":"进程与线程","no":6,"stem":"线程和进程的主要区别是什么？","options":["线程是资源的拥有者，进程不是","进程是资源的拥有者，线程不是","线程和进程都是资源的拥有者","线程和进程都不拥有资源"],"ans":1,"explain":"进程是系统分配资源的基本单位，它拥有独立的内存空间和系统资源；而线程是进程的一个执行单元，它共享进程的资源，但不拥有独立的内存空间。","lesson":"2.1.5","i":22},{"ch":2,"chName":"进程与线程","no":7,"stem":"线程的创建和撤销开销通常比进程小，主要是因为什么？","options":["线程不拥有独立的内存空间","线程的切换速度更快","线程不需要系统调用","线程的执行速度更快"],"ans":0,"explain":"线程的创建和撤销开销通常比进程小，主要是因为线程共享进程的内存空间和其他资源，不需要为每个线程分配独立的内存空间。","lesson":"2.1.5","i":23},{"ch":2,"chName":"进程与线程","no":8,"stem":"在多线程操作系统中，线程调度算法的设计目标是什么？","options":["最大化CPU利用率","最小化线程切换开销","最大化线程响应时间","以上都是"],"ans":3,"explain":"在多线程操作系统中，线程调度算法的设计目标通常是多方面的，包括最大化CPU利用率、最小化线程切换开销和最大化线程响应时间等。这些目标有助于提高系统的整体性能和用户体验。","lesson":"2.1.5","i":24},{"ch":2,"chName":"进程与线程","no":9,"stem":"在进程管理中，下列哪个操作不会引起进程状态的变化？","options":["进程创建","进程等待I/O操作","进程执行一个计算任务","进程终止"],"ans":2,"explain":"进程执行一个计算任务时，其状态通常保持为运行状态，直到该计算任务完成或发生某种事件（如等待I/O操作）导致状态改变。进程创建时状态从无变为就绪或运行状态，进程等待I/O操作时状态变为阻塞状态，进程终止时状态变为结束状态。","lesson":"2.1.2","i":25},{"ch":2,"chName":"进程与线程","no":10,"stem":"在进程控制中，挂起（Suspend）操作通常用于什么目的？","options":["终止进程的执行","暂停进程的执行并保存其状态","立即恢复进程的执行","永久删除进程"],"ans":1,"explain":"挂起操作用于暂停进程的执行并保存其状态，以便在将来某个时刻可以恢复该进程的执行。这通常用于实现进程的优先级调度、资源分配、用户请求等。","lesson":"2.1.2","i":26},{"ch":2,"chName":"进程与线程","no":11,"stem":"下列关于线程的说法中，正确的是？","options":["线程是资源分配的基本单位","线程之间不能共享进程的资源","线程的创建和撤销开销比进程小","线程的执行是独立的，互不影响"],"ans":2,"explain":"线程是进程的执行单元，不是资源分配的基本单位（资源分配的基本单位是进程）。线程之间可以共享进程的资源。线程的执行不是完全独立的，它们共享进程的地址空间和其他资源，因此线程之间可能存在相互影响。线程的创建和撤销开销通常比进程小。","lesson":"2.1.5","i":27},{"ch":2,"chName":"进程与线程","no":12,"stem":"在多线程编程中，为了避免竞态条件（Race Condition），通常采取什么措施？","options":["增加线程的数量","使用互斥锁（Mutex）","减少共享资源的访问","提高处理器的速度"],"ans":1,"explain":"竞态条件是指两个或多个线程在访问共享资源时，由于执行顺序的不确定性而导致程序出现不可预测的结果。为了避免竞态条件，通常采取互斥锁等同步机制来确保同一时间只有一个线程可以访问共享资源。","lesson":"2.3.2","i":28},{"ch":2,"chName":"进程与线程","no":13,"stem":"下列哪个选项不是线程的状态？","options":["新建（New）","就绪（Ready）","运行（Running）","空闲（Idle）"],"ans":3,"explain":"线程的状态通常包括新建、就绪、运行、阻塞和死亡等。空闲不是线程的状态之一。空闲通常用于描述系统资源（如CPU）的状态，而不是线程的状态。","lesson":"2.1.5","i":29},{"ch":2,"chName":"进程与线程","no":14,"stem":"下列哪个选项不是线程同步的常用机制？","options":["互斥锁（Mutex）","条件变量（Condition Variable）","信号量（Semaphore）","虚拟内存（Virtual Memory）"],"ans":3,"explain":"虚拟内存是操作系统管理内存的一种方式，它允许程序使用的内存空间超过物理内存的实际大小，通过磁盘空间来扩展内存。但虚拟内存并不是线程同步的常用机制。线程同步的常用机制包括互斥锁、条件变量和信号量等，它们用于协调多个线程对共享资源的访问，以避免数据不一致和竞态条件等问题。","lesson":"2.3.1","i":30},{"ch":3,"chName":"进程同步与通信","no":1,"stem":"进程同步与互斥的主要目的是什么？","options":["提高CPU利用率","实现进程间的数据共享","避免对共享资源的竞争条件","简化进程管理"],"ans":2,"explain":"进程同步与互斥的主要目的是协调多个进程对共享资源的访问，以避免出现数据不一致或竞争条件。","lesson":"2.3.1","i":31},{"ch":3,"chName":"进程同步与通信","no":2,"stem":"下列哪个问题属于经典进程同步与互斥问题？","options":["哲学家就餐问题","银行家算法","进程调度算法","死锁避免"],"ans":0,"explain":"哲学家就餐问题是经典的进程同步与互斥问题之一，涉及多个哲学家（进程）对有限资源的竞争和同步。","lesson":"2.3.7","i":32},{"ch":3,"chName":"进程同步与通信","no":3,"stem":"AND信号量主要用于解决什么问题？","options":["进程间的通信","死锁的预防","饥饿问题","进程间的同步与互斥"],"ans":1,"explain":"AND信号量是一种特殊的信号量，其操作需要同时满足多个条件，常用于死锁的预防。","lesson":"2.3.3","i":33},{"ch":3,"chName":"进程同步与通信","no":4,"stem":"管程（Monitor）是一种什么机制？","options":["进程调度机制","进程同步与互斥机制","进程通信机制","虚拟内存管理机制"],"ans":1,"explain":"管程是一种高级同步原语，用于解决进程同步与互斥问题，它封装了共享数据和在该数据上操作的一组过程。","lesson":"2.3.8","i":34},{"ch":3,"chName":"进程同步与通信","no":5,"stem":"下列哪个不是进程通信的方式？","options":["管道（Pipe）","消息队列（Message Queue）","信号（Signal）","虚拟内存（Virtual Memory）"],"ans":3,"explain":"虚拟内存是操作系统管理内存的方式，不是进程通信的方式。常见的进程通信方式包括管道、消息队列、信号、共享内存等。","lesson":"2.1.4","i":35},{"ch":3,"chName":"进程同步与通信","no":6,"stem":"在生产者-消费者问题中，如果缓冲区已满，生产者应执行什么操作？","options":["等待（Wait）","发送（Send）","接收（Receive）","忽略（Ignore）"],"ans":0,"explain":"在生产者-消费者问题中，如果缓冲区已满，生产者应等待缓冲区中有空闲位置后再进行生产操作。","lesson":"2.3.5","i":36},{"ch":3,"chName":"进程同步与通信","no":7,"stem":"下列哪个不是解决死锁的方法？","options":["预防死锁","避免死锁","检测死锁","消除死锁"],"ans":3,"explain":"“消除死锁”并不是解决死锁的标准方法。我们通常说预防死锁、避免死锁、检测死锁和恢复死锁（而非消除）。","lesson":"2.4.1","i":37},{"ch":3,"chName":"进程同步与通信","no":8,"stem":"在信号量机制中，信号量的值表示什么？","options":["可用资源的数量","等待资源的进程数","已分配资源的进程数","进程优先级"],"ans":0,"explain":"在信号量机制中，信号量的值通常表示系统中某种资源的数量。当信号量的值大于0时，表示有可用资源；当信号量的值等于0时，表示没有可用资源，进程需要等待。","lesson":"2.3.3","i":38},{"ch":3,"chName":"进程同步与通信","no":9,"stem":"在读者-写者问题中，多个读者可以同时访问共享资源吗？","options":["可以","不可以","取决于写者的状态","取决于读者的数量"],"ans":0,"explain":"在读者-写者问题中，允许多个读者同时访问共享资源，但写者在访问共享资源时必须是独占的，即不允许其他读者或写者同时访问。","lesson":"2.3.6","i":39},{"ch":3,"chName":"进程同步与通信","no":10,"stem":"在信号量机制中，当信号量的值小于0时，它通常表示什么？","options":["可用资源的数量","等待资源的进程数","空闲资源的数量","已分配资源的进程数"],"ans":1,"explain":"在信号量机制中，当信号量的值小于0时，它通常表示正在等待该资源的进程数（或称为阻塞队列中的进程数）。","lesson":"2.3.3","i":40},{"ch":3,"chName":"进程同步与通信","no":11,"stem":"下列关于读者-写者问题的描述中，正确的是？","options":["读者进程之间不需要同步","写者进程之间不需要同步","读者进程与写者进程之间不需要互斥","读者进程与写者进程之间需要互斥"],"ans":3,"explain":"在读者-写者问题中，读者进程与写者进程之间需要互斥，以确保写者进程在写数据时不会被读者进程打断，导致数据不一致。读者进程之间通常不需要同步，但写者进程之间通常需要同步。","lesson":"2.3.6","i":41},{"ch":3,"chName":"进程同步与通信","no":12,"stem":"在使用信号量解决进程同步与互斥问题时，下列哪种情况最有可能导致死锁？","options":["等待（wait）操作发生在信号量减1之前","信号量初值设置不合理","释放（signal）操作发生在等待（wait）操作之前","进程调度顺序不合理"],"ans":1,"explain":"信号量初值设置不合理最有可能导致死锁。例如，如果信号量的初值小于0，且没有相应的释放操作，那么等待该资源的进程将会永远等待，导致死锁。","lesson":"2.3.3","i":42},{"ch":3,"chName":"进程同步与通信","no":13,"stem":"管程中的条件变量（Condition Variable）主要用于什么？","options":["实现进程间的通信","同步管程内的进程","管理共享资源","实现死锁检测"],"ans":1,"explain":"管程中的条件变量主要用于同步管程内的进程。当某个进程需要等待某个条件成立时，它可以等待在某个条件变量上；当该条件成立时，其他进程可以通过信号量操作来唤醒等待在该条件变量上的进程。","lesson":"2.3.8","i":43},{"ch":3,"chName":"进程同步与通信","no":14,"stem":"在生产者-消费者问题中，如果缓冲区为空，消费者应执行什么操作？","options":["生产（Produce）","等待（Wait）","消费（Consume）","忽略（Ignore）"],"ans":1,"explain":"在生产者-消费者问题中，如果缓冲区为空，消费者应等待生产者生产数据后再进行消费操作。","lesson":"2.3.5","i":44},{"ch":3,"chName":"进程同步与通信","no":15,"stem":"在进程通信中，下列哪种方式可以实现不同主机上的进程之间的通信？","options":["管道（Pipe）","消息队列（Message Queue）","套接字（Socket）","共享内存（Shared Memory）"],"ans":2,"explain":"套接字（Socket）是实现不同主机上的进程之间通信的常用方式。它提供了一种跨平台的、基于网络的通信机制。","lesson":"2.1.4","i":45},{"ch":3,"chName":"进程同步与通信","no":16,"stem":"下列关于进程间通信的描述中，错误的是？","options":["管道是一种半双工的通信方式","消息队列可以实现异步通信","共享内存可以实现高效的进程间通信","信号是一种不可靠的通信方式"],"ans":3,"explain":"信号是一种可靠的通信方式。当进程接收到一个信号时，它可以选择忽略该信号、执行默认操作或捕获该信号并执行相应的处理函数。","lesson":"2.1.4","i":46},{"ch":3,"chName":"进程同步与通信","no":17,"stem":"进程同步的主要目的是什么？","options":["提高CPU利用率","实现进程间的数据共享","确保进程间有序地访问共享资源","简化进程管理"],"ans":2,"explain":"进程同步的主要目的是确保进程间有序地访问共享资源，以避免出现数据不一致或竞争条件。","lesson":"2.3.1","i":47},{"ch":3,"chName":"进程同步与通信","no":18,"stem":"在生产者-消费者问题中，生产者和消费者之间的主要关系是什么？","options":["父子关系","竞争关系","合作关系","无关关系"],"ans":2,"explain":"在生产者-消费者问题中，生产者和消费者之间的主要关系是合作关系，即生产者生产数据，消费者消费数据。","lesson":"2.3.5","i":48},{"ch":3,"chName":"进程同步与通信","no":19,"stem":"下列关于进程互斥的描述中，正确的是？","options":["多个进程可以同时访问临界资源","进程互斥是进程间的一种合作关系","进程互斥是为了避免数据不一致","进程互斥与进程同步无关"],"ans":2,"explain":"进程互斥是为了避免多个进程同时访问临界资源而导致的数据不一致。","lesson":"2.3.1","i":49},{"ch":3,"chName":"进程同步与通信","no":20,"stem":"在进程同步中，使用条件变量时，通常与什么机制结合使用？","options":["互斥锁","信号量","虚拟内存","管道"],"ans":0,"explain":"在进程同步中，使用条件变量时，通常与互斥锁结合使用，以确保对共享资源的互斥访问。","lesson":"2.3.8","i":50},{"ch":3,"chName":"进程同步与通信","no":21,"stem":"在进程通信中，消息队列的主要优点是什么？","options":["高效性","实时性","异步性","可靠性"],"ans":2,"explain":"消息队列可以实现异步通信，即发送进程和接收进程可以在不同的时间点进行通信。","lesson":"2.1.4","i":51},{"ch":3,"chName":"进程同步与通信","no":22,"stem":"在进程通信中，共享内存的主要缺点是什么？","options":["复杂性","不可移植性","同步和互斥问题","安全性问题"],"ans":2,"explain":"在使用共享内存进行进程通信时，需要解决同步和互斥问题，以确保对共享资源的正确访问。","lesson":"2.1.4","i":52},{"ch":4,"chName":"调度与死锁","no":1,"stem":"下列哪项是选择调度算法的主要准则之一？","options":["进程大小","进程优先级","进程ID","进程创建时间"],"ans":1,"explain":"进程优先级是选择调度算法时的一个重要准则，它决定了进程被调度执行的优先级。","lesson":"2.2.4","i":53},{"ch":4,"chName":"调度与死锁","no":2,"stem":"哪项不是死锁的必要条件？","options":["互斥条件","保持和等待条件","不可剥夺条件","进程同步条件"],"ans":3,"explain":"进程同步条件是实现进程协调的手段，不是死锁的必要条件。死锁的必要条件包括互斥条件、保持和等待条件、不可剥夺条件和循环等待条件。","lesson":"2.4.1","i":54},{"ch":4,"chName":"调度与死锁","no":3,"stem":"死锁的预防是通过什么手段实现的？","options":["检测并恢复","破坏死锁的必要条件","请求和保持策略","资源有序分配"],"ans":1,"explain":"死锁的预防是通过破坏死锁的必要条件来实现的，从而避免死锁的发生。","lesson":"2.4.2","i":55},{"ch":4,"chName":"调度与死锁","no":4,"stem":"下列哪项不是死锁避免算法？","options":["银行家算法","优先级调度算法","资源有序分配算法","死锁检测和恢复算法"],"ans":3,"explain":"死锁检测和恢复算法是用于处理已经发生的死锁，而不是用于避免死锁的发生。","lesson":"2.4.3","i":56},{"ch":4,"chName":"调度与死锁","no":5,"stem":"银行家算法是一种什么类型的算法？","options":["死锁预防算法","死锁避免算法","死锁检测算法","死锁恢复算法"],"ans":1,"explain":"银行家算法是一种著名的死锁避免算法，它模拟银行家对资金的分配策略，从而避免系统进入不安全状态。","lesson":"2.4.3","i":57},{"ch":4,"chName":"调度与死锁","no":6,"stem":"当检测到死锁时，哪种方法不是常用的死锁解除方法？","options":["终止进程","剥夺资源","进程回退","忽略死锁"],"ans":3,"explain":"当检测到死锁时，通常需要采取一些措施来解除死锁，如终止进程、剥夺资源或进程回退等。忽略死锁并不是一种有效的解决方法。","lesson":"2.4.4","i":58},{"ch":4,"chName":"调度与死锁","no":7,"stem":"下列关于死锁的描述中，错误的是？","options":["死锁是一种特殊的进程状态","死锁一定是由竞争资源引起的","死锁可以通过预防、避免、检测和恢复等方法来处理","死锁的发生与进程的执行顺序和速度有关"],"ans":1,"explain":"虽然资源竞争是导致死锁的常见原因之一，但死锁并不一定是由竞争资源引起的。例如，进程间通信不当或进程推进顺序不当也可能导致死锁。","lesson":"2.4.1","i":59},{"ch":4,"chName":"调度与死锁","no":8,"stem":"在操作系统中，哪种调度决定了哪个作业可以进入主存并创建进程？","options":["作业调度","进程调度","I/O调度","线程调度"],"ans":0,"explain":"作业调度，也称为高级调度或长程调度，主要负责从后备队列中选择作业并为其分配主存等资源，以创建进程。","lesson":"2.2.1","i":60},{"ch":4,"chName":"调度与死锁","no":9,"stem":"哪种调度算法主要基于进程的等待时间进行调度？","options":["先来先服务（FCFS）","短作业优先（SJF）","优先级调度","时间片轮转"],"ans":0,"explain":"先来先服务（FCFS）调度算法按照进程进入就绪队列的先后次序来选择进程进行调度。","lesson":"2.2.4","i":61},{"ch":4,"chName":"调度与死锁","no":10,"stem":"死锁是指两个或两个以上的进程因竞争资源而造成的一种什么状态？","options":["进程阻塞","进程死循环","进程相互等待","系统崩溃"],"ans":2,"explain":"死锁是指两个或两个以上的进程因竞争资源而无限期地相互等待对方释放资源的一种状态。","lesson":"2.4.1","i":62},{"ch":4,"chName":"调度与死锁","no":11,"stem":"下列哪项措施不能预防死锁？","options":["破坏保持和等待条件","破坏不可剥夺条件","破坏循环等待条件","破坏互斥条件"],"ans":3,"explain":"互斥条件是死锁的必要条件之一，无法被破坏以预防死锁。","lesson":"2.4.2","i":63},{"ch":4,"chName":"调度与死锁","no":12,"stem":"当检测到死锁时，哪种方法是一种非抢占式的死锁解除方法？","options":["终止进程","进程回退","剥夺资源","重新启动系统"],"ans":1,"explain":"进程回退是一种非抢占式的死锁解除方法，它通过让进程回退到某个历史状态来解除死锁。","lesson":"2.4.4","i":64},{"ch":4,"chName":"调度与死锁","no":13,"stem":"在处理死锁时，哪种方法可能导致数据丢失？","options":["终止进程","进程回退","剥夺资源","重新启动系统"],"ans":3,"explain":"重新启动系统是一种极端的死锁处理方法，它会导致所有进程终止，并且可能导致未保存的数据丢失。","lesson":"2.4.4","i":65},{"ch":4,"chName":"调度与死锁","no":14,"stem":"在操作系统中，中级调度（对换程序）的主要作用是什么？","options":["将作业从外存调入内存","决定就绪队列中哪些进程获得处理机","将内存中暂时不能运行的进程调至外存","实现进程间的数据共享"],"ans":2,"explain":"中级调度，又称对换程序，它的主要作用是将内存中暂时不能运行的进程调至外存，以解决内存紧张问题。","lesson":"2.2.1","i":66},{"ch":4,"chName":"调度与死锁","no":15,"stem":"在死锁的检测中，当检测到死锁时，通常会采取什么措施？","options":["终止进程","进程回退","剥夺资源","以上都是可能的措施"],"ans":3,"explain":"当在死锁的检测中检测到死锁时，通常会采取一些措施来解除死锁，如终止进程、进程回退、剥夺资源等。这些措施都是可能的，具体取决于系统的设计和死锁的严重程度。","lesson":"2.4.4","i":67}],"lessons":[{"ch":"ch01","chTitle":"第1章 计算机系统概述","id":"1.1","title":"操作系统的基本概念","qs":[1,2,3,6,11,13,14]},{"ch":"ch01","chTitle":"第1章 计算机系统概述","id":"1.2","title":"操作系统的发展历程","qs":[4,7,8,10,12,16]},{"ch":"ch01","chTitle":"第1章 计算机系统概述","id":"1.3","title":"操作系统的运行环境","qs":[15]},{"ch":"ch01","chTitle":"第1章 计算机系统概述","id":"1.4","title":"操作系统的结构","qs":[5,9]},{"ch":"ch01","chTitle":"第1章 计算机系统概述","id":"1.5","title":"操作系统引导","qs":[]},{"ch":"ch01","chTitle":"第1章 计算机系统概述","id":"1.6","title":"虚拟机","qs":[]},{"ch":"ch01","chTitle":"第1章 计算机系统概述","id":"1.7","title":"本章小结与真题精讲","qs":[]},{"ch":"ch02","chTitle":"第2章 进程与线程","id":"2.1.1","title":"进程的概念和特征","qs":[18]},{"ch":"ch02","chTitle":"第2章 进程与线程","id":"2.1.2","title":"进程的状态与转换","qs":[17,25,26]},{"ch":"ch02","chTitle":"第2章 进程与线程","id":"2.1.3","title":"进程控制","qs":[19,20]},{"ch":"ch02","chTitle":"第2章 进程与线程","id":"2.1.4","title":"进程通信","qs":[35,45,46,51,52]},{"ch":"ch02","chTitle":"第2章 进程与线程","id":"2.1.5","title":"线程的概念与多线程模型","qs":[21,22,23,24,27,29]},{"ch":"ch02","chTitle":"第2章 进程与线程","id":"2.2.1","title":"调度的概念与层次","qs":[60,66]},{"ch":"ch02","chTitle":"第2章 进程与线程","id":"2.2.2","title":"进程调度的时机、切换与过程、方式","qs":[]},{"ch":"ch02","chTitle":"第2章 进程与线程","id":"2.2.3","title":"调度算法的评价指标","qs":[]},{"ch":"ch02","chTitle":"第2章 进程与线程","id":"2.2.4","title":"调度算法","qs":[53,61]},{"ch":"ch02","chTitle":"第2章 进程与线程","id":"2.3.1","title":"同步与互斥的基本概念","qs":[30,31,47,49]},{"ch":"ch02","chTitle":"第2章 进程与线程","id":"2.3.2","title":"实现临界区互斥的基本方法","qs":[28]},{"ch":"ch02","chTitle":"第2章 进程与线程","id":"2.3.3","title":"信号量机制","qs":[33,38,40,42]},{"ch":"ch02","chTitle":"第2章 进程与线程","id":"2.3.4","title":"用信号量实现进程同步与互斥","qs":[]},{"ch":"ch02","chTitle":"第2章 进程与线程","id":"2.3.5","title":"经典问题：生产者-消费者问题","qs":[36,44,48]},{"ch":"ch02","chTitle":"第2章 进程与线程","id":"2.3.6","title":"经典问题：读者-写者问题","qs":[39,41]},{"ch":"ch02","chTitle":"第2章 进程与线程","id":"2.3.7","title":"经典问题：哲学家进餐问题","qs":[32]},{"ch":"ch02","chTitle":"第2章 进程与线程","id":"2.3.8","title":"管程","qs":[34,43,50]},{"ch":"ch02","chTitle":"第2章 进程与线程","id":"2.4.1","title":"死锁的概念","qs":[37,54,59,62]},{"ch":"ch02","chTitle":"第2章 进程与线程","id":"2.4.2","title":"死锁预防","qs":[55,63]},{"ch":"ch02","chTitle":"第2章 进程与线程","id":"2.4.3","title":"死锁避免与银行家算法","qs":[56,57]},{"ch":"ch02","chTitle":"第2章 进程与线程","id":"2.4.4","title":"死锁检测与解除","qs":[58,64,65,67]},{"ch":"ch02","chTitle":"第2章 进程与线程","id":"2.4.5","title":"本章小结与真题精讲","qs":[]}],"extras":[{"t":"填空题","num":"10 题 · 每空 2 分","hint":"PPT 线索：(1-5)、(3-8)、(3-10)、(3-11)、(4-4)、(4-33)"},{"t":"问答题","num":"1 题 · 10 分","hint":"PPT 线索：(1-13)、(2-37)、(2-43)、(3-32)、(3-39)"},{"t":"计算题","num":"2 题 · 每题 10 分","hint":"PPT 线索：(2-8)、(4-17)"},{"t":"实验题","num":"1 题 · 10 分","hint":"PPT 线索：实验 3"}]};
+(function(){
+  var L = ['A','B','C','D'];
+  var Q = D.questions, LS = D.lessons;
+  var total = Q.length, done = 0;
+  var answered = {};
+
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+
+  /* ── 目录 ── */
+  var toc = document.getElementById('toc');
+  var th = ['<p class="toc__t">Contents</p>'];
+  var lastCh = '';
+  LS.forEach(function(ls){
+    if (ls.ch !== lastCh){
+      lastCh = ls.ch;
+      th.push('<p class="toc__ch">' + esc(ls.chTitle) + '</p>');
+    }
+    var todo = ls.qs.length === 0;
+    th.push('<a class="toc__i' + (todo ? ' is-todo' : '') + '" href="#s-' + ls.id + '" data-id="' + ls.id + '">' +
+      '<span class="toc__id">' + ls.id + '</span>' +
+      '<span class="toc__nm">' + esc(ls.title) + '</span>' +
+      '<span class="toc__bd">' + (todo ? '待写' : ls.qs.length) + '</span></a>');
+  });
+  toc.innerHTML = th.join('');
+
+  /* ── 正文 ── */
+  var main = document.getElementById('main');
+  var html = [];
+  var chSeen = {};
+  LS.forEach(function(ls){
+    if (!chSeen[ls.ch]){
+      chSeen[ls.ch] = true;
+      var cn = ls.ch.replace(/\D/g,'');
+      var tot = LS.filter(function(x){ return x.ch === ls.ch; }).length;
+      var cnt = 0;
+      LS.forEach(function(x){ if (x.ch === ls.ch) cnt += x.qs.length; });
+      html.push('<div class="ch' + (Object.keys(chSeen).length === 1 ? ' is-first' : '') + '" id="c-' + ls.ch + '">' +
+        '<span class="ch__n">CH.' + cn + '</span><h2>' + esc(ls.chTitle) + '</h2>' +
+        '<span class="ch__m">' + tot + ' 小节 / ' + cnt + ' 题</span></div>');
+    }
+    var todo = ls.qs.length === 0;
+    html.push('<section class="sec' + (todo ? ' is-todo' : '') + '" id="s-' + ls.id + '">' +
+      '<div class="sec__hd"><span class="sec__id">' + ls.id + '</span><h3>' + esc(ls.title) + '</h3>' +
+      '<span class="sec__ct">' + (todo ? '待写' : '<b>' + ls.qs.length + '</b> 题') + '</span></div>');
+    if (todo){
+      html.push('<div class="todo"><span class="stamp">待写</span>' +
+        '<p>本次期中卷没有命中该小节的选择题。讲义、图解与练习<b>尚未编写</b>，等后续补课次内容时一并落地。</p></div>');
+    } else {
+      ls.qs.forEach(function(i){
+        var q = Q[i - 1];
+        var opts = q.options.map(function(o, k){
+          return '<li class="opt" data-k="' + k + '"><b>' + L[k] + '</b><span>' + esc(o) + '</span><i class="mk"></i></li>';
+        }).join('');
+        html.push('<article class="q" data-i="' + q.i + '" data-a="' + q.ans + '">' +
+          '<div class="q__hd"><span class="q__no">' + pad(q.i) + '</span>' +
+          '<span class="q__src">原卷第' + '一二三四'[q.ch - 1] + '章 · 第 ' + q.no + ' 题</span>' +
+          '<button class="q__peek" type="button">看解析</button></div>' +
+          '<p class="q__stem">' + esc(q.stem) + '</p>' +
+          '<ul class="opts">' + opts + '</ul>' +
+          '<div class="exp"><div class="exp__k">答案 <b>' + L[q.ans] + '</b> · 解析</div><p>' + esc(q.explain) + '</p></div>' +
+          '</article>');
+      });
+    }
+    html.push('</section>');
+  });
+
+  /* ── 附加题型 ── */
+  var extra = D.extras || [];
+  if (extra.length){
+    html.push('<section class="extra"><div class="extra__hd"><h2>其余题型</h2>' +
+      '<span>原卷仅有 PPT 页码线索，题目正文未给</span></div>');
+    extra.forEach(function(e){
+      html.push('<div class="todo"><span class="stamp">待写</span>' +
+        '<p><b>' + esc(e.t) + '</b>（' + esc(e.num) + '）尚未录入。<br>线索：<code>' + esc(e.hint) + '</code></p></div>');
+    });
+    html.push('</section>');
+  }
+
+  main.innerHTML = html.join('');
+
+  /* ── 计数 ── */
+  var chips = document.getElementById('chips');
+  var nHas = LS.filter(function(x){ return x.qs.length; }).length;
+  var nTodo = LS.length - nHas;
+  chips.children[0].innerHTML = '全部<b>' + LS.length + '</b>';
+  chips.children[1].innerHTML = '有题<b>' + nHas + '</b>';
+  chips.children[2].innerHTML = '待写<b>' + nTodo + '</b>';
+  document.getElementById('total').textContent = total;
+
+  /* ── 判分 ── */
+  main.addEventListener('click', function(e){
+    var art = e.target.closest('.q');
+    if (!art) return;
+    if (e.target.closest('.q__peek')){
+      var ex = art.querySelector('.exp');
+      ex.classList.toggle('is-on');
+      return;
+    }
+    var opt = e.target.closest('.opt');
+    if (!opt || art.classList.contains('is-locked')) return;
+    var pick = +opt.dataset.k, ans = +art.dataset.a;
+    art.classList.add('is-locked');
+    art.querySelectorAll('.opt').forEach(function(o){
+      if (+o.dataset.k === ans) o.classList.add('is-ok');
+    });
+    if (pick !== ans) opt.classList.add('is-no');
+    art.querySelector('.exp').classList.add('is-on');
+    if (!answered[art.dataset.i]){
+      answered[art.dataset.i] = 1;
+      done++;
+      document.getElementById('done').textContent = done;
+    }
+  });
+
+  /* ── 过滤 ── */
+  chips.addEventListener('click', function(e){
+    var b = e.target.closest('.chip');
+    if (!b) return;
+    chips.querySelectorAll('.chip').forEach(function(c){ c.classList.remove('is-on'); });
+    b.classList.add('is-on');
+    document.body.dataset.f = b.dataset.f;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ── 滚动高亮 ── */
+  var links = {};
+  toc.querySelectorAll('.toc__i').forEach(function(a){ links[a.dataset.id] = a; });
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(en){
+      if (!en.isIntersecting) return;
+      var id = en.target.id.slice(2);
+      Object.keys(links).forEach(function(k){ links[k].classList.remove('is-on'); });
+      if (links[id]){
+        links[id].classList.add('is-on');
+        var r = links[id].getBoundingClientRect(), tr = toc.getBoundingClientRect();
+        if (r.top < tr.top || r.bottom > tr.bottom){
+          toc.scrollTop += r.top - tr.top - tr.height / 2;
+        }
+      }
+    });
+  }, { rootMargin: '-130px 0px -62% 0px', threshold: 0 });
+  main.querySelectorAll('.sec').forEach(function(s){ io.observe(s); });
+
+  /* ── 入场 ── */
+  requestAnimationFrame(function(){
+    requestAnimationFrame(function(){ document.body.classList.remove('no-anim'); });
+  });
+})();
+</script>
+</body>
+</html>

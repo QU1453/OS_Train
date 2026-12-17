@@ -1,0 +1,1987 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ec">
+<title>第8章 设备管理 · 题库</title>
+<style>
+:root{
+  color-scheme: light;
+  --paper:#f7f4ec;
+  --card:#fffdf8;
+  --ink:#1d2321;
+  --muted:#6b736e;
+  --line:rgba(29,35,33,.12);
+  --line2:rgba(29,35,33,.22);
+  --accent:#155e57;
+  --accent-soft:#e6f0ed;
+  --red:#b03a2e;
+  --red-soft:#fbeeeb;
+  --amber:#9a6a12;
+  --amber-soft:#fbf2df;
+  --mono:"JetBrains Mono","Cascadia Mono",Consolas,"Courier New",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",SimSun,Georgia,serif;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --paper:#121514;
+    --card:#191d1c;
+    --ink:#e8eae7;
+    --muted:#9aa39e;
+    --line:rgba(232,234,231,.13);
+    --line2:rgba(232,234,231,.26);
+    --accent:#6fc0b3;
+    --accent-soft:#17302c;
+    --red:#f08c7d;
+    --red-soft:#2c1a17;
+    --amber:#e0b465;
+    --amber-soft:#2a2114;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font:400 15.5px/1.75 var(--sans);
+  background-image:radial-gradient(rgba(29,35,33,.045) 1px,transparent 1px);
+  background-size:14px 14px;
+}
+@media (prefers-color-scheme: dark){ body{background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px)} }
+.wrap{max-width:1060px;margin:0 auto;padding:clamp(18px,4vw,44px) clamp(14px,3.6vw,30px) 80px}
+
+/* ---------- 页头 ---------- */
+.hero{padding-bottom:clamp(16px,3vw,26px);border-bottom:2px solid var(--ink)}
+.kicker{margin:0 0 10px;font:600 11.5px/1.6 var(--mono);letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
+.hero h1{margin:0;font:600 clamp(24px,5.4vw,38px)/1.24 var(--serif);letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--accent);border-bottom:3px solid var(--accent);padding-bottom:2px}
+.hero .sub{margin:12px 0 0;color:var(--muted);font-size:14px;max-width:64ch}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font:600 11.5px/1.5 var(--mono);padding:3px 9px;border-radius:99px;border:1px solid var(--line2);color:var(--muted)}
+
+/* ---------- 工具条 ---------- */
+.toolbar{
+  position:sticky;top:0;z-index:20;margin:0 -2px;
+  background:color-mix(in srgb,var(--paper) 92%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  padding:10px 2px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.fbtn{
+  font:600 12.5px/1 var(--sans);padding:7px 12px;border-radius:99px;cursor:pointer;
+  border:1px solid var(--line2);background:transparent;color:var(--muted);
+  transition:background .15s,color .15s,border-color .15s;
+}
+.fbtn:hover{border-color:var(--accent);color:var(--accent)}
+.fbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){ .fbtn.on{color:#0d1513} }
+.score{margin-left:auto;font:600 12px/1 var(--mono);color:var(--muted);white-space:nowrap}
+.score b{color:var(--accent);font-size:14px}
+
+/* ---------- 分组 ---------- */
+.sec{margin-top:clamp(26px,5vw,44px)}
+.sechead{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line2);padding-bottom:8px;margin-bottom:16px}
+.sechead h2{margin:0;font:600 clamp(17px,3vw,21px)/1.4 var(--serif);letter-spacing:.01em}
+.sechead .cnt{font:600 11.5px/1 var(--mono);color:var(--accent);background:var(--accent-soft);padding:4px 8px;border-radius:5px}
+.sechead .hint{margin-left:auto;font-size:12px;color:var(--muted)}
+
+/* ---------- 题目卡 ---------- */
+.q{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:clamp(14px,2.6vw,20px);margin-bottom:12px;
+  box-shadow:0 1px 0 rgba(0,0,0,.02);
+}
+.qhead{display:flex;gap:10px;align-items:flex-start}
+.qno{
+  flex:none;font:700 12px/1 var(--mono);color:var(--accent);
+  background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);
+  padding:5px 7px;border-radius:5px;margin-top:2px;
+}
+.qbody{flex:1;min-width:0}
+.qtext{font-size:15.5px;line-height:1.8}
+.qtext p{margin:0 0 6px}
+.qtext p:last-child{margin-bottom:0}
+.qtext code, .ex code{
+  font-family:var(--mono);font-size:.88em;background:var(--accent-soft);color:var(--accent);
+  padding:.1em .34em;border-radius:4px;word-break:break-word;
+}
+.tag{display:inline-block;font:600 10.5px/1.5 var(--mono);padding:1px 6px;border-radius:4px;
+  background:var(--amber-soft);color:var(--amber);margin-left:6px;vertical-align:1px}
+
+/* 选项 */
+.opts{display:grid;grid-template-columns:1fr;gap:7px;margin-top:12px}
+@media (min-width:720px){ .opts.two{grid-template-columns:1fr 1fr} }
+.opt{
+  display:flex;gap:9px;align-items:flex-start;text-align:left;cursor:pointer;
+  background:transparent;border:1px solid var(--line2);border-radius:8px;
+  padding:9px 11px;font:400 14.5px/1.65 var(--sans);color:var(--ink);
+  transition:border-color .14s,background .14s,transform .14s;
+}
+.opt:hover{border-color:var(--accent);background:var(--accent-soft)}
+.opt .k{flex:none;font:700 12px/1.7 var(--mono);color:var(--muted);width:14px}
+.opt.ok{border-color:var(--accent);background:var(--accent-soft)}
+.opt.ok .k{color:var(--accent)}
+.opt.bad{border-color:var(--red);background:var(--red-soft)}
+.opt.bad .k{color:var(--red)}
+.opt[disabled]{cursor:default}
+.opt.dim{opacity:.5}
+
+/* 判定条 */
+.verdict{margin-top:10px;font-size:13.5px;font-weight:600;display:none}
+.verdict.show{display:block}
+.verdict.ok{color:var(--accent)}
+.verdict.bad{color:var(--red)}
+
+/* 填空题 */
+.filltext{font-size:15.5px;line-height:2.5;margin-top:10px}
+.blank{
+  font:600 14px/1.35 var(--mono);color:var(--ink);
+  background:var(--accent-soft);border:1px dashed color-mix(in srgb,var(--accent) 50%,var(--line2));
+  border-radius:6px;padding:4px 6px;margin:0 4px;width:8.5em;max-width:70vw;
+  text-align:center;outline:none;cursor:text;
+  transition:border-color .15s,background .15s,box-shadow .15s;
+}
+.blank::placeholder{color:var(--muted);font-weight:400}
+.blank:focus{border-style:solid;border-color:var(--accent);background:var(--card);box-shadow:0 0 0 3px var(--accent-soft)}
+.blank.ok{border-color:var(--accent);color:var(--accent)}
+.blank.bad{border-color:var(--red);color:var(--red)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{
+  font:600 12.5px/1 var(--sans);padding:8px 13px;border-radius:7px;cursor:pointer;
+  border:1px solid var(--line2);background:transparent;color:var(--ink);
+  transition:background .15s,border-color .15s,color .15s;
+}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){ .btn.primary{color:#0d1513} }
+.btn.small{padding:6px 10px;font-size:12px}
+
+/* 解析 */
+.ex{margin-top:14px;border-top:1px dashed var(--line2);padding-top:14px;font-size:14.5px;line-height:1.8}
+.ex[hidden]{display:none}
+.ex h4{margin:0 0 8px;font:600 12px/1.6 var(--mono);letter-spacing:.1em;color:var(--accent);text-transform:uppercase}
+.ex p{margin:0 0 8px}
+.ex ul{margin:6px 0 10px;padding-left:18px}
+.ex li{margin-bottom:4px}
+.why{margin:8px 0 0;padding:8px 10px;border-left:2px solid var(--line2);color:var(--muted);font-size:13.5px}
+.why b{color:var(--ink)}
+.why.ok{border-color:var(--accent)}
+.why.bad{border-color:var(--red)}
+
+/* 图 */
+.fig{margin:12px 0 4px;border:1px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--card) 60%,var(--paper));padding:10px 10px 6px}
+.fig svg{display:block;width:100%;height:auto}
+.figcap{margin-top:4px;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.6}
+.fig .bx{fill:var(--card);stroke:var(--line2);stroke-width:1.2}
+.fig .bx-hl{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.3}
+.fig .bx-red{fill:var(--red-soft);stroke:var(--red);stroke-width:1.3}
+.fig .bx-amb{fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.2}
+.fig .t{font:600 12px var(--sans);fill:var(--ink)}
+.fig .t2{font:400 11px var(--sans);fill:var(--muted)}
+.fig .tm{font:600 11.5px var(--mono);fill:var(--ink)}
+.fig .ln{stroke:var(--muted);stroke-width:1.2;fill:none}
+.fig .ln-hl{stroke:var(--accent);stroke-width:1.6;fill:none}
+.fig .ln-red{stroke:var(--red);stroke-width:1.4;fill:none}
+.fig .dash{stroke:var(--line2);stroke-width:1;stroke-dasharray:3 3;fill:none}
+.fig .mono{font:400 11px var(--mono);fill:var(--muted)}
+
+/* 计算题 */
+.calc .kv{margin-top:10px;border-top:1px solid var(--line);border-top-style:dotted}
+.calc .kv .row{display:grid;grid-template-columns:1fr;gap:1px;padding:6px 0;border-bottom:1px solid var(--line)}
+@media (min-width:700px){ .calc .kv .row{grid-template-columns:120px 1fr;gap:12px} }
+.calc .kv .k{font:600 11.5px/1.7 var(--mono);letter-spacing:.06em;color:var(--accent)}
+.calc .kv .v{font-size:14.5px}
+.fml{display:grid;grid-template-columns:1fr;gap:6px;margin:10px 0}
+@media (min-width:700px){ .fml{grid-template-columns:1fr 1fr} }
+.fml .f{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);border-radius:7px;padding:8px 10px}
+.fml .fn{font:600 11px/1.6 var(--mono);letter-spacing:.06em;color:var(--accent)}
+.fml .fe{font:600 13px/1.7 var(--mono);color:var(--ink);word-break:break-word}
+.steps{counter-reset:s;margin:10px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-left:24px;margin-bottom:7px;font-size:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:1px;
+  font:700 10.5px/1.6 var(--mono);color:var(--accent);background:var(--accent-soft);
+  width:17px;height:17px;text-align:center;border-radius:4px}
+.ansline{margin-top:10px;border:1px solid var(--accent);background:var(--accent-soft);border-radius:8px;padding:10px 12px}
+.ansline .lbl{font:600 10.5px/1.6 var(--mono);letter-spacing:.14em;color:var(--accent)}
+.ansline .val{font:700 clamp(14px,2.6vw,16px)/1.6 var(--mono);color:var(--ink);word-break:break-word}
+
+/* 白板 */
+.board[hidden]{display:none}
+.board{margin-top:12px;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--card)}
+.board .btools{display:flex;flex-wrap:wrap;gap:6px;padding:7px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,var(--paper))}
+.tbtn{font:600 11.5px/1 var(--sans);padding:6px 9px;border-radius:6px;border:1px solid var(--line2);
+  background:transparent;color:var(--muted);cursor:pointer}
+.tbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){ .tbtn.on{color:#0d1513} }
+.board .cwrap{position:relative;height:clamp(220px,42vw,340px);touch-action:none}
+.board canvas{display:block;width:100%;height:100%;cursor:crosshair;background:
+  repeating-linear-gradient(0deg,transparent 0 23px,var(--line) 23px 24px),
+  repeating-linear-gradient(90deg,transparent 0 23px,var(--line) 23px 24px)}
+.board .tip{padding:5px 9px;font-size:11px;color:var(--muted);border-top:1px solid var(--line)}
+
+/* 代码题 */
+pre.code{margin:10px 0 0;padding:12px 13px;overflow-x:auto;border:1px solid var(--line);
+  border-radius:8px;background:color-mix(in srgb,var(--card) 70%,var(--paper));
+  font:400 12.8px/1.85 var(--mono);tab-size:4}
+pre.code .cm{color:var(--muted)}
+pre.code .kw{color:var(--accent);font-weight:600}
+pre.code .hole{background:var(--amber-soft);color:var(--amber);border-radius:3px;padding:0 3px}
+
+/* 页脚 */
+.foot{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.foot code{font-family:var(--mono)}
+.noscript{padding:20px;background:var(--red-soft);border:1px solid var(--red);border-radius:8px}
+@media print{
+  .toolbar,.board,.acts{display:none!important}
+  .q{break-inside:avoid;box-shadow:none}
+  .ex[hidden]{display:block!important}
+}
+@media (prefers-reduced-motion:reduce){ *{transition:none!important;scroll-behavior:auto!important} }
+
+/* ---------- 代码作答 ---------- */
+.edlabel{margin:12px 0 6px;font:600 11.5px/1.6 var(--mono);letter-spacing:.08em;color:var(--accent)}
+.codeedit{
+  display:block;width:100%;box-sizing:border-box;min-height:170px;resize:vertical;
+  font:400 13.5px/1.7 var(--mono);padding:12px 14px;border-radius:9px;
+  border:1px solid var(--line2);background:var(--paper);color:var(--ink);outline:none;
+  transition:border-color .15s,box-shadow .15s;
+}
+.codeedit:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.codeedit::placeholder{color:var(--muted)}
+
+/* ---------- 计算器 ---------- */
+.calcpad{margin-top:12px;border:1px solid var(--line2);border-radius:10px;padding:10px;background:color-mix(in srgb,var(--card) 70%,var(--paper))}
+.calcpad[hidden]{display:none}
+.calcdisp{
+  display:block;width:100%;box-sizing:border-box;text-align:right;
+  font:600 18px/1.4 var(--mono);padding:10px 12px;border-radius:8px;
+  border:1px solid var(--line2);background:var(--paper);color:var(--ink);outline:none;
+}
+.calcdisp:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.calckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.ck{
+  font:600 15px/1 var(--mono);padding:11px 0;border-radius:7px;cursor:pointer;
+  border:1px solid var(--line2);background:var(--card);color:var(--ink);
+  transition:border-color .12s,color .12s,background .12s;
+}
+.ck:hover{border-color:var(--accent);color:var(--accent)}
+.ck.eq{grid-column:span 4;background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){ .ck.eq{color:#0d1513} }
+
+@media (max-width:700px){
+  .blank,.codeedit,.calcdisp{font-size:16px}
+  .codeedit{min-height:200px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="kicker">Operating Systems · Final Review Bank</p>
+    <h1>第 8 章 <em>设备管理</em></h1>
+    <p class="sub">依据课件《设备管理》72 页整理：I/O 管理概述 → 设备控制器与通道 → 四种 I/O 控制方式 → 设备分配与 SPOOLing → 磁盘结构与访问时间 → 磁盘调度算法 → RAID 冗余阵列。</p>
+    <div class="meta" id="metaChips"></div>
+  </header>
+
+  <div class="toolbar">
+    <div class="filters" id="filters"></div>
+    <div class="score" id="score"></div>
+  </div>
+
+  <main id="bank"></main>
+
+  <footer class="foot">
+    题库 · 选项点击即判 · 填空逐空核对 · 计算题自带白板（笔 / 橡皮 / 撤销 / 清空）· 所有结论数字均按课件口径核算
+  </footer>
+</div>
+
+<noscript><div class="wrap noscript">此页面需要启用 JavaScript 才能显示题目。</div></noscript>
+
+<script>
+/* ============================================================
+   题库数据（分批写入）
+   ============================================================ */
+window.BANK = {
+  meta: {
+    ch: "第8章",
+    name: "设备管理",
+    source: "课件：设备管理（第07章）· 72 页",
+    counts: { choice: 22, fill: 24, calc: 5, code: 3 }
+  },
+  choice: [],
+  fill: [],
+  calc: [],
+  code: []
+};
+/* ==== DATA:CHOICE:BEGIN ==== */
+BANK.choice = [
+  {
+    id: "d1",
+    q: "下列设备中，属于**字符设备**的是（ ）。",
+    opts: ["磁盘", "磁带", "键盘", "U 盘"],
+    ans: 2,
+    ex: "字符设备以字符为单位、速度低、不可寻址、常采用中断驱动，键盘和打印机是典型代表；磁盘、磁带、U 盘都是块设备，可寻址、以块为单位、采用 DMA。",
+    why: {
+      0: "磁盘是块设备，块大小通常 512 B，可随机寻址。",
+      1: "磁带也是块设备，虽然只能顺序访问，但仍以数据块为单位。",
+      3: "U 盘属于块设备（闪存盘），按扇区/块访问。"
+    },
+    fig: "ioStack",
+    cap: "设备挂在控制器下，控制器再挂到通道/总线上"
+  },
+  {
+    id: "d2",
+    q: "关于块设备，下列说法**错误**的是（ ）。",
+    opts: [
+      "块大小通常为 512 B，可寻址、可随机访问",
+      "通常采用 DMA 方式传送数据",
+      "磁盘、磁带都属于块设备",
+      "块设备速度低、不可寻址，采用中断驱动"
+    ],
+    ans: 3,
+    ex: "后一句描述的是字符设备。块设备的特点恰恰相反：可寻址、速度高、随机访问、I/O 采用 DMA。",
+    why: {
+      0: "块大小 512 B ~ 32 KB，典型 512 B，正确。",
+      1: "以块为单位传送，适合 DMA，正确。",
+      2: "磁盘、磁带都是存储设备，即块设备，正确。"
+    }
+  },
+  {
+    id: "d3",
+    q: "I/O 设备的电子部分负责连接设备与主机，这部分称为（ ）。",
+    opts: ["设备控制器（适配器）", "设备驱动程序", "通道", "I/O 端口"],
+    ans: 0,
+    ex: "设备由机械部分（设备本身）和电子部分组成，电子部分即设备控制器，又称适配器；在微机上常做成插卡（控制器卡）。一台控制器可以带多台同类型设备。",
+    why: {
+      1: "驱动程序是软件，负责把抽象请求翻译成对寄存器的操作。",
+      2: "通道是比控制器更高一层、能执行通道程序的特殊处理机。",
+      3: "I/O 端口只是控制器里被编址的寄存器，不是整个电子部分。"
+    },
+    fig: "ctrl",
+    cap: "控制器 = 与 CPU 接口 + I/O 逻辑 + 与设备接口"
+  },
+  {
+    id: "d4",
+    q: "关于通道，下列说法**错误**的是（ ）。",
+    opts: [
+      "通道是特殊的处理机，能执行通道程序",
+      "通道的指令类型单一，只能执行 I/O 指令",
+      "通道有自己的内存，可以独立运行用户程序",
+      "设置通道是为了让 I/O 操作的组织、管理与结束尽量独立于 CPU"
+    ],
+    ans: 2,
+    ex: "通道的三个特征：是特殊处理机、指令类型单一、**没有自己的内存**（与主机共享内存）。它只能执行通道程序，不能运行用户程序。",
+    why: {
+      0: "通道确实能执行通道程序，这才使 CPU 得以脱身。",
+      1: "通道指令只有读写、控制等有限几种，远少于 CPU 指令。",
+      3: "这正是引入通道的目的 —— 把 I/O 的组织管理也交给通道。"
+    },
+    fig: "channels"
+  },
+  {
+    id: "d5",
+    q: "连接打印机、终端等中低速设备，以字节为单位、多台设备交叉传送的通道是（ ）。",
+    opts: ["字节多路通道", "数组选择通道", "数组多路通道", "DMA 控制器"],
+    ans: 0,
+    ex: "字节多路通道：一个字节交换完就立刻让出通道给下一台设备，靠「快速轮换」让多台慢速设备同时工作。",
+    why: {
+      1: "数组选择通道面向高速设备，以块为单位，且一段时期只服务一台设备。",
+      2: "数组多路通道面向高速设备，以块为单位，利用设备定位时间切换。",
+      3: "DMA 控制器不是通道，干预粒度只到数据块。"
+    },
+    fig: "channels"
+  },
+  {
+    id: "d6",
+    q: "数组选择通道的主要特点是（ ）。",
+    opts: [
+      "以字节为单位，多设备交叉传送",
+      "以块为单位，一段时间内被一台高速设备独占",
+      "不需要 CPU 启动，可自行发起 I/O",
+      "只能连接打印机等低速设备"
+    ],
+    ans: 1,
+    ex: "数组选择通道传输速率高，但通道利用率低：一旦分配给某台磁盘，就要等它整段数据传完、释放后才能换别的设备。数组多路通道正是为弥补这一点而出现的。",
+    why: {
+      0: "以字节交叉传送的是字节多路通道。",
+      2: "任何通道都必须由 CPU 启动，之后才独立执行通道程序。",
+      3: "连接低速设备的是字节多路通道。"
+    },
+    fig: "channels"
+  },
+  {
+    id: "d7",
+    q: "I/O 控制方式的发展顺序是（ ）。",
+    opts: [
+      "中断驱动 → 程序直接控制 → DMA → 通道",
+      "程序直接控制 → 中断驱动 → DMA → 通道",
+      "程序直接控制 → DMA → 中断驱动 → 通道",
+      "DMA → 程序直接控制 → 中断驱动 → 通道"
+    ],
+    ans: 1,
+    ex: "演进主线是「不断减少 CPU 对 I/O 的干预」：程序直接控制（全程忙等）→ 中断驱动（每字节一次中断）→ DMA（每块一次）→ 通道（一组数据块一次）。",
+    why: {
+      0: "中断方式是在程序直接控制之后才出现的。",
+      2: "DMA 的干预粒度比中断粗，必然出现在中断之后。",
+      3: "DMA 不可能早于程序直接控制和中断方式。"
+    },
+    fig: "ctrlModes",
+    cap: "深色是 CPU 干预，浅色是设备/通道自主工作"
+  },
+  {
+    id: "d8",
+    q: "程序直接控制方式（轮询）的主要缺点是（ ）。",
+    opts: [
+      "CPU 全程忙等，无法与设备并行工作",
+      "每传送一个字节都要中断一次",
+      "需要设置四个 DMA 寄存器",
+      "通道程序编写复杂"
+    ],
+    ans: 0,
+    ex: "程序直接控制方式中 CPU 不断查询设备状态，设备没就绪就原地循环，CPU 与设备完全串行，利用率极低。",
+    why: {
+      1: "这是中断驱动方式的特征。",
+      2: "这是 DMA 方式的组成。",
+      3: "这是通道方式的内容，程序直接控制根本没有通道程序。"
+    },
+    fig: "ctrlModes"
+  },
+  {
+    id: "d9",
+    q: "中断驱动方式下，传送 1 MB 数据（每次中断传 1 字节）大约需要多少次中断？",
+    opts: ["1 次", "1 024 次", "1 048 576 次", "与数据量无关"],
+    ans: 2,
+    ex: "中断方式的数据寄存器通常只能存一个字节，装满就中断一次，因此中断次数 = 字节数 = 1 MB = 1 048 576 次。这正是它在大数据量下不可用的原因。",
+    why: {
+      0: "1 次是通道方式的量级。",
+      1: "1 024 是按 KB 估算的结果，少乘了 1024。",
+      3: "中断次数与传送字节数成正比，关系明确。"
+    },
+    fig: "ctrlModes",
+    cap: "中断方式在时间轴上密密麻麻，全是 CPU 干预"
+  },
+  {
+    id: "d10",
+    q: "DMA 控制器中，用于存放「本次要读写的字节数」的寄存器是（ ）。",
+    opts: ["CR 控制/状态寄存器", "MAR 内存地址寄存器", "DR 数据寄存器", "DC 数据计数器"],
+    ans: 3,
+    ex: "四类寄存器分工：CR 放命令与状态；MAR 放内存源/目标地址；DR 暂存数据；DC 记录本次要传送的字节数，每传一个就减一，减到 0 表示完成并中断。",
+    why: {
+      0: "CR 存放 CPU 发来的命令和控制器状态。",
+      1: "MAR 存放数据在内存中的地址。",
+      2: "DR 是数据的中转站，不记数量。"
+    },
+    fig: "dmaRegs"
+  },
+  {
+    id: "d11",
+    q: "DMA 方式仍需引入通道，主要原因是（ ）。",
+    opts: [
+      "DMA 的传输速度比中断方式还慢",
+      "DMA 对外设的管理与操作仍由 CPU 控制，多个 DMA 并用会引起内存地址冲突",
+      "DMA 不能传送数据块",
+      "DMA 无法与内存直接交换数据"
+    ],
+    ans: 1,
+    ex: "DMA 把「数据搬运」交给硬件，但「要读哪几个离散块、送到哪些区域」仍要 CPU 用多条 I/O 指令安排；多路 DMA 并发还会争抢内存总线与地址。通道则能执行一段通道程序，把这些也接管过去。",
+    why: {
+      0: "DMA 比中断方式快得多，干预粒度也更粗。",
+      2: "DMA 正是以数据块为单位传送的。",
+      3: "DMA 的 D 就是 Direct Memory Access，可直接与内存交换。"
+    },
+    fig: "ctrlModes"
+  },
+  {
+    id: "d12",
+    q: "设备独立性（设备无关性）的含义是（ ）。",
+    opts: [
+      "用户程序独立于具体物理设备，只使用逻辑设备名",
+      "每台设备都必须有独立的驱动程序",
+      "设备不需要控制器即可工作",
+      "进程只能使用自己申请到的设备"
+    ],
+    ans: 0,
+    ex: "设备独立性指用户程序不直接指定物理设备，而用逻辑设备名申请，由操作系统通过逻辑设备表（LUT）映射到实际设备。这样换设备不用改程序，也便于实现 I/O 重定向。",
+    why: {
+      1: "驱动程序的独立性是另一回事，且不同设备本就应有不同驱动。",
+      2: "设备必须经控制器接入主机。",
+      3: "这是设备分配的安全性要求，不是设备独立性。"
+    },
+    fig: "lut"
+  },
+  {
+    id: "d13",
+    q: "实现设备独立性所依靠的数据结构是（ ）。",
+    opts: ["系统设备表 SDT", "逻辑设备表 LUT", "设备控制表 DCT", "通道控制表 CHCT"],
+    ans: 1,
+    ex: "LUT 记录「逻辑设备名 → 物理设备」的对应关系。单用户系统整机一张，多用户系统每个用户一张。",
+    why: {
+      0: "SDT 记录系统中全部设备的情况，供分配时查找。",
+      2: "DCT 描述某一台具体设备的属性与状态。",
+      3: "CHCT 描述通道的状态与所连控制器。"
+    },
+    fig: "lut"
+  },
+  {
+    id: "d14",
+    q: "SPOOLing 系统的三个组成部分是（ ）。",
+    opts: [
+      "输入井和输出井、输入缓冲区和输出缓冲区、输入进程和输出进程",
+      "设备控制器、通道、设备驱动程序",
+      "DCT、COCT、CHCT",
+      "内存、磁盘、打印机"
+    ],
+    ans: 0,
+    ex: "SPOOLing（假脱机）由「井（磁盘上的存储区）+ 内存缓冲区 + 输入/输出进程」三部分组成，核心是把对独占设备的直接操作改成对磁盘井的排队操作。",
+    why: {
+      1: "这是 I/O 硬件与软件层次，不是 SPOOLing 的组成。",
+      2: "这是设备分配用的三张控制表。",
+      3: "这是硬件清单，不构成 SPOOLing 的结构。"
+    },
+    fig: "spool"
+  },
+  {
+    id: "d15",
+    q: "SPOOLing 能提高 I/O 速度，根本原因是（ ）。",
+    opts: [
+      "把对低速设备的操作变成了对磁盘上输入井/输出井的存取",
+      "提高了打印机的机械速度",
+      "取消了设备控制器",
+      "把中断方式改成了轮询方式"
+    ],
+    ans: 0,
+    ex: "用户进程写输出时只是写入磁盘上的输出井（速度快），真正的打印由输出进程在后台慢慢做。用户感知到的 I/O 速度因此大幅提升，同时独占设备被改造成了共享设备。",
+    why: {
+      1: "机械速度由硬件决定，SPOOLing 改变不了。",
+      2: "SPOOLing 仍要通过控制器访问设备。",
+      3: "轮询是效率最低的方式，方向相反。"
+    },
+    fig: "spool"
+  },
+  {
+    id: "d16",
+    q: "磁盘访问时间由哪三部分组成？",
+    opts: [
+      "寻道时间 + 旋转延迟时间 + 传输时间",
+      "排队时间 + 寻道时间 + 中断时间",
+      "寻道时间 + 传输时间 + 校验时间",
+      "旋转延迟 + 缓冲时间 + 传输时间"
+    ],
+    ans: 0,
+    ex: "Ts 寻道：磁头移动到目标磁道；Tr 旋转延迟：等到目标扇区转到磁头下，平均为半周；Tt 传输：读出/写入数据本身。三者相加才是完整的一次访问。",
+    why: {
+      1: "排队与中断不是磁盘访问时间的标准组成部分。",
+      2: "校验通常包含在传输与控制开销中，教材不单列。",
+      3: "缓冲是内存侧的概念，不属于磁盘访问时间。"
+    },
+    fig: "accessTime"
+  },
+  {
+    id: "d17",
+    q: "磁盘转速为 6000 r/min，则平均旋转延迟约为（ ）。",
+    opts: ["10 ms", "5 ms", "2.5 ms", "20 ms"],
+    ans: 1,
+    ex: "转一周时间 = 60 000 ms ÷ 6000 = 10 ms；平均旋转延迟取半周 = 5 ms。公式：Tr = 1/(2r)，r 为每秒转数。",
+    why: {
+      0: "10 ms 是一整周的时间，没有取平均。",
+      2: "2.5 ms 相当于四分之一周，取少了。",
+      3: "20 ms 是转两周的时间。"
+    },
+    fig: "accessTime"
+  },
+  {
+    id: "d18",
+    q: "SSTF（最短寻道时间优先）算法的主要缺点是（ ）。",
+    opts: ["平均寻道时间长", "可能产生饥饿现象", "实现过于复杂", "需要预知未来请求"],
+    ans: 1,
+    ex: "SSTF 每次挑离当前磁头最近的请求，远处请求可能被源源不断的近处请求「插队」，长期得不到服务，即饥饿。SCAN 系列通过固定扫描方向解决了这个问题。",
+    why: {
+      0: "SSTF 的平均寻道时间优于 FCFS。",
+      2: "实现只需比较距离，并不复杂。",
+      3: "它只看当前队列，不需要预知未来。"
+    },
+    fig: "sched",
+    cap: "SSTF 的总移动距离 236 道，明显优于 FCFS 的 640 道"
+  },
+  {
+    id: "d19",
+    q: "与 SCAN 相比，C-SCAN 的主要改进是（ ）。",
+    opts: [
+      "只在一个方向上服务请求，回扫时不服务，使各磁道的等待更均匀",
+      "每次只服务一个请求",
+      "不需要移动磁头",
+      "按请求到达顺序服务"
+    ],
+    ans: 0,
+    ex: "SCAN 折返时两侧磁道的等待时间差异较大（刚扫过的一端要等很久）。C-SCAN 到端点后快速回到另一端且不服务，只朝一个方向服务，于是各磁道的平均等待更接近。",
+    why: {
+      1: "这是每次服务数量的误解，C-SCAN 一次扫描会服务沿途所有请求。",
+      2: "不移动磁头就无法寻道。",
+      3: "按到达顺序服务是 FCFS。"
+    },
+    fig: "scanDir"
+  },
+  {
+    id: "d20",
+    q: "当某些磁道被高频访问、磁头长期停留在该区域时，称为磁臂粘着。解决它的算法是（ ）。",
+    opts: ["FCFS", "SSTF", "N-Step-SCAN 与 FSCAN", "LRU"],
+    ans: 2,
+    ex: "N-Step-SCAN 把请求队列切成若干长度为 N 的子队列，逐个用 SCAN 处理；FSCAN 简化为两个队列，当前队列扫描期间新到的请求放入下一轮。二者都能避免磁头被某一区域「粘住」。",
+    why: {
+      0: "FCFS 不优化寻道，也不会粘着，但效率低。",
+      1: "SSTF 恰恰最容易粘着。",
+      3: "LRU 是页面置换算法，与磁盘调度无关。"
+    },
+    fig: "scanDir"
+  },
+  {
+    id: "d21",
+    q: "RAID 1 的磁盘利用率是（ ）。",
+    opts: ["100%", "50%", "(N−1)/N", "取决于条带大小"],
+    ans: 1,
+    ex: "RAID 1 采用镜像：每份数据都完整复制一份，总容量一半用于备份，利用率 50%。换来的是极高的可靠性 —— 一块盘坏了另一块还有完整数据。",
+    why: {
+      0: "100% 是 RAID 0 的利用率（无冗余，但坏一块全丢）。",
+      2: "(N−1)/N 是 RAID 5 等的利用率，因为有校验开销。",
+      3: "RAID 1 与条带无关，固定 50%。"
+    },
+    fig: "raid"
+  },
+  {
+    id: "d22",
+    q: "RAID 5 的特点是（ ）。",
+    opts: [
+      "有专门的校验盘，校验数据集中存放",
+      "采用条带 + 分布式校验，无专门校验盘，坏一块可恢复",
+      "完全不做冗余，追求速度",
+      "用两块盘互为镜像"
+    ],
+    ans: 1,
+    ex: "RAID 5 把奇偶校验信息分散存放在各块盘上（轮流坐庄），因此没有单独的校验盘瓶颈，同时具备单盘容错能力，利用率 (N−1)/N。",
+    why: {
+      0: "专用校验盘是 RAID 3/4 的特点，会成为写入瓶颈。",
+      2: "不做冗余的是 RAID 0。",
+      3: "互为镜像是 RAID 1。"
+    },
+    fig: "raid"
+  }
+];
+/* ==== DATA:CHOICE:END ==== */
+/* ==== DATA:FILL:BEGIN ==== */
+BANK.fill = [
+  {
+    id: "g1",
+    q: "块设备又称 ______ 设备，典型代表是磁盘、磁带；其特点可寻址、速度高、随机访问，I/O 常采用 ______ 方式。",
+    ans: [["存储"], ["DMA"]],
+    w: "5em",
+    ex: "块设备以「块」为单位（512B~32KB，通常 512B）读写，能随机定位任意块，因此适合 DMA 整块搬运。",
+    fig: "ioStack",
+    cap: "块设备与字符设备在 I/O 栈中的位置"
+  },
+  {
+    id: "g2",
+    q: "字符设备以 ______ 为传送单位，速度低、不可寻址，I/O 常采用 ______ 驱动方式。",
+    ans: [["字节", "字符"], ["中断"]],
+    w: "5em",
+    ex: "键盘、行式打印机每次只产生/接收一个字节，无法定位，只能靠中断逐字节驱动。",
+    fig: "ioStack"
+  },
+  {
+    id: "g3",
+    q: "I/O 设备由机械部分和电子部分组成，机械部分是设备本身，电子部分称为设备控制器，又称 ______。",
+    ans: [["适配器", "Adapter", "适配卡"]],
+    w: "6em",
+    ex: "控制器/适配器负责在设备主体与主机之间建立连接与通信；在微机中常做成插卡，称控制器卡。",
+    fig: "ctrl",
+    cap: "设备控制器的位置与内部组成"
+  },
+  {
+    id: "g4",
+    q: "设备控制器由三部分组成：与 ______ 的接口、与 ______ 的接口、以及实现设备控制的 ______。",
+    ans: [["CPU", "主机"], ["设备"], ["I/O 逻辑", "I/O逻辑", "IO逻辑"]],
+    w: "6em",
+    ex: "CPU 侧接口负责与总线交换命令/数据；设备侧接口按命令控制设备动作；I/O 逻辑完成对设备的控制译码。",
+    fig: "ctrl"
+  },
+  {
+    id: "g5",
+    q: "通道是一种特殊的 ______，其指令类型单一，且通道内没有 ______。",
+    ans: [["处理机", "处理器"], ["内存", "存储器"]],
+    w: "6em",
+    ex: "通道能独立执行通道程序，故称「特殊的处理机」；但它只能执行 I/O 指令，且自身不带内存，共享主存。",
+    fig: "channels",
+    cap: "通道在主机与控制器之间的位置"
+  },
+  {
+    id: "g6",
+    q: "字节多路通道以 ______ 为传送单位，适合连接打印机、终端等 ______ 速外设。",
+    ans: [["字节"], ["中低", "低"]],
+    w: "5em",
+    ex: "一个外设交换完一个字节就立即让出通道，多个外设交叉使用通道，因此适合中低速设备。",
+    fig: "channels"
+  },
+  {
+    id: "g7",
+    q: "数组选择通道以 ______ 为传送单位，适合连接磁盘等 ______ 外设，但通道通常被一台设备 ______，用完才释放。",
+    ans: [["块", "数据块"], ["高速"], ["专用", "独占"]],
+    w: "5em",
+    ex: "选择通道速率高，但一次只能服务一台设备，设备利用率低，于是有了数组多路通道。",
+    fig: "channels"
+  },
+  {
+    id: "g8",
+    q: "数组多路通道综合了字节多路通道的「______」与选择通道的「______」两个优点。",
+    ans: [["并行", "并行性"], ["高速"]],
+    w: "5em",
+    ex: "它利用一台设备「读写定位」的时间去与另一台设备交换信息，既并行又保持高速。",
+    fig: "channels"
+  },
+  {
+    id: "g9",
+    q: "I/O 控制方式的发展经历四个阶段：______、______、______、______。",
+    ans: [["程序直接控制方式", "程序直接控制", "程序查询方式"], ["中断驱动方式", "中断控制方式", "中断方式"], ["DMA控制方式", "DMA方式", "DMA"], ["通道控制方式", "通道方式", "通道"]],
+    w: "9em",
+    ex: "演进的本质是不断减少主机对 I/O 的干预：字节级 → 块级 → 一组数据块级。",
+    fig: "ctrlModes",
+    cap: "四种 I/O 控制方式的干预粒度对比"
+  },
+  {
+    id: "g10",
+    q: "程序直接控制方式中，CPU 与外设只能 ______ 工作，且一段时间内只能与 ______ 台外设交换数据，也无法发现硬件错误。",
+    ans: [["串行"], ["一", "1"]],
+    w: "5em",
+    ex: "CPU 反复查询状态寄存器（轮询），期间不能做别的计算，CPU 与外设无法并行。",
+    fig: "ctrlModes"
+  },
+  {
+    id: "g11",
+    q: "中断驱动方式要求 CPU 与设备控制器之间有 ______ 线，并在控制/状态寄存器中设置 ______ 位。",
+    ans: [["中断请求", "中断请求信号"], ["中断允许", "中断屏蔽"]],
+    w: "7em",
+    ex: "数据寄存器装满后发出中断请求，CPU 响应后取走数据；但每字节一次中断，频繁中断会丢数据。",
+    fig: "ctrlModes"
+  },
+  {
+    id: "g12",
+    q: "DMA 控制器设置四类寄存器：控制/状态寄存器 CR、______ MAR、______ DR、______ DC。",
+    ans: [["内存地址寄存器"], ["数据寄存器"], ["数据计数器", "计数器"]],
+    w: "8em",
+    ex: "MAR 存内存源/目标地址，DR 暂存搬运的数据，DC 记录本次还要读写的字节数，减到 0 即整块完成。",
+    fig: "dmaRegs",
+    cap: "DMA 控制器的四类寄存器"
+  },
+  {
+    id: "g13",
+    q: "DMA 方式数据传送的基本单位是 ______，仅在传送的 ______ 和 ______ 需要 CPU 干预。",
+    ans: [["数据块", "块"], ["开始", "起始"], ["结束", "末尾"]],
+    w: "5em",
+    ex: "整块搬运由 DMA 控制器完成，CPU 干预从「每字节」降到「每块」，效率大幅提高。",
+    fig: "ctrlModes"
+  },
+  {
+    id: "g14",
+    q: "通道指令的格式包括 ______、______、______、通道程序结束位 P 和记录结束位 R。",
+    ans: [["操作码"], ["计数", "计数位"], ["内存地址", "内存地址位"]],
+    w: "6em",
+    ex: "操作码规定读/写等操作；计数是本次读写的字节数；内存地址是数据来源或去向。",
+    fig: "channels"
+  },
+  {
+    id: "g15",
+    q: "通道指令中 P=______ 表示这是通道程序的最后一条指令；R=1 表示该指令处理的数据是最后一个 ______。",
+    ans: [["1"], ["记录"]],
+    w: "5em",
+    ex: "P 标志整个通道程序结束，R 标志一个记录结束；P=0、R=1 表示本记录完但程序未结束。",
+    fig: "channels"
+  },
+  {
+    id: "g16",
+    q: "按设备固有属性，设备分为独享设备、______ 设备和 ______ 设备。",
+    ans: [["共享"], ["虚拟"]],
+    w: "5em",
+    ex: "独享设备（打印机）一次只给一个进程；共享设备（磁盘）可被多进程交替使用；虚拟设备由 SPOOLing 模拟。",
+    fig: "spool"
+  },
+  {
+    id: "g17",
+    q: "设备独立性又称 ______，它使用户程序独立于具体物理设备，其实现依靠 ______（LUT）。",
+    ans: [["设备无关性"], ["逻辑设备表"]],
+    w: "7em",
+    ex: "用户用逻辑设备名申请，系统查 LUT 换成物理设备；好处是分配灵活、易于实现 I/O 重定向。",
+    fig: "lut",
+    cap: "逻辑设备表 LUT 的映射关系"
+  },
+  {
+    id: "g18",
+    q: "LUT 的设置：单用户系统中整个系统设 ______ 张；多用户系统中为每个用户设 ______ 张。",
+    ans: [["一", "1"], ["一", "1"]],
+    w: "4em",
+    ex: "单用户不必区分用户，全局一张省空间；多用户每人一张才能互不干扰。",
+    fig: "lut"
+  },
+  {
+    id: "g19",
+    q: "SPOOLing 又称 ______ 技术，其系统由输入井和输出井、输入缓冲区和输出缓冲区、以及 ______ 进程和 ______ 进程组成。",
+    ans: [["假脱机"], ["输入"], ["输出"]],
+    w: "6em",
+    ex: "输入进程 SPi 把数据从设备预先读入输入井；输出进程 SP0 把输出井的数据真正送到设备。",
+    fig: "spool",
+    cap: "SPOOLing 系统的组成"
+  },
+  {
+    id: "g20",
+    q: "SPOOLing 中，输入井和输出井是在 ______ 上开辟的存储区域，它把独享设备改造成了 ______ 设备。",
+    ans: [["磁盘", "外存"], ["共享", "虚拟共享"]],
+    w: "5em",
+    ex: "对磁盘的存取远快于打印机，用户请求打印只是写入输出井并排队，因此感觉独占了一台打印机。",
+    fig: "spool"
+  },
+  {
+    id: "g21",
+    q: "磁盘访问时间由三部分组成：______ 时间、______ 时间和 ______ 时间。",
+    ans: [["寻道"], ["旋转延迟", "旋转"], ["传输", "传送", "数据传送"]],
+    w: "6em",
+    ex: "Ts 是磁头移到目标磁道，Tr 是等目标扇区转到磁头下，Tt 是实际读写字节的时间。",
+    fig: "accessTime",
+    cap: "磁盘访问时间的三个组成部分"
+  },
+  {
+    id: "g22",
+    q: "平均旋转延迟时间等于磁盘转一周时间的 ______，即 Tr = ______（r 为每秒转数）。",
+    ans: [["一半", "1/2"], ["1/(2r)", "1/2r", "0.5/r"]],
+    w: "6em",
+    ex: "目标扇区平均要等半圈才转到磁头下，故取一周时间的一半；一周时间为 1/r。",
+    fig: "accessTime"
+  },
+  {
+    id: "g23",
+    q: "磁盘调度中，______ 算法又称电梯调度算法；为消除「磁臂粘着」现象，可采用 ______ 算法或 FSCAN。",
+    ans: [["SCAN", "扫描"], ["N-Step-SCAN", "N步SCAN", "N-STEP-SCAN", "N 步 SCAN"]],
+    w: "8em",
+    ex: "SCAN 先看移动方向再看距离，像电梯；某磁道被高频访问会让磁头停留不动（磁臂粘着），故把请求分成长度 N 的子队列，队列内 SCAN、队列间 FCFS。",
+    fig: "scanDir",
+    cap: "SCAN 与 C-SCAN 的磁头移动方向"
+  },
+  {
+    id: "g24",
+    q: "RAID 的中文名称是 ______；RAID 1 采用磁盘 ______，磁盘利用率只有 ______；RAID 5 把奇偶校验信息 ______ 存放在各磁盘上。",
+    ans: [["廉价磁盘冗余阵列", "独立磁盘冗余阵列"], ["镜像", "镜像备份"], ["50%", "50％", "百分之五十"], ["分布式", "分散", "分布"]],
+    w: "7em",
+    ex: "RAID 1 每份数据写两份，故容量利用率 50%；RAID 5 无专用校验盘，校验块轮流分布在各盘，读性能与可靠性兼顾。",
+    fig: "raid",
+    cap: "RAID 各级别的冗余方式"
+  }
+];
+/* ==== DATA:FILL:END ==== */
+/* ==== DATA:CALC:BEGIN ==== */
+BANK.calc = [
+  {
+    id: "c1",
+    q: "某磁盘寻道时间 Ts = 10 ms，转速 10000 r/min，每磁道 320 个扇区，每扇区 512 B。要读取一个含 2560 个扇区的文件（约 1.3 MB），分别按「顺序组织」与「随机访问」估算访问时间。",
+    given: [
+      "寻道时间 Ts = 10 ms",
+      "转速 r = 10000 r/min",
+      "每磁道扇区数 = 320，每扇区 = 512 B",
+      "文件大小 = 2560 个扇区 = 2560 × 512 B = 1.3 MB"
+    ],
+    ask: ["磁盘转一周需要多少 ms？平均旋转延迟 Tr 是多少？", "读一个磁道（320 扇区）的传输时间 Tt 是多少？", "顺序存放时读完整文件需要多少 ms？", "随机访问时读完整文件需要多少 ms？"],
+    formula: [
+      ["转一周时间", "T = 60 / r（r 单位为 r/min，结果单位 ms）"],
+      ["平均旋转延迟", "Tr = T / 2 = 1 / (2 × 每秒转数)"],
+      ["读一个磁道的传输时间", "Tt = T × (本磁道要读的扇区数 / 每磁道扇区数)"],
+      ["访问时间", "Ta = Ts + Tr + Tt"],
+      ["顺序读多磁道", "第一道 Ts+Tr+Tt，其后每道只需 Tr+Tt（不用重新寻道）"]
+    ],
+    rules: [
+      "转速换算：10000 r/min ÷ 60 = 166.67 r/s，故转一周 T = 60 / 10000 s = 6 ms。",
+      "平均旋转延迟取半周，Tr = 6 / 2 = 3 ms。",
+      "读满一整道相当于转一周，Tt = 6 ms；读一个扇区则 Tt = 6 / 320 = 0.01875 ms。",
+      "顺序存放时数据在同一柱面相邻磁道，磁头不用再寻道，只有第一道付一次 Ts。",
+      "随机访问时每个扇区都可能不在当前磁道，必须每扇区都重新寻道。"
+    ],
+    steps: [
+      "**求周期**：T = 60 ÷ 10000 s = 0.006 s = 6 ms；平均旋转延迟 Tr = 6 ÷ 2 = 3 ms。",
+      "**读满一道**：Tt = 6 ms（320 个扇区正好转一周）。",
+      "**顺序**：整文件 2560 ÷ 320 = 8 道。第 1 道 = 10 + 3 + 6 = 19 ms；其余 7 道不寻道，每道 3 + 6 = 9 ms。总时间 = 19 + 7 × 9 = **82 ms = 0.082 s**。",
+      "**随机**：单个扇区 Ta = 10 + 3 + 6/320 = 10 + 3 + 0.01875 = 13.01875 ms。总时间 = 2560 × 13.01875 = **33328 ms ≈ 33.3 s**。",
+      "**结论**：顺序访问 82 ms，随机访问 33.3 s，相差约 400 倍，所以文件应尽量连续存放，并配合磁盘调度减少寻道。"
+    ],
+    ans: "顺序：82 ms（0.082 s）　　随机：33328 ms ≈ 33.3 s",
+    fig: "accessTime",
+    cap: "访问时间 = 寻道 + 旋转延迟 + 传输"
+  },
+  {
+    id: "c2",
+    q: "某磁盘转速 7200 r/min，每磁道 500 个扇区，寻道时间 Ts = 8 ms。现要读取连续两个磁道上的全部数据，求总访问时间。",
+    given: ["转速 r = 7200 r/min", "每磁道扇区数 = 500", "Ts = 8 ms", "读取范围：连续 2 个磁道（共 1000 个扇区）"],
+    ask: ["转一周时间与平均旋转延迟", "两个磁道的传输时间", "总访问时间（只寻道一次）"],
+    formula: [
+      ["转一周时间", "T = 60 / r"],
+      ["平均旋转延迟", "Tr = T / 2"],
+      ["传输时间", "Tt = T × 读取磁道数（读满整道）"],
+      ["总访问时间", "Ta = Ts + Tr + Tt"]
+    ],
+    rules: [
+      "7200 r/min ÷ 60 = 120 r/s，T = 1/120 s = 8.333 ms。",
+      "平均旋转延迟为半周：Tr = 8.333 / 2 = 4.167 ms。",
+      "连续磁道同处一个柱面，磁头换道由电子切换完成，本题按「只需一次寻道」处理。",
+      "读满两个磁道相当于转两周，Tt = 2 × 8.333 = 16.667 ms。"
+    ],
+    steps: [
+      "**周期**：T = 60 ÷ 7200 s = 8.333 ms。",
+      "**平均旋转延迟**：Tr = 8.333 ÷ 2 = 4.167 ms。",
+      "**传输时间**：两整道 = 2 × 8.333 = 16.667 ms。",
+      "**合计**：Ta = 8 + 4.167 + 16.667 = **28.83 ms**。",
+      "**注意**：若题目说明两磁道分属不同柱面，则要再加一次 Ts，结果变为 36.83 ms；审题先看「连续/同一柱面」。"
+    ],
+    ans: "转一周 8.333 ms，平均旋转 4.167 ms，传输 16.667 ms，总计 ≈ 28.83 ms",
+    fig: "diskStruct",
+    cap: "连续磁道同处一个柱面：换道由电子切换完成，只需一次寻道"
+  },
+  {
+    id: "c3",
+    q: "磁头当前位于 53 号磁道，请求队列依次为 98, 183, 37, 122, 14, 124, 65, 67。分别用 FCFS 与 SSTF 求磁头移动的总磁道数，并写出 SSTF 的服务顺序。",
+    given: ["当前磁头位置：53", "请求序列：98, 183, 37, 122, 14, 124, 65, 67", "移动代价 = 相邻两次服务磁道号之差的绝对值"],
+    ask: ["FCFS 的总移动道数", "SSTF 的总移动道数", "SSTF 的服务顺序，以及它可能带来的问题"],
+    formula: [
+      ["单次移动道数", "|本次磁道号 − 上次磁道号|"],
+      ["总移动道数", "Σ|本次 − 上次|（起点为当前磁头位置）"],
+      ["平均寻道长度", "总移动道数 ÷ 请求个数"],
+      ["SSTF 选择规则", "每次在剩余请求中选与当前磁头距离最小者"]
+    ],
+    rules: [
+      "FCFS 严格按到达顺序服务，不做任何排序。",
+      "SSTF 每服务完一个请求就要在「剩余请求」中重新找最近的，不能一次排好序。",
+      "距离相同（左右等距）时可任选，但要说明选择，不同选择可能得到不同但同样合法的结果。",
+      "SSTF 只贪心看距离、不看方向，远端请求可能长期得不到服务，即「饥饿」。"
+    ],
+    steps: [
+      "**FCFS**：53→98→183→37→122→14→124→65→67。",
+      "逐段距离：45 + 85 + 146 + 85 + 108 + 110 + 59 + 2 = **640 道**。",
+      "**SSTF**：从 53 出发，最近是 65（差 12）；从 65 最近是 67（差 2）；从 67 最近是 37（差 30）；从 37 最近是 14（差 23）；从 14 最近的剩下 98（差 84）；再从 98 到 122（24）；122 到 124（2）；最后到 183（59）。",
+      "逐段距离：12 + 2 + 30 + 23 + 84 + 24 + 2 + 59 = **236 道**。",
+      "**对比**：SSTF 比 FCFS 少移动 404 道，但请求 183 被一直推到最后，若不断有近距离请求到达，183 可能永远等不到——这就是饥饿。"
+    ],
+    ans: "FCFS：640 道　　SSTF：236 道　　顺序 53→65→67→37→14→98→122→124→183",
+    fig: "sched",
+    cap: "同一请求序列下 FCFS 与 SSTF 的磁头轨迹"
+  },
+  {
+    id: "c4",
+    q: "磁头当前在 53 号磁道，正朝磁道号增大的方向移动，请求为 98, 183, 37, 122, 14, 124, 65, 67，磁道范围 0~199。分别求 SCAN（到端点折返）与 C-SCAN（到端点后直接回 0，回程不服务）的总移动道数。",
+    given: ["当前磁头位置：53，移动方向：增大", "请求：98, 183, 37, 122, 14, 124, 65, 67", "磁道号范围 0 ~ 199", "SCAN 到 199 后折返；C-SCAN 到 199 后直接回到 0 再单向服务"],
+    ask: ["SCAN 的服务顺序与总移动道数", "C-SCAN 的服务顺序与总移动道数", "两种算法各自解决了什么问题"],
+    formula: [
+      ["SCAN 规则", "沿当前方向一直走到端点，途中遇到的请求顺路服务；到端点后反向，再服务剩余请求"],
+      ["C-SCAN 规则", "单向（如只向磁道号增大）服务到端点，然后快速回到 0 端，回程不服务，再从 0 开始单向服务"],
+      ["总移动道数", "把磁头实际走过的每一段相加（含到端点和回程）"],
+      ["平均寻道长度", "总移动道数 ÷ 请求个数"]
+    ],
+    rules: [
+      "53 向增大方向，先去处理比 53 大的：65、67、98、122、124、183，再走到 199 端点。",
+      "SCAN 折返后由大到小服务剩下的 37、14，不必回到 0。",
+      "C-SCAN 到 199 后回 0 的这 199 道要计入磁头移动（多数教材与 408 真题口径），之后从 0 向增大方向服务 14、37。",
+      "若题目明确「不计回程」，C-SCAN 结果为 146 + 37 = 183 道；答题时写清口径即可。"
+    ],
+    steps: [
+      "**SCAN 去程**：53→65→67→98→122→124→183→199，距离 = 199 − 53 = 146 道。",
+      "**SCAN 回程**：199→37→14，距离 = 199 − 14 = 185 道。",
+      "SCAN 合计 = 146 + 185 = **331 道**；平均 = 331 ÷ 8 ≈ 41.4 道。",
+      "**C-SCAN 去程**：53→…→199 同为 146 道；**回程**：199→0 为 199 道（空跑不服务）；**再服务**：0→14→37 为 37 道。",
+      "C-SCAN 合计 = 146 + 199 + 37 = **382 道**。若不计回程则为 183 道。",
+      "**意义**：SCAN 兼顾方向，避免 SSTF 的饥饿；C-SCAN 只单向服务，使各磁道被服务的等待时间更均匀，解决 SCAN 对中间磁道有利、两端不公平的问题。"
+    ],
+    ans: "SCAN：331 道　　C-SCAN：382 道（含回程 199 道；不计回程为 183 道）",
+    fig: "scanDir",
+    cap: "SCAN 折返 vs C-SCAN 单向 + 快速回 0"
+  },
+  {
+    id: "c5",
+    q: "要把 1 MB 数据从磁盘读入内存。分别用「中断驱动方式」「DMA 方式（每次传 4 KB）」「通道方式」，各需要 CPU 干预多少次？这说明了什么规律？",
+    given: ["数据量 = 1 MB = 1024 × 1024 B = 1048576 B", "中断方式：每传 1 个字节中断一次", "DMA：每次传 4 KB = 4096 B，块首块尾各干预一次", "通道：执行一个通道程序完成整批传送"],
+    ask: ["中断方式的干预次数", "DMA 方式的干预次数", "通道方式的干预次数", "三种方式体现的演进规律"],
+    formula: [
+      ["中断次数", "数据字节数 ÷ 每次中断传送的字节数（此处为 1 B）"],
+      ["DMA 干预次数", "数据字节数 ÷ 每块字节数"],
+      ["通道干预次数", "通道程序条数（本题整批数据 1 次）"],
+      ["1 MB 换算", "1 MB = 2^20 B = 1048576 B"]
+    ],
+    rules: [
+      "中断方式下设备控制器的数据寄存器通常只能放 1 个字节，装满就中断一次。",
+      "DMA 以「数据块」为单位搬运，CPU 只在整块开始与结束时介入，本题按每块计 1 次干预。",
+      "通道以「一组数据块」为单位，执行通道程序期间 CPU 完全不参与。",
+      "比较时统一用 2^20 口径，若题目给「1 MB = 10^6 B」则按题目换算，结论趋势不变。"
+    ],
+    steps: [
+      "**中断**：1048576 B ÷ 1 B = **1048576 次**（约 105 万次）。",
+      "**DMA**：1048576 B ÷ 4096 B = **256 次**。",
+      "**通道**：一条通道程序即可覆盖全部数据块，CPU 干预 **1 次**。",
+      "**对比**：105 万 → 256 → 1，干预粒度从「字节」到「块」再到「一组块」，CPU 负担逐级下降。",
+      "**规律**：I/O 控制方式演进的核心就是不断减少主机对 I/O 的干预，把 CPU 解放出来做计算，同时提高设备与 CPU 的并行度。"
+    ],
+    ans: "中断 1048576 次　　DMA 256 次　　通道 1 次",
+    fig: "ctrlModes",
+    cap: "四种 I/O 控制方式的 CPU 干预粒度"
+  }
+];
+/* ==== DATA:CALC:END ==== */
+/* ==== DATA:CODE:BEGIN ==== */
+BANK.code = [
+  {
+    id: "q1",
+    q: "补全 FCFS 磁盘调度的总移动道数统计。磁头从 53 号磁道出发，按请求到达顺序服务。",
+    code: `pos = 53
+req = [98, 183, 37, 122, 14, 124, 65, 67]
+total = 0
+
+for t in req:
+    # TODO: 累加本次移动距离，并把磁头移到 t
+    pass
+
+print(total)`,
+    hints: [
+      "移动距离是绝对值：`abs(t - pos)`，不要写成 `t - pos`，否则反向会变成负数。",
+      "每服务完一个请求，磁头就停在它上面，所以要更新 `pos = t`。",
+      "先加距离再更新 pos，顺序反了会算错。"
+    ],
+    ans: `pos = 53
+req = [98, 183, 37, 122, 14, 124, 65, 67]
+total = 0
+
+for t in req:
+    total += abs(t - pos)   # 本次移动距离
+    pos = t                 # 磁头移到当前磁道
+
+print(total)`,
+    note: "输出 640。FCFS 不做任何优化，只按到达顺序走，公平但平均寻道长。\n把 640 与 SSTF 的 236 对比，就能看出调度的价值。",
+    out: "640"
+  },
+  {
+    id: "q2",
+    q: "补全 SSTF 的第一步：在剩余请求中选出离当前磁头 `pos` 最近的一个磁道。",
+    code: `pos = 53
+req = [98, 183, 37, 122, 14, 124, 65, 67]
+
+# TODO: 用一行选出离 pos 最近的磁道
+nxt = None
+
+print(nxt, abs(nxt - pos))`,
+    hints: [
+      "`min(可迭代对象, key=函数)` 可以按自定义规则取最小。",
+      "key 用 `lambda x: abs(x - pos)`，即「距离」。",
+      "SSTF 每服务一个请求都要重新算一次，不能一次排完序。"
+    ],
+    ans: `pos = 53
+req = [98, 183, 37, 122, 14, 124, 65, 67]
+
+nxt = min(req, key=lambda x: abs(x - pos))
+
+print(nxt, abs(nxt - pos))`,
+    note: "输出 `65 12`：65 号磁道离 53 最近。\n真实 SSTF 还需在循环里 `req.remove(nxt)` 再更新 `pos`，否则会反复选中同一个请求。",
+    out: "65 12"
+  },
+  {
+    id: "q3",
+    q: "用一行公式计算：8 块 4 GB 磁盘组成 RAID 1 与 RAID 5 时，各自的可用容量和磁盘利用率。",
+    code: `disk_gb = 4
+n = 8
+
+# TODO: RAID1 可用容量（每两份数据互为镜像）
+raid1 = 0
+# TODO: RAID5 可用容量（损失一块盘的容量做校验）
+raid5 = 0
+
+print(raid1, raid1 / (n * disk_gb) * 100)
+print(raid5, raid5 / (n * disk_gb) * 100)`,
+    hints: [
+      "RAID 1 每份数据存两份，实际可用 = 总容量的一半。",
+      "RAID 5 允许坏一块盘，可用容量 = (n − 1) × 单盘容量。",
+      "利用率 = 可用容量 ÷ 物理总容量 × 100%。"
+    ],
+    ans: `disk_gb = 4
+n = 8
+
+raid1 = n // 2 * disk_gb          # 镜像：只用一半
+raid5 = (n - 1) * disk_gb         # 一块盘的容量用于校验
+
+print(raid1, raid1 / (n * disk_gb) * 100)
+print(raid5, raid5 / (n * disk_gb) * 100)`,
+    note: "输出 16 GB / 50.0%，28 GB / 87.5%。\nRAID 1 可靠性最高但浪费一半；RAID 5 用一块盘的开销换来容错，利用率明显更高。",
+    out: "16 50.0\n28 87.5"
+  }
+];
+/* ==== DATA:CODE:END ==== */
+</script>
+
+<script>
+/* ============================================================
+   解析配图（内联 SVG，随主题变色）
+   ============================================================ */
+window.FIG = {
+  ioStack: `<div class="figcap">主机 I/O 四级结构：CPU/内存 → 通道 → 设备控制器 → 设备</div>
+  <svg viewBox="0 0 720 250" role="img" aria-label="I/O系统四级结构">
+    <rect class="bx-hl" x="252" y="12" width="216" height="40" rx="6"/>
+    <text class="t" x="300" y="37">CPU + 内存</text>
+    <path class="ln" d="M360 52 L360 82" marker-end="url(#m1)"/>
+    <rect class="bx-hl" x="252" y="86" width="216" height="40" rx="6"/>
+    <text class="t" x="322" y="111">通道</text>
+    <path class="ln" d="M300 126 L140 158" marker-end="url(#m1)"/>
+    <path class="ln" d="M360 126 L360 158" marker-end="url(#m1)"/>
+    <path class="ln" d="M420 126 L580 158" marker-end="url(#m1)"/>
+    <rect class="bx" x="40" y="162" width="200" height="38" rx="6"/>
+    <text class="t2" x="66" y="186">设备控制器 1</text>
+    <rect class="bx" x="260" y="162" width="200" height="38" rx="6"/>
+    <text class="t2" x="286" y="186">设备控制器 2</text>
+    <rect class="bx" x="480" y="162" width="200" height="38" rx="6"/>
+    <text class="t2" x="506" y="186">设备控制器 n</text>
+    <path class="ln" d="M140 200 L140 214" marker-end="url(#m1)"/>
+    <path class="ln" d="M360 200 L360 214" marker-end="url(#m1)"/>
+    <path class="ln" d="M580 200 L580 214" marker-end="url(#m1)"/>
+    <text class="t2" x="112" y="232">磁盘 / 打印机 / 终端</text>
+    <text class="t2" x="470" y="232">一台控制器可带多台同类设备</text>
+    <defs><marker id="m1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7 Z" fill="var(--muted)"/></marker></defs>
+  </svg>`,
+
+  ctrl: `<div class="figcap">设备控制器的三部分：两个接口 + 一段 I/O 逻辑</div>
+  <svg viewBox="0 0 720 196" role="img" aria-label="设备控制器组成">
+    <rect class="dash" x="12" y="14" width="696" height="150" rx="8"/>
+    <text class="t2" x="24" y="34">设备控制器（适配器）</text>
+    <rect class="bx-hl" x="32" y="48" width="180" height="52" rx="6"/>
+    <text class="t" x="46" y="70">与 CPU 的接口</text>
+    <text class="t2" x="46" y="90">数据 / 地址 / 控制线</text>
+    <rect class="bx" x="244" y="48" width="216" height="52" rx="6"/>
+    <text class="t" x="258" y="70">I/O 逻辑</text>
+    <text class="t2" x="258" y="90">译码命令、控制设备动作</text>
+    <rect class="bx" x="492" y="48" width="196" height="52" rx="6"/>
+    <text class="t" x="506" y="70">与设备的接口</text>
+    <text class="t2" x="506" y="90">数据 / 状态 / 控制信号</text>
+    <rect class="bx-amb" x="32" y="112" width="180" height="38" rx="5"/>
+    <text class="t2" x="46" y="136">控制/状态寄存器</text>
+    <rect class="bx-amb" x="244" y="112" width="216" height="38" rx="5"/>
+    <text class="t2" x="258" y="136">数据寄存器（缓冲一个字/字节）</text>
+    <text class="t2" x="12" y="186">CPU 通过「与 CPU 的接口」发命令、读状态；控制器再去驱动机械部分</text>
+  </svg>`,
+
+  channels: `<div class="figcap">三种通道：低速交叉、高速独占、高速交叉</div>
+  <svg viewBox="0 0 720 208" role="img" aria-label="三种通道类型对比">
+    <rect class="bx" x="12" y="26" width="220" height="146" rx="8"/>
+    <text class="t" x="26" y="50">字节多路通道</text>
+    <text class="t2" x="26" y="76">设备：打印机、终端</text>
+    <text class="t2" x="26" y="98">单位：字节</text>
+    <text class="t2" x="26" y="120">多设备交叉传送</text>
+    <text class="t2" x="26" y="142">一个字节后立刻让出</text>
+    <rect class="bx" x="250" y="26" width="220" height="146" rx="8"/>
+    <text class="t" x="264" y="50">数组选择通道</text>
+    <text class="t2" x="264" y="76">设备：磁盘等高速外设</text>
+    <text class="t2" x="264" y="98">单位：数据块</text>
+    <text class="t2" x="264" y="120">一段时期被一台设备独占</text>
+    <text class="t2" x="264" y="142">释放后才给下一台</text>
+    <rect class="bx-hl" x="488" y="26" width="220" height="146" rx="8"/>
+    <text class="t" x="502" y="50">数组多路通道</text>
+    <text class="t2" x="502" y="76">设备：高速磁盘</text>
+    <text class="t2" x="502" y="98">单位：数据块</text>
+    <text class="t2" x="502" y="120">利用「定位」时间换设备</text>
+    <text class="t2" x="502" y="142">兼得并行与高速</text>
+    <text class="t2" x="12" y="194">三者都是「特殊处理机」：指令类型单一、无自己的内存、由 CPU 启动</text>
+  </svg>`,
+
+  ctrlModes: `<div class="figcap">四种 I/O 控制方式：CPU 的干预粒度逐级变粗</div>
+  <svg viewBox="0 0 720 258" role="img" aria-label="四种IO控制方式CPU干预对比">
+    <text class="t2" x="12" y="24">CPU 干预（深色）与设备工作（浅色）</text>
+    <g>
+      <text class="t2" x="12" y="56">程序直接控制</text>
+      <rect class="bx-red" x="150" y="42" width="530" height="20" rx="4"/>
+      <text class="mono" x="150" y="80">全程忙等 / 轮询，CPU 不能做别的事</text>
+    </g>
+    <g>
+      <text class="t2" x="12" y="106">中断驱动</text>
+      <rect class="bx" x="150" y="92" width="530" height="20" rx="4"/>
+      <g fill="var(--red)">
+        <rect x="150" y="92" width="12" height="20"/><rect x="190" y="92" width="12" height="20"/>
+        <rect x="230" y="92" width="12" height="20"/><rect x="270" y="92" width="12" height="20"/>
+        <rect x="310" y="92" width="12" height="20"/><rect x="350" y="92" width="12" height="20"/>
+        <rect x="390" y="92" width="12" height="20"/><rect x="430" y="92" width="12" height="20"/>
+        <rect x="470" y="92" width="12" height="20"/><rect x="510" y="92" width="12" height="20"/>
+        <rect x="550" y="92" width="12" height="20"/><rect x="590" y="92" width="12" height="20"/>
+        <rect x="630" y="92" width="12" height="20"/>
+      </g>
+      <text class="mono" x="150" y="130">每传一个字节中断一次</text>
+    </g>
+    <g>
+      <text class="t2" x="12" y="156">DMA</text>
+      <rect class="bx" x="150" y="142" width="530" height="20" rx="4"/>
+      <rect class="bx-red" x="150" y="142" width="26" height="20" rx="4"/>
+      <rect class="bx-red" x="640" y="142" width="40" height="20" rx="4"/>
+      <text class="mono" x="150" y="180">每传一个数据块干预一次（首尾各一次）</text>
+    </g>
+    <g>
+      <text class="t2" x="12" y="206">通道</text>
+      <rect class="bx" x="150" y="192" width="530" height="20" rx="4"/>
+      <rect class="bx-red" x="150" y="192" width="16" height="20" rx="4"/>
+      <text class="mono" x="150" y="230">一组数据块只启动一次，通道程序自己跑完</text>
+    </g>
+    <text class="t2" x="12" y="250">方向：把 CPU 从 I/O 控制中一步步解放出来</text>
+  </svg>`,
+
+  dmaRegs: `<div class="figcap">DMA 控制器四类寄存器：命令、内存地址、数据、计数</div>
+  <svg viewBox="0 0 720 206" role="img" aria-label="DMA控制器寄存器">
+    <rect class="bx-hl" x="12" y="76" width="112" height="52" rx="6"/>
+    <text class="t" x="34" y="100">CPU</text>
+    <text class="t2" x="26" y="120">发命令后离开</text>
+    <rect class="dash" x="164" y="16" width="300" height="176" rx="8"/>
+    <text class="t2" x="176" y="36">DMA 控制器</text>
+    <rect class="bx" x="176" y="44" width="276" height="30" rx="4"/>
+    <text class="t2" x="186" y="64">CR 控制/状态寄存器</text>
+    <rect class="bx-hl" x="176" y="80" width="276" height="30" rx="4"/>
+    <text class="t2" x="186" y="100">MAR 内存地址寄存器</text>
+    <rect class="bx" x="176" y="116" width="276" height="30" rx="4"/>
+    <text class="t2" x="186" y="136">DR 数据寄存器</text>
+    <rect class="bx-hl" x="176" y="152" width="276" height="30" rx="4"/>
+    <text class="t2" x="186" y="172">DC 数据计数器（本次字节数）</text>
+    <rect class="bx" x="504" y="52" width="200" height="48" rx="6"/>
+    <text class="t2" x="518" y="82">内存 / 磁盘缓冲区</text>
+    <path class="ln" d="M124 102 L164 102" marker-end="url(#m2)"/>
+    <path class="ln" d="M464 76 L504 76" marker-end="url(#m2)"/>
+    <path class="ln-hl" d="M464 160 L504 100" marker-end="url(#m3)"/>
+    <text class="t2" x="504" y="136">数据不经 CPU</text>
+    <defs>
+      <marker id="m2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7 Z" fill="var(--muted)"/></marker>
+      <marker id="m3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7 Z" fill="var(--accent)"/></marker>
+    </defs>
+  </svg>`,
+
+  spool: `<div class="figcap">SPOOLing：用磁盘上的「井」把独占打印机改造成共享设备</div>
+  <svg viewBox="0 0 720 216" role="img" aria-label="SPOOLing系统结构">
+    <rect class="bx" x="12" y="26" width="150" height="48" rx="6"/>
+    <text class="t2" x="26" y="50">用户进程</text>
+    <text class="t2" x="26" y="68">请求打印</text>
+    <path class="ln-hl" d="M162 50 L206 50" marker-end="url(#m4)"/>
+    <rect class="bx-hl" x="210" y="26" width="176" height="112" rx="6"/>
+    <text class="t" x="224" y="50">输出井（磁盘）</text>
+    <text class="t2" x="224" y="74">申请的盘块 + 待打印数据</text>
+    <text class="t2" x="224" y="96">用户请求打印表排队</text>
+    <text class="t2" x="224" y="118">顺序存放，可并发写入</text>
+    <path class="ln" d="M386 82 L424 82" marker-end="url(#m5)"/>
+    <rect class="bx" x="428" y="58" width="120" height="48" rx="6"/>
+    <text class="t2" x="442" y="82">输出缓冲区</text>
+    <text class="t2" x="442" y="100">内存中的中转</text>
+    <path class="ln" d="M548 82 L586 82" marker-end="url(#m5)"/>
+    <rect class="bx" x="590" y="58" width="118" height="48" rx="6"/>
+    <text class="t2" x="604" y="82">打印机</text>
+    <text class="t2" x="604" y="100">独享 → 共享</text>
+    <rect class="bx-amb" x="210" y="156" width="176" height="42" rx="6"/>
+    <text class="t2" x="224" y="182">输出进程 SPo：按表逐张打印</text>
+    <path class="ln" d="M298 156 L298 138" marker-end="url(#m5)"/>
+    <text class="t2" x="404" y="172">要点：I/O 从「对低速设备操作」</text>
+    <text class="t2" x="404" y="192">变成「对磁盘井的存取」→ 速度提高</text>
+    <defs>
+      <marker id="m4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7 Z" fill="var(--accent)"/></marker>
+      <marker id="m5" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7 Z" fill="var(--muted)"/></marker>
+    </defs>
+  </svg>`,
+
+  diskStruct: `<div class="figcap">盘面 · 磁道 · 柱面 · 扇区：定位一个数据要三层共同确定</div>
+  <svg viewBox="0 0 720 240" role="img" aria-label="磁盘结构">
+    <circle cx="170" cy="120" r="100" fill="none" stroke="var(--line2)" stroke-width="1.4"/>
+    <circle cx="170" cy="120" r="72" fill="none" stroke="var(--line2)" stroke-width="1.4"/>
+    <circle cx="170" cy="120" r="44" fill="none" stroke="var(--line2)" stroke-width="1.4"/>
+    <circle cx="170" cy="120" r="6" fill="var(--muted)"/>
+    <path d="M170 120 L270 120 A100 100 0 0 1 265 89 L170 120 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/>
+    <text class="t2" x="228" y="106">扇区</text>
+    <text class="t2" x="176" y="52">磁道</text>
+    <text class="t2" x="176" y="24">盘面</text>
+    <path class="ln" d="M252 52 L292 52"/>
+    <text class="t" x="300" y="56">磁道：同心圆环，最外圈为 0 号</text>
+    <text class="t" x="300" y="96">柱面：各盘面同一半径的磁道集合</text>
+    <text class="t2" x="300" y="118">磁头不必移动就能读同一柱面的所有盘面</text>
+    <text class="t" x="300" y="158">扇区：磁道按角度等分，典型 512 B 数据</text>
+    <text class="t2" x="300" y="180">另有 88 B 控制信息 → 格式化容量 &gt; 数据容量</text>
+    <rect class="bx-hl" x="300" y="194" width="400" height="34" rx="5"/>
+    <text class="t2" x="312" y="216">定位 = 柱面号（寻道）+ 盘面号（选磁头）+ 扇区号（旋转）</text>
+  </svg>`,
+
+  accessTime: `<div class="figcap">磁盘访问时间 = 寻道 + 旋转延迟 + 传输；顺序与随机相差约 400 倍</div>
+  <svg viewBox="0 0 720 236" role="img" aria-label="磁盘访问时间构成与对比">
+    <text class="t" x="12" y="24">访问时间的三个组成部分</text>
+    <rect class="bx-amb" x="12" y="34" width="250" height="30" rx="4"/>
+    <text class="t2" x="26" y="54">寻道时间 Ts 10 ms</text>
+    <rect class="bx-hl" x="262" y="34" width="120" height="30" rx="4"/>
+    <text class="t2" x="274" y="54">旋转 Tr 3 ms</text>
+    <rect class="bx" x="382" y="34" width="326" height="30" rx="4"/>
+    <text class="t2" x="396" y="54">传输 Tt（读 2560 扇区共 48 ms）</text>
+    <text class="t" x="12" y="98">读 2560 个扇区（1.3 MB）</text>
+    <rect class="bx-hl" x="12" y="110" width="150" height="26" rx="4"/>
+    <text class="tm" x="20" y="128">顺序：82 ms</text>
+    <rect class="bx-red" x="12" y="146" width="600" height="26" rx="4"/>
+    <text class="tm" x="20" y="164">随机：33 328 ms（≈33.3 s）</text>
+    <text class="t2" x="12" y="196">顺序只需 1 次寻道 + 8 周旋转；随机要 2560 次寻道 + 2560 次旋转</text>
+    <text class="t2" x="12" y="216">结论：连续存放 + 一次读多扇区，才能把寻道和旋转摊薄</text>
+  </svg>`,
+
+  sched: `<div class="figcap">同一请求串：FCFS 移动 640 道，SSTF 只需 236 道</div>
+  <svg viewBox="0 0 720 250" role="img" aria-label="FCFS与SSTF磁头移动对比">
+    <text class="t" x="12" y="20">FCFS（按到达顺序）</text>
+    <path class="ln" d="M70 30 L690 30"/>
+    <text class="t2" x="40" y="34">199</text>
+    <path class="ln" d="M70 104 L690 104"/>
+    <text class="t2" x="46" y="108">0</text>
+    <path class="ln-red" d="M235 84 L365 80 L629 33 L175 101 L440 62 L104 103 L446 61 L262 94 L270 93"/>
+    <g fill="var(--red)">
+      <circle cx="235" cy="84" r="3"/><circle cx="365" cy="80" r="3"/><circle cx="629" cy="33" r="3"/>
+      <circle cx="175" cy="101" r="3"/><circle cx="440" cy="62" r="3"/><circle cx="104" cy="103" r="3"/>
+      <circle cx="446" cy="61" r="3"/><circle cx="262" cy="94" r="3"/><circle cx="270" cy="93" r="3"/>
+    </g>
+    <text class="tm" x="476" y="118">总移动 640 道</text>
+    <text class="t" x="12" y="146">SSTF（每次选最近的）</text>
+    <path class="ln" d="M70 156 L690 156"/>
+    <text class="t2" x="40" y="160">199</text>
+    <path class="ln" d="M70 230 L690 230"/>
+    <text class="t2" x="46" y="234">0</text>
+    <path class="ln-hl" d="M235 206 L262 209 L270 209 L365 197 L440 181 L446 180 L629 159 L175 227 L104 230"/>
+    <g fill="var(--accent)">
+      <circle cx="235" cy="206" r="3"/><circle cx="262" cy="209" r="3"/><circle cx="270" cy="209" r="3"/>
+      <circle cx="365" cy="197" r="3"/><circle cx="440" cy="181" r="3"/><circle cx="446" cy="180" r="3"/>
+      <circle cx="629" cy="159" r="3"/><circle cx="175" cy="227" r="3"/><circle cx="104" cy="230" r="3"/>
+    </g>
+    <text class="tm" x="476" y="222">总移动 236 道</text>
+  </svg>`,
+
+  scanDir: `<div class="figcap">SCAN 折返扫全程；C-SCAN 只朝一个方向服务，回头不服务</div>
+  <svg viewBox="0 0 720 214" role="img" aria-label="SCAN与CSCAN方向">
+    <text class="t" x="12" y="22">SCAN（电梯）</text>
+    <path class="ln" d="M60 44 L690 44"/>
+    <text class="t2" x="30" y="48">0</text><text class="t2" x="664" y="36">199</text>
+    <path class="ln-hl" d="M210 44 L690 44" marker-end="url(#m6)"/>
+    <path class="ln-hl" d="M690 70 L60 70" marker-end="url(#m6)"/>
+    <text class="t2" x="300" y="62">去程服务到端点</text>
+    <text class="t2" x="300" y="88">回程继续服务</text>
+    <text class="t" x="12" y="120">C-SCAN（循环扫描）</text>
+    <path class="ln" d="M60 142 L690 142"/>
+    <text class="t2" x="30" y="146">0</text><text class="t2" x="664" y="134">199</text>
+    <path class="ln-hl" d="M210 142 L690 142" marker-end="url(#m6)"/>
+    <path class="dash" d="M690 142 L60 142"/>
+    <path class="ln-hl" d="M60 168 L150 168" marker-end="url(#m6)"/>
+    <text class="t2" x="300" y="160">去程服务到 199</text>
+    <text class="t2" x="300" y="182">快速回到 0（不服务）再继续</text>
+    <text class="t2" x="12" y="206">两者都比 SSTF 公平，不会让远处请求无限等待；C-SCAN 的响应更均匀</text>
+    <defs><marker id="m6" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7 Z" fill="var(--accent)"/></marker></defs>
+  </svg>`,
+
+  raid: `<div class="figcap">RAID 0 只并行无冗余；RAID 1 全镜像；RAID 5 条带 + 分布式校验</div>
+  <svg viewBox="0 0 720 210" role="img" aria-label="RAID0/1/5布局">
+    <text class="t" x="12" y="20">RAID 0</text>
+    <g class="tm">
+      <rect class="bx" x="12" y="30" width="54" height="30" rx="3"/><text x="26" y="50">A1</text>
+      <rect class="bx" x="12" y="64" width="54" height="30" rx="3"/><text x="26" y="84">A2</text>
+      <rect class="bx" x="12" y="98" width="54" height="30" rx="3"/><text x="26" y="118">A3</text>
+      <rect class="bx" x="74" y="30" width="54" height="30" rx="3"/><text x="88" y="50">B1</text>
+      <rect class="bx" x="74" y="64" width="54" height="30" rx="3"/><text x="88" y="84">B2</text>
+      <rect class="bx" x="74" y="98" width="54" height="30" rx="3"/><text x="88" y="118">B3</text>
+      <rect class="bx" x="136" y="30" width="54" height="30" rx="3"/><text x="150" y="50">C1</text>
+      <rect class="bx" x="136" y="64" width="54" height="30" rx="3"/><text x="150" y="84">C2</text>
+      <rect class="bx" x="136" y="98" width="54" height="30" rx="3"/><text x="150" y="118">C3</text>
+    </g>
+    <text class="t2" x="12" y="152">并行读写，利用率 100%</text>
+    <text class="t2" x="12" y="172">无冗余，坏一块全丢</text>
+    <text class="t" x="234" y="20">RAID 1</text>
+    <g class="tm">
+      <rect class="bx" x="234" y="30" width="54" height="30" rx="3"/><text x="248" y="50">A</text>
+      <rect class="bx" x="234" y="64" width="54" height="30" rx="3"/><text x="248" y="84">B</text>
+      <rect class="bx-hl" x="296" y="30" width="54" height="30" rx="3"/><text x="310" y="50">A</text>
+      <rect class="bx-hl" x="296" y="64" width="54" height="30" rx="3"/><text x="310" y="84">B</text>
+    </g>
+    <text class="t2" x="234" y="118">镜像：两份完全相同</text>
+    <text class="t2" x="234" y="138">利用率仅 50%</text>
+    <text class="t" x="404" y="20">RAID 5</text>
+    <g class="tm">
+      <rect class="bx" x="404" y="30" width="54" height="28" rx="3"/><text x="418" y="49">A1</text>
+      <rect class="bx" x="404" y="62" width="54" height="28" rx="3"/><text x="418" y="81">B1</text>
+      <rect class="bx-amb" x="404" y="94" width="54" height="28" rx="3"/><text x="420" y="113">P</text>
+      <rect class="bx" x="466" y="30" width="54" height="28" rx="3"/><text x="480" y="49">B2</text>
+      <rect class="bx-amb" x="466" y="62" width="54" height="28" rx="3"/><text x="482" y="81">P</text>
+      <rect class="bx" x="466" y="94" width="54" height="28" rx="3"/><text x="480" y="113">C2</text>
+      <rect class="bx-amb" x="528" y="30" width="54" height="28" rx="3"/><text x="544" y="49">P</text>
+      <rect class="bx" x="528" y="62" width="54" height="28" rx="3"/><text x="542" y="81">C1</text>
+      <rect class="bx" x="528" y="94" width="54" height="28" rx="3"/><text x="542" y="113">D1</text>
+    </g>
+    <text class="t2" x="404" y="142">校验盘轮流坐庄，无专用校验盘</text>
+    <text class="t2" x="404" y="162">坏一块可恢复，利用率 (N-1)/N</text>
+    <text class="t2" x="12" y="200">RAID 0 追求速度，RAID 1 追求可靠，RAID 5 在容量、速度、可靠性之间折中</text>
+  </svg>`,
+
+  lut: `<div class="figcap">设备独立性：用户只写逻辑设备名，LUT 负责换成物理设备</div>
+  <svg viewBox="0 0 720 190" role="img" aria-label="逻辑设备表">
+    <rect class="bx" x="12" y="56" width="160" height="56" rx="6"/>
+    <text class="t2" x="26" y="80">用户程序</text>
+    <text class="tm" x="26" y="100">print("LPT1")</text>
+    <path class="ln" d="M172 84 L214 84" marker-end="url(#m7)"/>
+    <rect class="bx-hl" x="218" y="40" width="240" height="92" rx="6"/>
+    <text class="t" x="232" y="62">逻辑设备表 LUT</text>
+    <text class="t2" x="232" y="86">逻辑名 LPT1 → 物理设备 3</text>
+    <text class="t2" x="232" y="106">逻辑名 CON → 物理设备 1</text>
+    <text class="t2" x="232" y="124">单用户一张 / 多用户各一张</text>
+    <path class="ln" d="M458 84 L500 84" marker-end="url(#m7)"/>
+    <rect class="bx" x="504" y="56" width="200" height="56" rx="6"/>
+    <text class="t2" x="518" y="80">物理设备（DCT）</text>
+    <text class="t2" x="518" y="100">3 号打印机 / 状态 / 队列</text>
+    <text class="t2" x="12" y="164">好处：换设备不必改程序；容易实现 I/O 重定向（把输出从屏幕改到打印机）</text>
+    <defs><marker id="m7" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7 Z" fill="var(--muted)"/></marker></defs>
+  </svg>`
+};
+</script>
+
+<script>
+/* ============================================================
+   渲染引擎
+   ============================================================ */
+(function () {
+  const B = window.BANK;
+  const FIG = window.FIG;
+  const LETTER = ['A', 'B', 'C', 'D', 'E', 'F'];
+  const state = { answered: 0, right: 0 };
+
+  const el = (tag, cls, html) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html != null) n.innerHTML = html;
+    return n;
+  };
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const rich = (s) => String(s)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>');
+
+  function figBox(key, cap) {
+    if (!key || !FIG[key]) return null;
+    const w = el('div', 'fig', FIG[key]);
+    if (cap) w.appendChild(el('div', 'figcap', cap));
+    return w;
+  }
+  function exBox(html) {
+    const d = el('div', 'ex', html);
+    d.hidden = true;
+    return d;
+  }
+
+  /* ---------- 题头 ---------- */
+  function head(no, text, tag) {
+    const h = el('div', 'qhead');
+    h.appendChild(el('span', 'qno', no));
+    const body = el('div', 'qbody');
+    const t = el('div', 'qtext', rich(text));
+    if (tag) t.appendChild(el('span', 'tag', tag));
+    body.appendChild(t);
+    h.appendChild(body);
+    return { head: h, body };
+  }
+
+  /* ---------- 选择题 ---------- */
+  function renderChoice(items) {
+    items.forEach((it, idx) => {
+      const card = el('article', 'q');
+      const h = head('选 ' + (idx + 1), it.q, it.tag);
+      card.appendChild(h.head);
+
+      const wrap = el('div', 'opts' + (it.two ? ' two' : ''));
+      const btns = it.opts.map((txt, i) => {
+        const b = el('button', 'opt');
+        b.type = 'button';
+        b.appendChild(el('span', 'k', LETTER[i]));
+        b.appendChild(el('span', 'v', rich(txt)));
+        b.addEventListener('click', () => pick(it, i, btns, verdict, ex));
+        wrap.appendChild(b);
+        return b;
+      });
+      h.body.appendChild(wrap);
+
+      const verdict = el('div', 'verdict');
+      h.body.appendChild(verdict);
+
+      const ex = exBox(
+        '<h4>解析</h4>' +
+        (it.ex ? it.ex.split('\n').map((p) => '<p>' + rich(p) + '</p>').join('') : '') +
+        (it.why ? Object.keys(it.why).map((k) =>
+          '<div class="why' + (+k === it.ans ? ' ok' : ' bad') + '"><b>' + LETTER[+k] + '：</b>' + rich(it.why[k]) + '</div>'
+        ).join('') : '') +
+        (it.fig ? '' : '')
+      );
+      const f = figBox(it.fig, it.cap);
+      if (f) ex.appendChild(f);
+      h.body.appendChild(ex);
+
+
+      document.getElementById('bank-sec-choice').appendChild(card);
+    });
+  }
+
+  function pick(it, i, btns, verdict, ex) {
+    if (btns[0].disabled) return;
+    const ok = i === it.ans;
+    btns.forEach((b, k) => {
+      b.disabled = true;
+      if (k === it.ans) b.classList.add('ok');
+      else if (k === i) b.classList.add('bad');
+      else b.classList.add('dim');
+    });
+    verdict.className = 'verdict show ' + (ok ? 'ok' : 'bad');
+    verdict.textContent = ok ? '✓ 正确' : '✗ 错误 —— 正确答案是 ' + LETTER[it.ans];
+    ex.hidden = false;
+    state.answered++;
+    if (ok) state.right++;
+    updateScore();
+  }
+
+  /* ---------- 填空题 ---------- */
+  const norm = (s) => String(s).trim().toLowerCase()
+    .replace(/\s+/g, '')
+    .replace(/[，。、；：！？,.;:!?（）()《》"'"'「」]/g, '');
+
+  function renderFill(items) {
+    items.forEach((it, idx) => {
+      const card = el('article', 'q');
+      const h = head('填 ' + (idx + 1), '', it.tag);
+      card.appendChild(h.head);
+
+      const holder = el('div', 'filltext');
+      const parts = it.q.split(/_{2,}/);
+      const inputs = [];
+      parts.forEach((p, i) => {
+        holder.appendChild(el('span', null, rich(p)));
+        if (i < parts.length - 1) {
+          const inp = document.createElement('input');
+          inp.className = 'blank';
+          inp.type = 'text';
+          inp.autocomplete = 'off';
+          inp.spellcheck = false;
+          inp.dataset.i = i;
+          inp.placeholder = '…';
+          if (it.w) inp.style.width = it.w;
+          holder.appendChild(inp);
+          inputs.push(inp);
+        }
+      });
+      h.body.appendChild(holder);
+
+      const acts = el('div', 'acts');
+      const bCheck = el('button', 'btn primary', '核对答案');
+      const bShow = el('button', 'btn', '直接看答案');
+      acts.appendChild(bCheck); acts.appendChild(bShow);
+      h.body.appendChild(acts);
+
+      const ex = exBox(
+        '<h4>答案与解析</h4>' +
+        '<p><b>答案：</b>' + it.ans.map((a) => a[0]).join(' ／ ') + '</p>' +
+        (it.ex ? it.ex.split('\n').map((p) => '<p>' + rich(p) + '</p>').join('') : '')
+      );
+      const f = figBox(it.fig, it.cap);
+      if (f) ex.appendChild(f);
+      h.body.appendChild(ex);
+
+      bCheck.addEventListener('click', () => {
+        let all = true;
+        inputs.forEach((inp, k) => {
+          const okSet = (it.ans[k] || []).map(norm);
+          const ok = okSet.includes(norm(inp.value));
+          inp.classList.toggle('ok', ok);
+          inp.classList.toggle('bad', !ok);
+          if (!ok) all = false;
+        });
+        ex.hidden = false;
+        if (!bCheck.dataset.done) {
+          bCheck.dataset.done = '1';
+          state.answered++; if (all) state.right++;
+          updateScore();
+        }
+      });
+      bShow.addEventListener('click', () => {
+        inputs.forEach((inp, k) => { inp.value = (it.ans[k] || [''])[0]; inp.classList.remove('bad'); inp.classList.add('ok'); });
+        ex.hidden = false;
+      });
+
+
+      document.getElementById('bank-sec-fill').appendChild(card);
+    });
+  }
+
+  /* ---------- 计算题 ---------- */
+  function renderCalc(items) {
+    items.forEach((it, idx) => {
+      const card = el('article', 'q calc');
+      const h = head('算 ' + (idx + 1), it.q, '计算');
+      card.appendChild(h.head);
+
+      if (it.given && it.given.length) {
+        const kv = el('div', 'kv');
+        kv.appendChild(row('已知', it.given.map((s) => '<div>' + rich(s) + '</div>').join('')));
+        if (it.ask) kv.appendChild(row('要求', it.ask.map((s) => '<div>' + rich(s) + '</div>').join('')));
+        h.body.appendChild(kv);
+      }
+
+      const acts = el('div', 'acts');
+      const bBoard = el('button', 'btn', '✎ 收起画板');
+      const bCalc = el('button', 'btn', '🧮 计算器');
+      const bRev = el('button', 'btn primary', '▸ 看解析');
+      acts.appendChild(bBoard); acts.appendChild(bCalc); acts.appendChild(bRev);
+      h.body.appendChild(acts);
+
+      const board = buildBoard();
+      board.hidden = false;
+      h.body.appendChild(board);
+      bBoard.addEventListener('click', () => {
+        board.hidden = !board.hidden;
+        bBoard.textContent = board.hidden ? '✎ 打开画板' : '✎ 收起画板';
+        if (!board.hidden) board._resize();
+      });
+
+      const pad = buildCalc();
+      pad.hidden = true;
+      h.body.appendChild(pad);
+      bCalc.addEventListener('click', () => {
+        pad.hidden = !pad.hidden;
+        bCalc.textContent = pad.hidden ? '🧮 计算器' : '🧮 收起计算器';
+      });
+
+      const ex = exBox('');
+      ex.hidden = true;
+      if (it.formula && it.formula.length) {
+        ex.appendChild(el('h4', null, '相关公式 / 规则'));
+        const fml = el('div', 'fml');
+        it.formula.forEach(([n, e]) => {
+          const d = el('div', 'f');
+          d.appendChild(el('div', 'fn', n));
+          d.appendChild(el('div', 'fe', e));
+          fml.appendChild(d);
+        });
+        ex.appendChild(fml);
+      }
+      if (it.rules && it.rules.length) {
+        ex.appendChild(el('h4', null, '规则'));
+        ex.appendChild(el('ul', null, it.rules.map((r) => '<li>' + rich(r) + '</li>').join('')));
+      }
+      if (it.steps && it.steps.length) {
+        ex.appendChild(el('h4', null, '解题步骤'));
+        ex.appendChild(el('ol', 'steps', it.steps.map((s) => '<li>' + rich(s) + '</li>').join('')));
+      }
+      if (it.ans) {
+        const a = el('div', 'ansline');
+        a.appendChild(el('div', 'lbl', '答案'));
+        a.appendChild(el('div', 'val', it.ans));
+        ex.appendChild(a);
+      }
+      const f = figBox(it.fig, it.cap);
+      if (f) ex.appendChild(f);
+      h.body.appendChild(ex);
+      bRev.addEventListener('click', () => {
+        ex.hidden = !ex.hidden;
+        bRev.textContent = ex.hidden ? '▸ 看解析' : '▾ 收起解析';
+      });
+
+
+      document.getElementById('bank-sec-calc').appendChild(card);
+    });
+  }
+
+  function row(k, v) {
+    const r = el('div', 'row');
+    r.appendChild(el('div', 'k', k));
+    r.appendChild(el('div', 'v', v));
+    return r;
+  }
+
+  /* ---------- 计算器 ---------- */
+  function calcEval(s) {
+    const t = String(s)
+      .replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-')
+      .replace(/[^0-9+\-*/().%\s]/g, '');
+    if (!t.trim()) return '';
+    try {
+      const v = Function('"use strict";return (' + t + ')')();
+      if (typeof v !== 'number' || !isFinite(v)) return '错误';
+      return String(Math.round(v * 1e10) / 1e10);
+    } catch (e) { return '错误'; }
+  }
+
+  function buildCalc() {
+    const box = el('div', 'calcpad');
+    const disp = document.createElement('input');
+    disp.className = 'calcdisp';
+    disp.type = 'text';
+    disp.autocomplete = 'off';
+    disp.spellcheck = false;
+    disp.placeholder = '算式，如 (10+3*2)/2，按 = 计算';
+    disp.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); disp.value = calcEval(disp.value); }
+    });
+    box.appendChild(disp);
+
+    const grid = el('div', 'calckeys');
+    const keys = ['C', '⌫', '(', ')', '7', '8', '9', '÷', '4', '5', '6', '×', '1', '2', '3', '−', '0', '.', '±', '+'];
+    keys.forEach((k) => {
+      const b = el('button', 'ck', k);
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        if (k === 'C') disp.value = '';
+        else if (k === '⌫') disp.value = disp.value.slice(0, -1);
+        else if (k === '×') disp.value += '*';
+        else if (k === '÷') disp.value += '/';
+        else if (k === '−') disp.value += '-';
+        else if (k === '±') disp.value = disp.value.startsWith('-') ? disp.value.slice(1) : '-' + disp.value;
+        else disp.value += k;
+        disp.focus();
+      });
+      grid.appendChild(b);
+    });
+    const eq = el('button', 'ck eq', '=');
+    eq.type = 'button';
+    eq.addEventListener('click', () => { disp.value = calcEval(disp.value); disp.focus(); });
+    grid.appendChild(eq);
+    box.appendChild(grid);
+    return box;
+  }
+
+  /* ---------- 白板 ---------- */
+  function buildBoard() {
+    const box = el('div', 'board');
+    const tools = el('div', 'btools');
+    const cwrap = el('div', 'cwrap');
+    const cv = document.createElement('canvas');
+    cwrap.appendChild(cv);
+    const tip = el('div', 'tip', '鼠标 / 手指直接写；橡皮划过即擦掉整笔；写错了用「撤销」');
+
+    let tool = 'pen', w = 2.2, color = '#1d2321', strokes = [], cur = null, W = 1, H = 1, dpr = 1;
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) color = '#e8eae7';
+    const ctx = cv.getContext('2d');
+
+    function redraw() {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      strokes.forEach(draw);
+    }
+    function draw(s) {
+      if (!s.pts.length) return;
+      ctx.save();
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.strokeStyle = s.color; ctx.lineWidth = s.w;
+      if (s.pts.length === 1) {
+        const p = s.pts[0];
+        ctx.beginPath(); ctx.arc(p[0] * W, p[1] * H, s.w / 2, 0, Math.PI * 2);
+        ctx.fillStyle = s.color; ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(s.pts[0][0] * W, s.pts[0][1] * H);
+        for (let i = 1; i < s.pts.length; i++) ctx.lineTo(s.pts[i][0] * W, s.pts[i][1] * H);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+    function resize() {
+      const r = cwrap.getBoundingClientRect();
+      if (r.width < 8) return;
+      W = r.width; H = r.height;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = Math.round(W * dpr);
+      cv.height = Math.round(H * dpr);
+      redraw();
+    }
+    box._resize = resize;
+    new ResizeObserver(resize).observe(cwrap);
+    window.addEventListener('resize', resize);
+
+    const pos = (e) => {
+      const r = cv.getBoundingClientRect();
+      return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height];
+    };
+    cv.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      cv.setPointerCapture(e.pointerId);
+      const p = pos(e);
+      if (tool === 'erase') { eraseAt(p); return; }
+      cur = { color, w, pts: [p] };
+      strokes.push(cur);
+      redraw();
+    });
+    cv.addEventListener('pointermove', (e) => {
+      if (!cur && tool !== 'erase') return;
+      const p = pos(e);
+      if (tool === 'erase') { eraseAt(p); return; }
+      cur.pts.push(p);
+      redraw();
+    });
+    const stop = () => { cur = null; };
+    cv.addEventListener('pointerup', stop);
+    cv.addEventListener('pointercancel', stop);
+    cv.addEventListener('pointerleave', stop);
+
+    function eraseAt(p) {
+      const px = p[0] * W, py = p[1] * H, R = 14;
+      const before = strokes.length;
+      strokes = strokes.filter((s) => !s.pts.some((q) =>
+        Math.hypot(q[0] * W - px, q[1] * H - py) < R + s.w));
+      if (strokes.length !== before) redraw();
+    }
+
+    const mk = (label, fn, isOn) => {
+      const b = el('button', 'tbtn' + (isOn ? ' on' : ''), label);
+      b.type = 'button';
+      b.addEventListener('click', () => { fn(b); });
+      return b;
+    };
+    const bPen = mk('笔', () => { tool = 'pen'; setOn([bPen, bEr]); }, true);
+    const bEr = mk('橡皮', () => { tool = 'erase'; setOn([bPen, bEr]); }, false);
+    function setOn(list) { [bPen, bEr].forEach((b) => b.classList.toggle('on', list.includes(b))); }
+
+    const bThin = mk('细', () => { w = 1.4; setW(); });
+    const bMid = mk('中', () => { w = 2.4; setW(); }, true);
+    const bBold = mk('粗', () => { w = 4.2; setW(); });
+    function setW() { [bThin, bMid, bBold].forEach((b) => b.classList.toggle('on', b === (w === 1.4 ? bThin : w === 2.4 ? bMid : bBold))); }
+
+    const bRed = mk('红笔', () => { color = '#b03a2e'; setC(); });
+    const bInk = mk('墨', () => { color = document.documentElement.getAttribute('data-x') || (matchMedia('(prefers-color-scheme: dark)').matches ? '#e8eae7' : '#1d2321'); setC(); }, true);
+    function setC() { [bRed, bInk].forEach((b) => b.classList.toggle('on', b === (color === '#b03a2e' ? bRed : bInk))); }
+
+    const bUndo = mk('撤销', () => { strokes.pop(); redraw(); });
+    const bClr = mk('清空', () => { strokes = []; redraw(); });
+
+    [bPen, bEr, bThin, bMid, bBold, bRed, bInk, bUndo, bClr].forEach((b) => tools.appendChild(b));
+    box.appendChild(tools);
+    box.appendChild(cwrap);
+    box.appendChild(tip);
+    return box;
+  }
+
+  /* ---------- 代码题 ---------- */
+  function renderCode(items) {
+    items.forEach((it, idx) => {
+      const card = el('article', 'q');
+      const h = head('码 ' + (idx + 1), it.q, '代码');
+      card.appendChild(h.head);
+
+      const KEY = 'osbank_code_' + it.id;
+      let ta = null;
+      if (it.code) {
+        const pre = el('pre', 'code', it.code);
+        h.body.appendChild(pre);
+      }
+      h.body.appendChild(el('div', 'edlabel', '✎ 在这里写你的代码（草稿自动保存）'));
+      ta = document.createElement('textarea');
+      ta.className = 'codeedit';
+      ta.spellcheck = false;
+      ta.placeholder = '// 补全上面的 TODO，按自己的思路写\n';
+      try { ta.value = localStorage.getItem(KEY) || ''; } catch (e) {}
+      ta.addEventListener('input', () => { try { localStorage.setItem(KEY, ta.value); } catch (e) {} });
+      ta.addEventListener('keydown', (e) => {
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          const s = ta.selectionStart, t = ta.selectionEnd;
+          ta.value = ta.value.slice(0, s) + '    ' + ta.value.slice(t);
+          ta.selectionStart = ta.selectionEnd = s + 4;
+        }
+      });
+      h.body.appendChild(ta);
+      if (it.hints && it.hints.length) {
+        const ul = el('ul', null, it.hints.map((s) => '<li>' + rich(s) + '</li>').join(''));
+        ul.style.cssText = 'margin:10px 0 0;padding-left:18px;font-size:14px';
+        h.body.appendChild(ul);
+      }
+
+      const acts = el('div', 'acts');
+      const b = el('button', 'btn primary', '▸ 看参考代码');
+      const bClr = el('button', 'btn', '清空草稿');
+      bClr.addEventListener('click', () => {
+        ta.value = '';
+        try { localStorage.removeItem(KEY); } catch (e) {}
+        ta.focus();
+      });
+      acts.appendChild(b); acts.appendChild(bClr);
+      h.body.appendChild(acts);
+
+      const ex = exBox('<h4>参考实现</h4>' +
+        (it.ans ? '<pre class="code">' + it.ans + '</pre>' : '') +
+        (it.note ? it.note.split('\n').map((p) => '<p>' + rich(p) + '</p>').join('') : '') +
+        (it.out ? '<p><b>输出：</b><code>' + esc(it.out) + '</code></p>' : ''));
+      h.body.appendChild(ex);
+      b.addEventListener('click', () => {
+        ex.hidden = !ex.hidden;
+        b.textContent = ex.hidden ? '▸ 看参考代码' : '▾ 收起参考答案';
+      });
+
+
+      document.getElementById('bank-sec-code').appendChild(card);
+    });
+  }
+
+  /* ---------- 骨架 ---------- */
+  function buildSections() {
+    const bank = document.getElementById('bank');
+    const groups = [
+      { key: 'choice', id: 'bank-sec-choice', title: '一、选择题', hint: '点击选项立即判定' },
+      { key: 'fill', id: 'bank-sec-fill', title: '二、填空题', hint: '逐空输入 → 核对' },
+      { key: 'calc', id: 'bank-sec-calc', title: '三、计算题', hint: '公式 + 步骤 + 计算器 + 画板' },
+      { key: 'code', id: 'bank-sec-code', title: '四、代码题', hint: '最简实现，补全即懂' }
+    ];
+    groups.forEach((g) => {
+      if (!B[g.key] || !B[g.key].length) return;
+      const sec = el('section', 'sec');
+      sec.id = g.id + '-wrap';
+      sec.dataset.kind = g.key;
+      const sh = el('div', 'sechead');
+      sh.appendChild(el('h2', null, g.title));
+      sh.appendChild(el('span', 'cnt', B[g.key].length + ' 题'));
+      sh.appendChild(el('span', 'hint', g.hint));
+      sec.appendChild(sh);
+      const list = el('div');
+      list.id = g.id;
+      sec.appendChild(list);
+      bank.appendChild(sec);
+    });
+  }
+
+  function updateScore() {
+    const s = document.getElementById('score');
+    s.innerHTML = '已作答 <b>' + state.answered + '</b> ／ 正确 <b>' + state.right + '</b>';
+  }
+
+  function buildFilters() {
+    const f = document.getElementById('filters');
+    const map = [['all', '全部'], ['choice', '选择题'], ['fill', '填空题'], ['calc', '计算题'], ['code', '代码题']];
+    map.forEach(([k, label], i) => {
+      const b = el('button', 'fbtn' + (i === 0 ? ' on' : ''), label);
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        f.querySelectorAll('.fbtn').forEach((x) => x.classList.remove('on'));
+        b.classList.add('on');
+        document.querySelectorAll('.sec').forEach((sec) => {
+          sec.style.display = (k === 'all' || sec.dataset.kind === k) ? '' : 'none';
+        });
+      });
+      f.appendChild(b);
+    });
+  }
+
+  function buildMeta() {
+    const m = B.meta, c = m.counts || {};
+    const host = document.getElementById('metaChips');
+    [[m.ch, m.name], ['出处', m.source],
+     ['选择题', (c.choice || 0) + ' 题'], ['填空题', (c.fill || 0) + ' 题'],
+     ['计算题', (c.calc || 0) + ' 题'], ['代码题', (c.code || 0) + ' 题']]
+      .forEach(([k, v]) => host.appendChild(el('span', 'chip', k + ' · ' + v)));
+  }
+
+  buildMeta();
+  buildSections();
+  buildFilters();
+  renderChoice(B.choice);
+  renderFill(B.fill);
+  renderCalc(B.calc);
+  renderCode(B.code);
+  updateScore();
+})();
+</script>
+</body>
+</html>

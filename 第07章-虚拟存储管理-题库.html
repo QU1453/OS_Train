@@ -1,0 +1,1933 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ec">
+<title>第7章 虚拟存储管理 · 题库</title>
+<style>
+:root{
+  color-scheme: light;
+  --paper:#f7f4ec;
+  --card:#fffdf8;
+  --ink:#1d2321;
+  --muted:#6b736e;
+  --line:rgba(29,35,33,.12);
+  --line2:rgba(29,35,33,.22);
+  --accent:#155e57;
+  --accent-soft:#e6f0ed;
+  --red:#b03a2e;
+  --red-soft:#fbeeeb;
+  --amber:#9a6a12;
+  --amber-soft:#fbf2df;
+  --mono:"JetBrains Mono","Cascadia Mono",Consolas,"Courier New",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",SimSun,Georgia,serif;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --paper:#121514;
+    --card:#191d1c;
+    --ink:#e8eae7;
+    --muted:#9aa39e;
+    --line:rgba(232,234,231,.13);
+    --line2:rgba(232,234,231,.26);
+    --accent:#6fc0b3;
+    --accent-soft:#17302c;
+    --red:#f08c7d;
+    --red-soft:#2c1a17;
+    --amber:#e0b465;
+    --amber-soft:#2a2114;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font:400 15.5px/1.75 var(--sans);
+  background-image:radial-gradient(rgba(29,35,33,.045) 1px,transparent 1px);
+  background-size:14px 14px;
+}
+@media (prefers-color-scheme: dark){ body{background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px)} }
+.wrap{max-width:1060px;margin:0 auto;padding:clamp(18px,4vw,44px) clamp(14px,3.6vw,30px) 80px}
+
+/* ---------- 页头 ---------- */
+.hero{padding-bottom:clamp(16px,3vw,26px);border-bottom:2px solid var(--ink)}
+.kicker{margin:0 0 10px;font:600 11.5px/1.6 var(--mono);letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
+.hero h1{margin:0;font:600 clamp(24px,5.4vw,38px)/1.24 var(--serif);letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--accent);border-bottom:3px solid var(--accent);padding-bottom:2px}
+.hero .sub{margin:12px 0 0;color:var(--muted);font-size:14px;max-width:64ch}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font:600 11.5px/1.5 var(--mono);padding:3px 9px;border-radius:99px;border:1px solid var(--line2);color:var(--muted)}
+
+/* ---------- 工具条 ---------- */
+.toolbar{
+  position:sticky;top:0;z-index:20;margin:0 -2px;
+  background:color-mix(in srgb,var(--paper) 92%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  padding:10px 2px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.fbtn{
+  font:600 12.5px/1 var(--sans);padding:7px 12px;border-radius:99px;cursor:pointer;
+  border:1px solid var(--line2);background:transparent;color:var(--muted);
+  transition:background .15s,color .15s,border-color .15s;
+}
+.fbtn:hover{border-color:var(--accent);color:var(--accent)}
+.fbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){ .fbtn.on{color:#0d1513} }
+.score{margin-left:auto;font:600 12px/1 var(--mono);color:var(--muted);white-space:nowrap}
+.score b{color:var(--accent);font-size:14px}
+
+/* ---------- 分组 ---------- */
+.sec{margin-top:clamp(26px,5vw,44px)}
+.sechead{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line2);padding-bottom:8px;margin-bottom:16px}
+.sechead h2{margin:0;font:600 clamp(17px,3vw,21px)/1.4 var(--serif);letter-spacing:.01em}
+.sechead .cnt{font:600 11.5px/1 var(--mono);color:var(--accent);background:var(--accent-soft);padding:4px 8px;border-radius:5px}
+.sechead .hint{margin-left:auto;font-size:12px;color:var(--muted)}
+
+/* ---------- 题目卡 ---------- */
+.q{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:clamp(14px,2.6vw,20px);margin-bottom:12px;
+  box-shadow:0 1px 0 rgba(0,0,0,.02);
+}
+.qhead{display:flex;gap:10px;align-items:flex-start}
+.qno{
+  flex:none;font:700 12px/1 var(--mono);color:var(--accent);
+  background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);
+  padding:5px 7px;border-radius:5px;margin-top:2px;
+}
+.qbody{flex:1;min-width:0}
+.qtext{font-size:15.5px;line-height:1.8}
+.qtext p{margin:0 0 6px}
+.qtext p:last-child{margin-bottom:0}
+.qtext code, .ex code{
+  font-family:var(--mono);font-size:.88em;background:var(--accent-soft);color:var(--accent);
+  padding:.1em .34em;border-radius:4px;word-break:break-word;
+}
+.tag{display:inline-block;font:600 10.5px/1.5 var(--mono);padding:1px 6px;border-radius:4px;
+  background:var(--amber-soft);color:var(--amber);margin-left:6px;vertical-align:1px}
+
+/* 选项 */
+.opts{display:grid;grid-template-columns:1fr;gap:7px;margin-top:12px}
+@media (min-width:720px){ .opts.two{grid-template-columns:1fr 1fr} }
+.opt{
+  display:flex;gap:9px;align-items:flex-start;text-align:left;cursor:pointer;
+  background:transparent;border:1px solid var(--line2);border-radius:8px;
+  padding:9px 11px;font:400 14.5px/1.65 var(--sans);color:var(--ink);
+  transition:border-color .14s,background .14s,transform .14s;
+}
+.opt:hover{border-color:var(--accent);background:var(--accent-soft)}
+.opt .k{flex:none;font:700 12px/1.7 var(--mono);color:var(--muted);width:14px}
+.opt.ok{border-color:var(--accent);background:var(--accent-soft)}
+.opt.ok .k{color:var(--accent)}
+.opt.bad{border-color:var(--red);background:var(--red-soft)}
+.opt.bad .k{color:var(--red)}
+.opt[disabled]{cursor:default}
+.opt.dim{opacity:.5}
+
+/* 判定条 */
+.verdict{margin-top:10px;font-size:13.5px;font-weight:600;display:none}
+.verdict.show{display:block}
+.verdict.ok{color:var(--accent)}
+.verdict.bad{color:var(--red)}
+
+/* 填空题 */
+.filltext{font-size:15.5px;line-height:2.5;margin-top:10px}
+.blank{
+  font:600 14px/1.35 var(--mono);color:var(--ink);
+  background:var(--accent-soft);border:1px dashed color-mix(in srgb,var(--accent) 50%,var(--line2));
+  border-radius:6px;padding:4px 6px;margin:0 4px;width:8.5em;max-width:70vw;
+  text-align:center;outline:none;cursor:text;
+  transition:border-color .15s,background .15s,box-shadow .15s;
+}
+.blank::placeholder{color:var(--muted);font-weight:400}
+.blank:focus{border-style:solid;border-color:var(--accent);background:var(--card);box-shadow:0 0 0 3px var(--accent-soft)}
+.blank.ok{border-color:var(--accent);color:var(--accent)}
+.blank.bad{border-color:var(--red);color:var(--red)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{
+  font:600 12.5px/1 var(--sans);padding:8px 13px;border-radius:7px;cursor:pointer;
+  border:1px solid var(--line2);background:transparent;color:var(--ink);
+  transition:background .15s,border-color .15s,color .15s;
+}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){ .btn.primary{color:#0d1513} }
+.btn.small{padding:6px 10px;font-size:12px}
+
+/* 解析 */
+.ex{margin-top:14px;border-top:1px dashed var(--line2);padding-top:14px;font-size:14.5px;line-height:1.8}
+.ex[hidden]{display:none}
+.ex h4{margin:0 0 8px;font:600 12px/1.6 var(--mono);letter-spacing:.1em;color:var(--accent);text-transform:uppercase}
+.ex p{margin:0 0 8px}
+.ex ul{margin:6px 0 10px;padding-left:18px}
+.ex li{margin-bottom:4px}
+.why{margin:8px 0 0;padding:8px 10px;border-left:2px solid var(--line2);color:var(--muted);font-size:13.5px}
+.why b{color:var(--ink)}
+.why.ok{border-color:var(--accent)}
+.why.bad{border-color:var(--red)}
+
+/* 图 */
+.fig{margin:12px 0 4px;border:1px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--card) 60%,var(--paper));padding:10px 10px 6px}
+.fig svg{display:block;width:100%;height:auto}
+.figcap{margin-top:4px;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.6}
+.fig .bx{fill:var(--card);stroke:var(--line2);stroke-width:1.2}
+.fig .bx-hl{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.3}
+.fig .bx-red{fill:var(--red-soft);stroke:var(--red);stroke-width:1.3}
+.fig .bx-amb{fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.2}
+.fig .t{font:600 12px var(--sans);fill:var(--ink)}
+.fig .t2{font:400 11px var(--sans);fill:var(--muted)}
+.fig .tm{font:600 11.5px var(--mono);fill:var(--ink)}
+.fig .ln{stroke:var(--muted);stroke-width:1.2;fill:none}
+.fig .ln-hl{stroke:var(--accent);stroke-width:1.6;fill:none}
+.fig .ln-red{stroke:var(--red);stroke-width:1.4;fill:none}
+.fig .dash{stroke:var(--line2);stroke-width:1;stroke-dasharray:3 3;fill:none}
+.fig .mono{font:400 11px var(--mono);fill:var(--muted)}
+
+/* 计算题 */
+.calc .kv{margin-top:10px;border-top:1px solid var(--line);border-top-style:dotted}
+.calc .kv .row{display:grid;grid-template-columns:1fr;gap:1px;padding:6px 0;border-bottom:1px solid var(--line)}
+@media (min-width:700px){ .calc .kv .row{grid-template-columns:120px 1fr;gap:12px} }
+.calc .kv .k{font:600 11.5px/1.7 var(--mono);letter-spacing:.06em;color:var(--accent)}
+.calc .kv .v{font-size:14.5px}
+.fml{display:grid;grid-template-columns:1fr;gap:6px;margin:10px 0}
+@media (min-width:700px){ .fml{grid-template-columns:1fr 1fr} }
+.fml .f{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);border-radius:7px;padding:8px 10px}
+.fml .fn{font:600 11px/1.6 var(--mono);letter-spacing:.06em;color:var(--accent)}
+.fml .fe{font:600 13px/1.7 var(--mono);color:var(--ink);word-break:break-word}
+.steps{counter-reset:s;margin:10px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-left:24px;margin-bottom:7px;font-size:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:1px;
+  font:700 10.5px/1.6 var(--mono);color:var(--accent);background:var(--accent-soft);
+  width:17px;height:17px;text-align:center;border-radius:4px}
+.ansline{margin-top:10px;border:1px solid var(--accent);background:var(--accent-soft);border-radius:8px;padding:10px 12px}
+.ansline .lbl{font:600 10.5px/1.6 var(--mono);letter-spacing:.14em;color:var(--accent)}
+.ansline .val{font:700 clamp(14px,2.6vw,16px)/1.6 var(--mono);color:var(--ink);word-break:break-word}
+
+/* 白板 */
+.board[hidden]{display:none}
+.board{margin-top:12px;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--card)}
+.board .btools{display:flex;flex-wrap:wrap;gap:6px;padding:7px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,var(--paper))}
+.tbtn{font:600 11.5px/1 var(--sans);padding:6px 9px;border-radius:6px;border:1px solid var(--line2);
+  background:transparent;color:var(--muted);cursor:pointer}
+.tbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){ .tbtn.on{color:#0d1513} }
+.board .cwrap{position:relative;height:clamp(220px,42vw,340px);touch-action:none}
+.board canvas{display:block;width:100%;height:100%;cursor:crosshair;background:
+  repeating-linear-gradient(0deg,transparent 0 23px,var(--line) 23px 24px),
+  repeating-linear-gradient(90deg,transparent 0 23px,var(--line) 23px 24px)}
+.board .tip{padding:5px 9px;font-size:11px;color:var(--muted);border-top:1px solid var(--line)}
+
+/* 代码题 */
+pre.code{margin:10px 0 0;padding:12px 13px;overflow-x:auto;border:1px solid var(--line);
+  border-radius:8px;background:color-mix(in srgb,var(--card) 70%,var(--paper));
+  font:400 12.8px/1.85 var(--mono);tab-size:4}
+pre.code .cm{color:var(--muted)}
+pre.code .kw{color:var(--accent);font-weight:600}
+pre.code .hole{background:var(--amber-soft);color:var(--amber);border-radius:3px;padding:0 3px}
+
+/* 页脚 */
+.foot{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.foot code{font-family:var(--mono)}
+.noscript{padding:20px;background:var(--red-soft);border:1px solid var(--red);border-radius:8px}
+@media print{
+  .toolbar,.board,.acts{display:none!important}
+  .q{break-inside:avoid;box-shadow:none}
+  .ex[hidden]{display:block!important}
+}
+@media (prefers-reduced-motion:reduce){ *{transition:none!important;scroll-behavior:auto!important} }
+
+/* ---------- 代码作答 ---------- */
+.edlabel{margin:12px 0 6px;font:600 11.5px/1.6 var(--mono);letter-spacing:.08em;color:var(--accent)}
+.codeedit{
+  display:block;width:100%;box-sizing:border-box;min-height:170px;resize:vertical;
+  font:400 13.5px/1.7 var(--mono);padding:12px 14px;border-radius:9px;
+  border:1px solid var(--line2);background:var(--paper);color:var(--ink);outline:none;
+  transition:border-color .15s,box-shadow .15s;
+}
+.codeedit:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.codeedit::placeholder{color:var(--muted)}
+
+/* ---------- 计算器 ---------- */
+.calcpad{margin-top:12px;border:1px solid var(--line2);border-radius:10px;padding:10px;background:color-mix(in srgb,var(--card) 70%,var(--paper))}
+.calcpad[hidden]{display:none}
+.calcdisp{
+  display:block;width:100%;box-sizing:border-box;text-align:right;
+  font:600 18px/1.4 var(--mono);padding:10px 12px;border-radius:8px;
+  border:1px solid var(--line2);background:var(--paper);color:var(--ink);outline:none;
+}
+.calcdisp:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.calckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.ck{
+  font:600 15px/1 var(--mono);padding:11px 0;border-radius:7px;cursor:pointer;
+  border:1px solid var(--line2);background:var(--card);color:var(--ink);
+  transition:border-color .12s,color .12s,background .12s;
+}
+.ck:hover{border-color:var(--accent);color:var(--accent)}
+.ck.eq{grid-column:span 4;background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){ .ck.eq{color:#0d1513} }
+
+@media (max-width:700px){
+  .blank,.codeedit,.calcdisp{font-size:16px}
+  .codeedit{min-height:200px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="kicker">Operating Systems · Final Review Bank</p>
+    <h1>第 7 章 <em>虚拟存储管理</em></h1>
+    <p class="sub">依据课件《虚拟存储管理》33 页整理：局部性原理 → 请求页式 → 页表扩充 → 缺页中断 → 四种置换算法 → 驻留集与抖动 → 请求段式与动态链接。</p>
+    <div class="meta" id="metaChips"></div>
+  </header>
+
+  <div class="toolbar">
+    <div class="filters" id="filters"></div>
+    <div class="score" id="score"></div>
+  </div>
+
+  <main id="bank"></main>
+
+  <footer class="foot">
+    题库 · 选项点击即判 · 填空逐空核对 · 计算题自带白板（笔 / 橡皮 / 撤销 / 清空）· 所有结论数字均按课件口径核算
+  </footer>
+</div>
+
+<noscript><div class="wrap noscript">此页面需要启用 JavaScript 才能显示题目。</div></noscript>
+
+<script>
+/* ============================================================
+   题库数据（分批写入）
+   ============================================================ */
+window.BANK = {
+  meta: {
+    ch: "第7章",
+    name: "虚拟存储管理",
+    source: "课件：虚拟存储管理（第06章）· 33 页",
+    counts: { choice: 20, fill: 22, calc: 5, code: 3 }
+  },
+  choice: [],
+  fill: [],
+  calc: [],
+  code: []
+};
+/* ==== DATA:CHOICE:BEGIN ==== */
+BANK.choice = [
+  {
+    id: "c1",
+    q: "虚拟存储器能够成立的理论基础是（ ）。",
+    opts: ["程序的局部性原理", "时间片轮转调度", "程序的可重入性", "动态链接与动态装入"],
+    ans: 0,
+    ex: "1968 年 P. Denning 提出局部性原理：程序在一段时间内只集中访问很小一部分地址空间。正因为如此，才有可能只装入一部分页面就让程序跑起来。",
+    why: {
+      1: "时间片轮转解决的是 CPU 在多个就绪进程之间如何分配，与「内存装不下也能运行」无关。",
+      2: "可重入指代码可被多个进程同时执行，是共享程序段的前提，不是虚拟存储的理论依据。",
+      3: "动态链接解决的是链接时机，属于程序装入与链接环节，是虚拟存储的应用场景之一，而非其理论基础。"
+    },
+    fig: "locality",
+    cap: "时间局部性 + 空间局部性 ⇒ 一小部分页面常驻即可运行"
+  },
+  {
+    id: "c2",
+    q: "虚拟存储器是指具有请求调入功能和置换功能，能（ ）的一种存储器系统。",
+    opts: ["从物理上增加内存容量", "从逻辑上扩充内存容量", "提高内存的访问速度", "把内存压缩后使用"],
+    ans: 1,
+    ex: "虚拟存储器并没有真的多加一条内存条，它靠「部分装入 + 缺页调入 + 换出」让用户看到的空间大于实际内存，所以是**逻辑上**扩充。",
+    why: {
+      0: "物理扩容是加内存硬件，虚拟存储与硬件容量无关，甚至内存越小越需要它。",
+      2: "虚拟存储会增加缺页开销，访问速度通常比全驻留更慢，不是提速手段。",
+      3: "内存并不存在「压缩后使用」这种机制，属于干扰项。"
+    },
+    fig: "pages",
+    cap: "逻辑页离散装入物理块，页表负责映射"
+  },
+  {
+    id: "c3",
+    q: "下列各项中，**不属于**虚拟存储器特征的是（ ）。",
+    opts: ["离散性", "多次性", "对换性", "一次性"],
+    ans: 3,
+    ex: "虚拟存储器的四个特征是离散性、多次性、对换性、虚拟性。「一次性」恰恰是传统存储管理的要求 —— 作业必须一次性全部装入内存。",
+    why: {
+      0: "离散性：作业不必占用连续内存，按页/段分散存放。",
+      1: "多次性：作业被分成多份，分多次调入内存。",
+      2: "对换性：运行中页面可以换进换出。"
+    },
+    fig: "locality",
+    cap: "「一次性」是旧方案的要求，虚拟存储正是要打破它"
+  },
+  {
+    id: "c4",
+    q: "下列现象中，最能体现**时间局部性**的是（ ）。",
+    opts: [
+      "访问 a[i] 之后紧接着访问 a[i+1]",
+      "循环体内的指令与变量被反复执行",
+      "一个过程调用结束后返回到调用点",
+      "多个进程共享同一段只读代码"
+    ],
+    ans: 1,
+    ex: "时间局部性说的是「同一个地址在不久后还会被访问」，循环体反复执行是典型例子；a[i] → a[i+1] 体现的是空间局部性（相邻地址）。",
+    why: {
+      0: "相邻地址连续访问，属于空间局部性。",
+      2: "过程返回是控制流转移，本身不说明同一地址被重复访问。",
+      3: "代码共享是内存管理策略，与局部性无关。"
+    },
+    fig: "locality",
+    cap: "左边管「同一条指令反复用」，右边管「相邻地址一起用」"
+  },
+  {
+    id: "c5",
+    q: "请求分页的页表项中，状态位 P = 0 表示（ ）。",
+    opts: ["该页在内存中", "该页不在内存，访问将产生缺页中断", "该页调入后被修改过", "该页被访问过若干次"],
+    ans: 1,
+    ex: "状态位 P 就是「在不在内存」的开关：P=1 在内存，P=0 不在内存。CPU 访问 P=0 的页时硬件发出缺页中断，由操作系统把它调入。",
+    why: {
+      0: "P=1 才表示在内存，题干说反了。",
+      2: "是否被修改由修改位 M 记录，M=1 表示调入后被写过。",
+      3: "访问次数由访问字段 A 记录，供置换算法参考。"
+    },
+    fig: "pte",
+    cap: "请求分页页表项的五个字段各司其职"
+  },
+  {
+    id: "c6",
+    q: "关于缺页中断，下列说法正确的是（ ）。",
+    opts: [
+      "它在一条指令执行结束后才产生",
+      "它在指令执行期间产生，且一条指令执行期间可能发生多次",
+      "它属于外中断，由外部设备触发",
+      "它与普通中断完全一样，不会影响指令的继续执行"
+    ],
+    ans: 1,
+    ex: "缺页中断有两个特殊之处：一是在**指令执行期间**产生和处理；二是一条指令可能要访问多个页，因此一次指令执行中可能连续发生多次缺页。处理完后要**重新执行**这条指令。",
+    why: {
+      0: "缺页是在取指/取操作数过程中就发现的，不必等整条指令结束。",
+      2: "缺页由 CPU 访存发现，属于内中断（异常），不是外设触发。",
+      3: "缺页会打断当前指令，必须调页后重新执行，与普通 I/O 中断的表现不同。"
+    },
+    fig: "addr",
+    cap: "查页表发现 P=0 → 缺页中断 → 调页 → 重执行"
+  },
+  {
+    id: "c7",
+    q: "请求分页系统中，一次访存的地址变换顺序一般是（ ）。",
+    opts: [
+      "查页表 → 查快表 → 缺页中断",
+      "查快表 → 若未命中查页表 → 若 P=0 产生缺页中断",
+      "缺页中断 → 查快表 → 查页表",
+      "查页表 → 缺页中断 → 查快表"
+    ],
+    ans: 1,
+    ex: "快表（TLB）是页表项的高速缓存，先查它；未命中再查内存中的页表；页表项 P=0 时产生缺页中断把页调入，并同步更新快表与页表。",
+    why: {
+      0: "顺序反了，快表存在的意义就是抢在页表前面。",
+      2: "缺页中断是访存失败后的补救，不可能排在最前。",
+      3: "缺页只可能在发现 P=0 之后发生，不能插在查页表之前。"
+    },
+    fig: "addr",
+    cap: "TLB 命中省一次访存；未命中才走慢路径"
+  },
+  {
+    id: "c8",
+    q: "最佳置换算法 OPT 在实际系统中无法实现，原因是（ ）。",
+    opts: ["算法时间复杂度过高", "需要预知页面未来的访问序列", "需要额外的硬件寄存器", "会产生 Belady 异常"],
+    ans: 1,
+    ex: "OPT 淘汰「将来最长时间不再使用」的页，这要求操作系统提前知道未来的访问串，而未来不可知，所以它只是理论下界，用来评价其它算法。",
+    why: {
+      0: "它的复杂度并不高，问题在于信息不可得。",
+      2: "它不需要特殊寄存器，需要的是「未来」。",
+      3: "Belady 异常是 FIFO 的毛病，OPT 不会出现。"
+    },
+    fig: "algoBars",
+    cap: "OPT 的 9 次是理论下界，任何实际算法只能接近"
+  },
+  {
+    id: "c9",
+    q: "FIFO 置换算法可能出现「物理块增多、缺页反而增加」的现象，这称为（ ）。",
+    opts: ["抖动", "Belady 异常", "磁臂粘着", "饥饿"],
+    ans: 1,
+    ex: "Belady 异常专指 FIFO 这一类「与栈式算法无关」的算法在块数增加时缺页率上升的反常现象。LRU 与 OPT 属于栈式算法，不会出现。",
+    why: {
+      0: "抖动是整体多道程序度过高导致缺页雪崩，不是单算法随块数反常。",
+      2: "磁臂粘着是磁盘调度里的现象，与页面置换无关。",
+      3: "饥饿指某进程长期得不到资源，FIFO 反而对老页有利、不会饥饿。"
+    },
+    fig: "belady",
+    cap: "3 块 9 次 → 4 块 10 次，FIFO 的经典反例"
+  },
+  {
+    id: "c10",
+    q: "LRU 算法的基本思想是（ ）。",
+    opts: [
+      "淘汰最先进入内存的页",
+      "淘汰最近一段时间内最久没有被访问的页",
+      "淘汰访问位为 1 的页",
+      "淘汰将来最长时间不再使用的页"
+    ],
+    ans: 1,
+    ex: "LRU 用「过去」预测「未来」：最近最久没用过的页，将来用到的可能性也最小。它需要硬件支持（时间戳寄存器或维护访问栈）才能精确实现。",
+    why: {
+      0: "这是 FIFO 的规则。",
+      2: "访问位为 1 表示刚用过，CLOCK 会先置 0 放过它，与淘汰规则相反。",
+      3: "这是 OPT 的规则，需要预知未来。"
+    },
+    fig: "algoBars",
+    cap: "LRU 12 次，介于 OPT 的 9 次与 FIFO 的 15 次之间"
+  },
+  {
+    id: "c11",
+    q: "CLOCK 算法与 LRU 的关系是（ ）。",
+    opts: [
+      "两者完全等价，只是实现语言不同",
+      "CLOCK 是 LRU 的低开销近似，用访问位代替精确的时间记录",
+      "CLOCK 是 FIFO 的改进，与 LRU 无关",
+      "CLOCK 比 LRU 更精确，但开销更大"
+    ],
+    ans: 1,
+    ex: "LRU 精确但要维护时间戳或栈，开销大。CLOCK 给每页一个访问位并把页面串成循环队列：访问位为 1 就置 0 放过，为 0 就换出 —— 用一圈扫描近似「最近最久未使用」。",
+    why: {
+      0: "CLOCK 只用一个访问位，无法精确区分「多久没用」。",
+      2: "它确实沿用了 FIFO 的循环队列形式，但判定依据是访问位而非进入顺序，因此是 LRU 近似。",
+      3: "精度低于 LRU，开销也远低于 LRU。"
+    },
+    fig: "clock",
+    cap: "一圈扫描：A=1 置 0 跳过，A=0 换出"
+  },
+  {
+    id: "c12",
+    q: "改进型 CLOCK 算法中，**最先**被选为淘汰页的是（ ）。",
+    opts: ["A=1, M=1", "A=1, M=0", "A=0, M=1", "A=0, M=0"],
+    ans: 3,
+    ex: "改进型 CLOCK 把 (访问位 A, 修改位 M) 组合成四档：既没访问又没修改的 (0,0) 最该走；其次是 (0,1)；再次 (1,0)；最后才是 (1,1)。这样还能优先换出「不用写回磁盘」的页。",
+    why: {
+      0: "又访问又修改，既可能马上再用、换出还要写回磁盘，最不该淘汰。",
+      1: "刚访问过但没改，优先级排第三。",
+      2: "最近没访问但改过，换出需写回，优先级排第二。"
+    },
+    fig: "clockAdv",
+    cap: "优先级 (0,0) > (0,1) > (1,0) > (1,1)"
+  },
+  {
+    id: "c13",
+    q: "「固定分配、局部置换」策略的含义是（ ）。",
+    opts: [
+      "进程的物理块数固定，缺页时只能从自己的物理块中选一页换出",
+      "进程的物理块数固定，缺页时可从系统空闲块中取一块",
+      "进程的物理块数可变，缺页时只能换出自己的页",
+      "进程的物理块数可变，缺页时可换出其它进程的页"
+    ],
+    ans: 0,
+    ex: "两个维度要分开看：分配 = 块数固定还是可变；置换 = 只能动自己的页（局部）还是可以动全系统的页（全局）。固定 + 局部 = 块数不变，且只在自己那一亩三分地里换。",
+    why: {
+      1: "从系统空闲块取块会让块数增加，属于可变分配的思路。",
+      2: "块数可变对应的是「可变分配」策略。",
+      3: "这是「可变分配、全局置换」，会去动别的进程的页。"
+    },
+    fig: "wss",
+    cap: "驻留集大小决定了缺页率，策略决定它能否变化"
+  },
+  {
+    id: "c14",
+    q: "「可变分配、全局置换」的主要风险是（ ）。",
+    opts: [
+      "进程的物理块数无法调整",
+      "可能把其它进程正在用的页换出，导致被波及的进程缺页率上升",
+      "无法使用 CLOCK 算法",
+      "必须一次性装入全部页面"
+    ],
+    ans: 1,
+    ex: "全局置换允许从系统所有页框中挑牺牲页，灵活性最高，但一个进程缺页可能「偷走」别人的常驻页，使对方也开始缺页，严重时诱发抖动。",
+    why: {
+      0: "可变分配的特点恰恰是块数能增减。",
+      2: "CLOCK 与分配策略无关，任何策略都能用。",
+      3: "一次性全装入是传统方案，与本题相反。"
+    },
+    fig: "thrash",
+    cap: "全局置换失控时会推高多道程序度，走向抖动区"
+  },
+  {
+    id: "c15",
+    q: "关于「预调」与「请调」，说法正确的是（ ）。",
+    opts: [
+      "请调是在缺页时才调入，预调是按局部性提前调入相邻页",
+      "请调是提前调入，预调是缺页才调入",
+      "两者都只能用于进程首次装入",
+      "预调一定比请调节省内存"
+    ],
+    ans: 0,
+    ex: "请调（请求调页）= 缺页才去拿，省内存但每次缺页都要等磁盘；预调 = 依据局部性把相邻若干页一起拿来，减少后续缺页，主要用于进程首次装入，也可与请调联合使用。",
+    why: {
+      1: "把两者说反了。",
+      2: "首次装入常用预调，运行过程中常用请调。",
+      3: "预调会多占内存，拿多了反而浪费。"
+    },
+    fig: "locality",
+    cap: "预调赌的是「相邻页马上要用」"
+  },
+  {
+    id: "c16",
+    q: "缺页时「从何处调入」的常见做法中，**不包括**（ ）。",
+    opts: ["全部从对换区调入", "只把修改过的页放对换区，未修改页仍从文件区调入", "首次从文件区调入，以后再从对换区调入", "从 CPU 通用寄存器调入"],
+    ans: 3,
+    ex: "外存被划成文件区（存文件）和对换区（存换出的页）。三种调入方法都围绕这两块区域组合，CPU 寄存器容量以字节计，不可能存放整页。",
+    why: {
+      0: "进程装入时把全部页复制到对换区，之后统一从对换区调入 —— 有效做法之一。",
+      1: "未修改的页在文件区仍是最新版本，没必要复制，节省对换区 —— 有效做法之一。",
+      2: "首次从文件区取原始副本，之后换出过的页从对换区取 —— 有效做法之一。"
+    }
+  },
+  {
+    id: "c17",
+    q: "系统出现「抖动（颠簸）」的根本原因是（ ）。",
+    opts: [
+      "磁盘转速太低",
+      "分配给进程的物理块太少，同时多道程序度过高",
+      "页面尺寸设置得太大",
+      "采用了 LRU 置换算法"
+    ],
+    ans: 1,
+    ex: "抖动 = 刚换出的页立刻又要用，CPU 大部分时间在等调页。根子是「僧多粥少」：进程多、每进程分到的块少，工作集装不下，于是缺页率雪崩。",
+    why: {
+      0: "磁盘慢会放大抖动的影响，但不是根因。",
+      2: "页大小会影响缺页率，但抖动的主因是块数与并发度失衡。",
+      3: "LRU 是较好的算法，抖动与具体算法无必然关系。"
+    },
+    fig: "thrash",
+    cap: "越过峰值后继续加进程，CPU 利用率断崖式下跌"
+  },
+  {
+    id: "c18",
+    q: "驻留集窗口 Δ 选择不当的后果是（ ）。",
+    opts: [
+      "过小会频繁缺页，过大则失去虚拟存储的意义",
+      "过小会浪费内存，过大则频繁缺页",
+      "窗口大小不影响缺页率",
+      "窗口越大，缺页率一定越低且无副作用"
+    ],
+    ans: 0,
+    ex: "窗口小 → 覆盖不住进程真实的工作集 → 刚换出又要用 → 频繁缺页；窗口大 → 等于让进程常驻几乎全部页面 → 虚拟存储「按需调入」的意义消失，并发度也上不去。",
+    why: {
+      1: "因果说反了。",
+      2: "窗口大小直接决定工作集估计的准确性，影响显著。",
+      3: "窗口增大的收益会迅速饱和，而且挤占其它进程的块。"
+    },
+    fig: "wss",
+    cap: "W(t, Δ) 随 Δ 变化，Δ 要覆盖住真实工作集"
+  },
+  {
+    id: "c19",
+    q: "请求段式存储管理的段表项中，用于表示「本段在运行中是否动态增长过」的字段是（ ）。",
+    opts: ["存取方式", "状态位", "增补位", "外存地址"],
+    ans: 2,
+    ex: "请求段式在「段号、段长、段始址」基础上增加了存取方式、状态位、访问字段、修改位、外存地址，另有一个**增补位**专门记录该段是否被动态增长过，以便换出/换入时正确处理段长。",
+    why: {
+      0: "存取方式记录读/写/执行权限。",
+      1: "状态位表示该段是否已在内存（P=0 触发缺段中断）。",
+      3: "外存地址指向该段在磁盘上的位置。"
+    },
+    fig: "segTable",
+    cap: "增补位是请求段式特有的字段"
+  },
+  {
+    id: "c20",
+    q: "动态链接中，间接字的链接中断位 L = 1 表示（ ）。",
+    opts: [
+      "其后的地址是直接地址，无需链接",
+      "其后的地址是间接地址，所涉及的段需要动态链接",
+      "该段已经被换出到磁盘",
+      "该段是共享段，禁止修改"
+    ],
+    ans: 1,
+    ex: "L=1 说明这是一次外部引用、目标段还没连进来，后面的地址只是「存放直接地址的地址」；硬件触发链接中断，由链接程序装入目标段并把间接字改写成直接地址（L 置 0）。",
+    why: {
+      0: "L=0 才是直接地址、无需链接。",
+      2: "是否在内存由段表状态位表示，与 L 无关。",
+      3: "共享属性由存取方式等字段体现，L 只表达「是否已链接」。"
+    },
+    fig: "dynlink",
+    cap: "L=1 → 间接寻址 → 链接中断 → 改写为 L=0"
+  }
+];
+/* ==== DATA:CHOICE:END ==== */
+/* ==== DATA:FILL:BEGIN ==== */
+BANK.fill = [
+  {
+    id: "f1",
+    q: "1968 年，______ 提出了程序运行的局部性原理，为虚拟存储器奠定了理论基础。",
+    ans: [["P.Denning", "Denning", "丹宁", "P·Denning"]],
+    w: "9em",
+    ex: "局部性原理由 Denning 提出：程序在一段时间内只访问很小一部分地址空间，因此没必要全部装入内存。",
+    fig: "locality",
+    cap: "时间局部性 + 空间局部性"
+  },
+  {
+    id: "f2",
+    q: "局部性原理分为两类：同一地址在不久后被再次访问叫 ______；相邻地址被连续访问叫 ______。",
+    ans: [["时间局部性"], ["空间局部性"]],
+    w: "7em",
+    ex: "循环里的指令和变量反复出现 → 时间局部性；数组按顺序遍历 → 空间局部性。二者共同支撑「部分装入即可运行」。",
+    fig: "locality"
+  },
+  {
+    id: "f3",
+    q: "与传统存储管理相比，虚拟存储器具有 ______、______、______、______ 四个特征（按此顺序作答）。",
+    ans: [["离散性"], ["多次性"], ["对换性"], ["虚拟性"]],
+    w: "5.5em",
+    ex: "离散性：不必连续存放；多次性：分多次调入；对换性：运行中可换进换出；虚拟性：逻辑上扩充容量。注意「一次性」是传统方案的要求，不是虚拟存储的特征。"
+  },
+  {
+    id: "f4",
+    q: "请求分页的页表项中，记录该页是否已经调入内存的字段叫 ______。",
+    ans: [["状态位", "存在位", "状态位P", "P位", "中断位"]],
+    w: "7em",
+    ex: "P=1 在内存，P=0 不在内存。CPU 访问 P=0 的页时硬件产生缺页中断。",
+    fig: "pte"
+  },
+  {
+    id: "f5",
+    q: "页表项中记录该页在一段时间内被访问次数的字段叫 ______，供置换算法选择牺牲页时参考。",
+    ans: [["访问字段", "访问位", "访问字段A", "A位"]],
+    w: "7em",
+    ex: "访问字段 A 是 CLOCK 类算法的判定依据；每访问一次就由硬件置 1 或累加。",
+    fig: "pte"
+  },
+  {
+    id: "f6",
+    q: "页表项中记录该页调入内存后是否被改写过的位叫 ______，它为 1 时换出必须先写回外存。",
+    ans: [["修改位", "修改位M", "M位", "脏位", "脏标记"]],
+    w: "7em",
+    ex: "M=1 说明内存中的副本比外存新，换出时要写回；M=0 可直接丢弃，省一次磁盘写。改进型 CLOCK 正是利用这一点。",
+    fig: "pte"
+  },
+  {
+    id: "f7",
+    q: "CPU 访问的页面不在内存时，由硬件发出 ______，请求操作系统把该页调入。",
+    ans: [["缺页中断", "缺页异常", "缺页信号"]],
+    w: "7em",
+    ex: "缺页中断属于内中断（异常），在指令执行期间产生，处理完后重新执行被中断的指令。",
+    fig: "addr"
+  },
+  {
+    id: "f8",
+    q: "与一般中断不同，缺页中断是在 ______ 期间产生并处理的，因此一条指令可能触发多次缺页。",
+    ans: [["指令执行", "指令执行期间", "指令执行过程"]],
+    w: "8em",
+    ex: "取指、取操作数都可能跨页。若一条指令的操作数跨两页且都不在内存，就会连续产生两次缺页中断。"
+  },
+  {
+    id: "f9",
+    q: "四种常用页面置换算法：______、______、______、______。",
+    ans: [
+      ["最佳置换算法", "最佳置换", "OPT", "最佳算法"],
+      ["先进先出算法", "先进先出", "FIFO"],
+      ["最近最久未使用算法", "最近最久未使用", "LRU"],
+      ["时钟算法", "时钟置换算法", "CLOCK", "钟面算法"]
+    ],
+    w: "10em",
+    ex: "OPT 是理论下界（需预知未来，不可实现）；FIFO 简单但会有 Belady 异常；LRU 精确但开销大；CLOCK 是 LRU 的低成本近似。",
+    fig: "algoBars"
+  },
+  {
+    id: "f10",
+    q: "FIFO 算法中，物理块数增加而缺页次数反而上升的反常现象称为 ______。",
+    ans: [["Belady异常", "Belady现象", "贝莱迪异常", "贝拉迪异常"]],
+    w: "9em",
+    ex: "经典反例：访问串 1 2 3 4 1 2 5 1 2 3 4 5，3 块缺页 9 次，4 块却缺页 10 次。LRU、OPT 属栈式算法，不会有此现象。",
+    fig: "belady"
+  },
+  {
+    id: "f11",
+    q: "CLOCK 算法为每个页面设置一个 ______，并把所有页面链接成一个 ______，指针循环扫描。",
+    ans: [["访问位", "访问位A", "引用位"], ["循环队列", "环形队列", "循环链表", "环形链表"]],
+    w: "6.5em",
+    ex: "扫描时 A=1 就置 0 放过，A=0 就换出。一圈下来全为 1，则全部清 0 再来一轮。",
+    fig: "clock"
+  },
+  {
+    id: "f12",
+    q: "改进型 CLOCK 算法优先淘汰的两个标志取值为 A = ______、M = ______。",
+    ans: [["0", "零"], ["0", "零"]],
+    w: "4em",
+    ex: "优先级 (0,0) > (0,1) > (1,0) > (1,1)。(0,0) 既没被访问又没被修改，换出代价最小。",
+    fig: "clockAdv"
+  },
+  {
+    id: "f13",
+    q: "进程的物理块数在运行前确定、缺页时只能从自己的物理块中选一页换出，这种策略叫 ______。",
+    ans: [["固定分配局部置换", "固定分配、局部置换", "固定分配局部替换"]],
+    w: "11em",
+    ex: "另外两种是「可变分配全局置换」（可从全系统取块，灵活但会波及他人）和「可变分配局部置换」（块数可调，但只换自己的页）。"
+  },
+  {
+    id: "f14",
+    q: "缺页时才把所需页面调入的策略叫 ______；依据局部性原理提前把相邻页一起调入的策略叫 ______。",
+    ans: [["请求调页", "请调", "请求调入"], ["预调页", "预调", "预先调页"]],
+    w: "6.5em",
+    ex: "请调省内存但要等磁盘；预调能减少缺页次数，多用于进程首次装入，调多了会浪费内存。"
+  },
+  {
+    id: "f15",
+    q: "为支持页面换进换出，外存通常被划分为 ______ 和 ______ 两部分。",
+    ans: [["文件区", "文件存放区"], ["对换区", "交换区", "对换区（swap区）"]],
+    w: "6.5em",
+    ex: "文件区存放文件，采用离散分配；对换区存放换出的页面，采用连续分配以提高换入换出速度。"
+  },
+  {
+    id: "f16",
+    q: "刚被换出的页面立刻又要访问，系统大部分时间耗在调页上、CPU 利用率急剧下降，这种现象叫 ______。",
+    ans: [["抖动", "颠簸", "thrashing"]],
+    w: "7em",
+    ex: "根因是分配给进程的物理块少于其工作集所需，且多道程序度过高。对策包括按工作集分配、必要时挂起进程。",
+    fig: "thrash"
+  },
+  {
+    id: "f17",
+    q: "防止抖动的 L = S 准则中，L 表示 ______，S 表示 ______。",
+    ans: [["缺页平均时间", "产生缺页的平均时间", "缺页间隔时间"], ["处理缺页的平均时间", "处理缺页平均时间", "缺页服务时间"]],
+    w: "8em",
+    ex: "当 L = S 时，磁盘恰好忙于处理缺页而 CPU 无页可等；若 L < S，说明缺页过快，磁盘跟不上，必须减少并发进程或增加物理块。"
+  },
+  {
+    id: "f18",
+    q: "请求段式存储管理的段表项中，专门记录「本段在运行中是否动态增长过」的字段叫 ______。",
+    ans: [["增补位", "增长位", "扩充位"]],
+    w: "7em",
+    ex: "段是可变长的，动态增长后段长会变化，换出/换入时必须知道这一信息，因此需要增补位。",
+    fig: "segTable"
+  },
+  {
+    id: "f19",
+    q: "动态链接中，间接字的链接中断位 L = ______ 时表示后面存放的已经是直接地址，无需再链接。",
+    ans: [["0", "零"]],
+    w: "4em",
+    ex: "L=1 表示外部引用、尚未链接，触发链接中断；链接程序装入目标段后把间接字改写为直接地址，并把 L 置 0。",
+    fig: "dynlink"
+  },
+  {
+    id: "f20",
+    q: "动态链接中，当 L = 1 时硬件产生的中断叫 ______，由链接程序负责把目标段装入并改写间接字。",
+    ans: [["链接中断", "链接异常"]],
+    w: "7em",
+    ex: "它与缺页中断类似，都属于「执行期间产生、处理后重新执行」的异常。",
+    fig: "dynlink"
+  },
+  {
+    id: "f21",
+    q: "虚拟存储器的「虚拟性」是指 ______。",
+    ans: [["从逻辑上扩充内存容量", "逻辑上扩充内存", "逻辑扩充内存容量", "逻辑上扩充内存容量"]],
+    w: "11em",
+    ex: "用户看到的空间大于实际内存，且与物理内存大小无关；这靠请求调入与置换实现，不是物理扩容。",
+    fig: "pages"
+  },
+  {
+    id: "f22",
+    q: "请求分页系统中，逻辑地址由 ______ 和 ______ 两部分组成，后者决定页的大小。",
+    ans: [["页号", "页号P"], ["页内偏移", "页内地址", "页内偏移量", "偏移量"]],
+    w: "6.5em",
+    ex: "页号用于查页表得到物理块号；页内偏移直接照搬，因此 物理地址 = 块号 × 页大小 + 页内偏移。",
+    fig: "addr"
+  }
+];
+/* ==== DATA:FILL:END ==== */
+/* ==== DATA:CALC:BEGIN ==== */
+BANK.calc = [
+  {
+    id: "k1",
+    q: "某进程的页面访问串为 7, 0, 1, 2, 0, 3, 0, 4, 2, 3, 0, 3, 2, 1, 2, 0, 1, 7, 0, 1，系统只分配 3 个物理块，初始为空。分别求 OPT、FIFO、LRU 的缺页次数与缺页率。",
+    given: [
+      "访问串（共 20 次）：`7 0 1 2 0 3 0 4 2 3 0 3 2 1 2 0 1 7 0 1`",
+      "物理块数 m = 3，开始时物理块全空",
+      "每次访问一页；被换出后重新访问算一次新的缺页"
+    ],
+    ask: ["三种算法各自的缺页次数", "三种算法各自的缺页率", "谁最接近理论下界，为什么它不能真正使用"],
+    formula: [
+      ["缺页率", "缺页次数 ÷ 访问总次数"],
+      ["OPT 淘汰谁", "将来最长时间不再被访问的页"],
+      ["FIFO 淘汰谁", "最早进入内存的那一页"],
+      ["LRU 淘汰谁", "最近最久没有被访问的那一页"]
+    ],
+    rules: [
+      "第一次访问某一页时物理块未满，直接装入，同样记为缺页。",
+      "命中（H）不改变物理块内容；只有缺页（F）才可能触发淘汰。",
+      "OPT 需要看「未来」，考试时从当前位置向后逐个查该页下一次出现的位置，最远的淘汰。",
+      "LRU 看「过去」，比较各页最近一次被访问的位置，最早的淘汰。"
+    ],
+    steps: [
+      "前 3 次访问 7、0、1 都是空块装入，3 次缺页，此后三种算法开始分叉。",
+      "**OPT（9 次）**：第 4 次访问 2 时，未来 7 最晚出现，淘汰 7；第 6 次访问 3 时淘汰 1（它到第 14 次才用）；第 8 次访问 4 时淘汰 0；第 11 次访问 0 时淘汰再也不会用到的 4；第 14 次访问 1 时淘汰 3；第 18 次访问 7 时淘汰 2。合计 3 + 6 = **9 次**。",
+      "**FIFO（15 次）**：物理块像一条先进先出的队列，每次都把队头挤出去。前 3 次装入后，几乎每来一个新页都要换出，只有第 5、12、13、15、16、17、19、20 次中的少数几次命中，合计 **15 次**。",
+      "**LRU（12 次）**：第 5 次访问 0 命中；第 7 次访问 0 命中（刚用过）；第 10、13 次访问 3、2 命中。相比 FIFO 少了 3 次缺页，但比 OPT 多 3 次。",
+      "缺页率分别用 9 ÷ 20、15 ÷ 20、12 ÷ 20 计算。"
+    ],
+    ans: "OPT：9 次 / 45.0%　　FIFO：15 次 / 75.0%　　LRU：12 次 / 60.0%",
+    fig: "algoBars",
+    cap: "同一访问串、同样 3 块：OPT 最优，LRU 居中，FIFO 最差"
+  },
+  {
+    id: "k2",
+    q: "访问串为 1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5，采用 FIFO 置换算法。分别求物理块数为 3 和 4 时的缺页次数与缺页率，并解释这一结果说明了什么。",
+    given: ["访问串（共 12 次）：`1 2 3 4 1 2 5 1 2 3 4 5`", "算法：FIFO", "对比：m = 3 与 m = 4"],
+    ask: ["m = 3 时的缺页次数与缺页率", "m = 4 时的缺页次数与缺页率", "该现象的名称、成因与哪些算法不会出现"],
+    formula: [
+      ["缺页率", "缺页次数 ÷ 访问总次数"],
+      ["FIFO 规则", "淘汰最早进入内存的页（队头出队）"],
+      ["栈式算法", "块数增加时缺页数单调不增（LRU / OPT 属于此类）"]
+    ],
+    rules: [
+      "m = 4 时前 4 次都只是装入，不淘汰任何页 —— 这正是异常产生的位置。",
+      "m = 3 时第 4 次访问 4 就挤掉了 1，可 1 马上又被访问，立刻缺页。",
+      "判断是否属栈式算法：任一时刻 m 块的内容是否为 m+1 块内容的子集。FIFO 不满足。"
+    ],
+    steps: [
+      "**m = 3**：装入 1、2、3；访问 4 挤掉 1；访问 1 挤掉 2；访问 2 挤掉 3；访问 5 挤掉 4；访问 1、2 命中；访问 3 挤掉 5；访问 4 挤掉 1；访问 5 挤掉 2。共 **9 次**缺页。",
+      "**m = 4**：装入 1、2、3、4；访问 1、2 命中；访问 5 挤掉 1；访问 1 又挤掉 2；访问 2 挤掉 3；访问 3 挤掉 4；访问 4 挤掉 5；访问 5 再挤掉 1。共 **10 次**缺页。",
+      "缺页率：9 ÷ 12 = 75.0%，10 ÷ 12 ≈ 83.3%。块多了、缺页反而多了，即 **Belady 异常**。",
+      "成因：FIFO 只看进入顺序，不看使用情况，块数改变会打乱淘汰时机，恰好把马上要用的页换走。LRU、OPT 属于栈式算法，块数增加时旧内容始终是新内容的子集，因此不会出现该异常。"
+    ],
+    ans: "m=3：9 次 / 75.0%　　m=4：10 次 / 83.3%　　⇒ Belady 异常",
+    fig: "belady",
+    cap: "3 块 9 次 → 4 块 10 次，块数增加反而变差"
+  },
+  {
+    id: "k3",
+    q: "某系统访问一次内存需 100 ns，访问快表需 20 ns，快表命中率为 80%。若缺页率为 0.1%，每次缺页处理（含磁盘调入）耗时 8 ms。求：(1) 不考虑缺页时的有效访问时间；(2) 考虑缺页时的有效访问时间。",
+    given: [
+      "内存访问时间 tm = 100 ns",
+      "快表访问时间 ta = 20 ns，命中率 α = 80%",
+      "缺页率 p = 0.1% = 0.001",
+      "缺页处理时间 = 8 ms = 8 000 000 ns"
+    ],
+    ask: ["不考虑缺页的 EAT", "考虑缺页的 EAT", "说明缺页率对平均访问时间的影响"],
+    formula: [
+      ["快表命中", "EAT = ta + tm"],
+      ["快表未命中", "EAT = ta + tm + tm（查页表再一次访存）"],
+      ["无缺页 EAT", "α(ta + tm) + (1−α)(ta + 2tm)"],
+      ["含缺页 EAT", "(1−p)·EAT₀ + p·(缺页处理时间 + EAT₀)"]
+    ],
+    rules: [
+      "快表命中：一次快表 + 一次访存取数，共 2 次访问。",
+      "快表未命中：快表 1 次 + 查页表 1 次 + 取数 1 次，共 3 次访问。",
+      "缺页时的时间 = 处理缺页的时间 + 重新执行本条指令的时间（EAT₀ 再算一遍）。",
+      "单位必须统一：8 ms 要换算成 8 000 000 ns 再相加。"
+    ],
+    steps: [
+      "命中路径：20 + 100 = **120 ns**；未命中路径：20 + 100 + 100 = **220 ns**。",
+      "EAT₀ = 0.8 × 120 + 0.2 × 220 = 96 + 44 = **140 ns**。",
+      "含缺页：EAT = 0.999 × 140 + 0.001 × (8 000 000 + 140) = 139.86 + 8 000.14 = **8 140 ns**。",
+      "对比可见：缺页率仅 0.1%，平均访问时间却从 140 ns 涨到 8 140 ns，放大约 **58 倍**。缺页开销由磁盘主导，是内存访问的 8 万倍，因此降低缺页率比优化快表命中率更关键。"
+    ],
+    ans: "(1) EAT₀ = 140 ns　　(2) EAT ≈ 8 140 ns（放大约 58 倍）",
+    fig: "algoBars",
+    cap: "缺页一次的代价 ≈ 8 万次内存访问，缺页率才是主导项"
+  },
+  {
+    id: "k4",
+    q: "内存中有 4 个页框，内容与状态如下：页框 0 存页 A（A=1, M=1）、页框 1 存页 B（A=0, M=1）、页框 2 存页 C（A=1, M=0）、页框 3 存页 D（A=0, M=0），当前指针指向页框 3（页 D）。现在需要换出一页，按改进型 CLOCK 算法，谁被淘汰？若四页都是 (1,1)，又该如何？",
+    given: [
+      "页框 0：页 A，A=1，M=1",
+      "页框 1：页 B，A=0，M=1",
+      "页框 2：页 C，A=1，M=0",
+      "页框 3：页 D，A=0，M=0（指针在此）"
+    ],
+    ask: ["本轮被淘汰的页", "完整的扫描优先级", "全部为 (1,1) 时的处理"],
+    formula: [
+      ["优先级", "(0,0) ＞ (0,1) ＞ (1,0) ＞ (1,1)"],
+      ["第一轮", "找 (0,0)，不修改访问位，扫一圈"],
+      ["第二轮", "找 (0,1)，途经页把 A 置 0"],
+      ["第三 / 四轮", "重复前两轮（此时必然能选中）"]
+    ],
+    rules: [
+      "A = 访问位，M = 修改位；四档组合含义不同，换出代价也不同。",
+      "(0,0) 既没被访问也没被修改，换出不写回磁盘，代价最小。",
+      "(0,1) 需写回但不常用；(1,0) 常用但换出不用写回；(1,1) 最不该走。",
+      "指针从当前位置开始，按页框编号循环前进。"
+    ],
+    steps: [
+      "指针当前正指向页框 3 中的页 D，其状态为 (A=0, M=0)。",
+      "第一轮寻找 (0,0)，指针第一步就命中 D，直接选中淘汰，**不需要再扫**。",
+      "若四页均为 (1,1)：第一轮找不到 (0,0)，扫一圈的同时把各页 A 置 0，全部变成 (0,1)；第二轮找 (0,1)，指针遇到的第一个即为牺牲页（本例为页框 0 的 A）。",
+      "注意扫描过程中**只有第二轮才把 A 清 0**，第一轮不清，这是与普通 CLOCK 的差别。"
+    ],
+    ans: "淘汰页 D（0,0），指针原位命中；全为 (1,1) 时 → 第一轮清 A，第二轮淘汰第一个 (0,1)（页 A）",
+    fig: "clockAdv",
+    cap: "四档优先级：(0,0) 最该走，(1,1) 最后才走"
+  },
+  {
+    id: "k5",
+    q: "某系统页大小为 4 KB，逻辑地址为 32 位，每个页表项占 4 B，采用单级页表。求：(1) 页内偏移占几位；(2) 页号占几位；(3) 页表项数；(4) 页表本身占多少空间；(5) 若进程实际只用了 1 MB 内存，单级页表存在什么问题？",
+    given: ["页大小 = 4 KB = 2¹² B", "逻辑地址 32 位", "页表项大小 = 4 B", "单级页表"],
+    ask: ["偏移位数、页号位数", "页表项数与页表空间", "单级页表的浪费及改进方向"],
+    formula: [
+      ["偏移位数", "log₂(页大小) = log₂(2¹²) = 12"],
+      ["页号位数", "逻辑地址位数 − 偏移位数 = 32 − 12 = 20"],
+      ["页表项数", "2^(页号位数) = 2²⁰"],
+      ["页表空间", "页表项数 × 每项字节数"],
+      ["物理地址", "块号 × 页大小 + 页内偏移"]
+    ],
+    rules: [
+      "页大小决定偏移位数，二者是固定绑定关系：4 KB → 12 位。",
+      "页号位数决定页表项数，也决定单级页表的最大规模。",
+      "页表项按「一页一项」计算，与进程实际用了多少页无关 —— 这正是浪费的来源。",
+      "页表本身也占内存，且必须连续存放，所以大页表还要考虑分页存放（多级页表）。"
+    ],
+    steps: [
+      "4 KB = 2¹²，所以页内偏移占 **12 位**。",
+      "页号 = 32 − 12 = **20 位**，故页号取值范围 0 ~ 2²⁰−1。",
+      "页表项数 = 2²⁰ = **1 048 576 项**。",
+      "页表空间 = 1 048 576 × 4 B = 4 194 304 B = **4 MB**。",
+      "进程只用 1 MB，页表却要 4 MB，页表开销是数据量的 4 倍；且要求连续 4 MB 物理内存。改进方向：多级页表（只给用到的部分建表）、反置页表、或增大页大小以减少项数。"
+    ],
+    ans: "(1) 12 位　(2) 20 位　(3) 2²⁰ = 1 048 576 项　(4) 4 MB　(5) 页表比数据大 4 倍且需连续存放 → 多级页表",
+    fig: "addrSplit",
+    cap: "32 位地址一分为二：20 位页号 + 12 位偏移"
+  }
+];
+/* ==== DATA:CALC:END ==== */
+/* ==== DATA:CODE:BEGIN ==== */
+BANK.code = [
+  {
+    id: "p1",
+    q: "补全下面的 FIFO 缺页统计：物理块容量为 3，访问串为 `[7,0,1,2,0,3,0,4]`，输出缺页次数。",
+    code: `frames = []          # 物理块，最多 3 个
+faults = 0
+for p in [7, 0, 1, 2, 0, 3, 0, 4]:
+    if p in frames:
+        continue     # 命中，什么都不做
+    faults += 1
+    # TODO: 满了就先淘汰最早进入的那一页
+    frames.append(p)
+
+print(faults)`,
+    hints: [
+      "FIFO 的「最早」= 列表的第 0 个元素，用 `frames.pop(0)`。",
+      "必须在 `append` 之前判断 `len(frames) == 3`，否则会先变成 4 个再删。",
+      "注意命中时不能改动列表，否则顺序就乱了。"
+    ],
+    ans: `frames = []
+faults = 0
+for p in [7, 0, 1, 2, 0, 3, 0, 4]:
+    if p in frames:
+        continue
+    faults += 1
+    if len(frames) == 3:
+        frames.pop(0)      # FIFO：队头是最早进入的页
+    frames.append(p)
+
+print(faults)`,
+    note: "把 `pop(0)` 换成「删掉最久未使用的那一页」就变成 LRU，只需多记一个最近访问时间。\n`in` 判断是 O(n)，本实验 n=3，可以忽略；真实系统用哈希表加速。",
+    out: "7"
+  },
+  {
+    id: "p2",
+    q: "补全 LRU 的「命中即刷新」逻辑，使 `frames` 的队头始终是**最久未使用**的页。访问串为 `[1,2,3,1,4,1,2]`，容量 3。",
+    code: `frames = []
+for p in [1, 2, 3, 1, 4, 1, 2]:
+    if p in frames:
+        # TODO: 命中后把它移到队尾（表示刚刚用过）
+        pass
+    else:
+        if len(frames) == 3:
+            frames.pop(0)
+        frames.append(p)
+    print(p, frames)`,
+    hints: [
+      "列表的队尾 = 最新使用，队头 = 最久未使用。",
+      "命中时先 `remove` 再 `append`，两步就能把它挪到队尾。",
+      "不要用 `frames.sort()`，顺序不是按大小排的。"
+    ],
+    ans: `frames = []
+for p in [1, 2, 3, 1, 4, 1, 2]:
+    if p in frames:
+        frames.remove(p)   # 先摘出来
+        frames.append(p)   # 再放到最新位置
+    else:
+        if len(frames) == 3:
+            frames.pop(0)  # 队头最久未用，淘汰
+        frames.append(p)
+    print(p, frames)`,
+    note: "输出的每一行左侧是当前访问的页，右侧方括号里 **最左边** 就是下一次缺页时要被淘汰的页。\n对比 p1：FIFO 命中时不动队列，LRU 命中时把页挪到队尾 —— 就差这两行。",
+    out: "1 [1] → 2 [1, 2] → 3 [1, 2, 3] → 1 [2, 3, 1] → 4 [3, 1, 4] → 1 [3, 4, 1] → 2 [4, 1, 2]"
+  },
+  {
+    id: "p3",
+    q: "上一题（OPT/FIFO/LRU 计算题）已得到 FIFO 缺页 15 次、共访问 20 次。用一行代码算出缺页率，要求输出百分数并保留一位小数。",
+    code: `faults = 15
+total = 20
+# TODO: 输出 75.0%
+print(...)`,
+    hints: [
+      "百分数 = 缺页次数 ÷ 总次数 × 100%。",
+      "格式化用 `:.1%` 可以直接把 0.75 显示成 75.0%，不用自己乘 100。",
+      "若用 `:.1f`，则要先乘 100 再在字符串末尾补 `%`。"
+    ],
+    ans: `faults = 15
+total = 20
+print(f"缺页率 = {faults / total:.1%}")   # 缺页率 = 75.0%`,
+    note: "`:.1%` 是「按百分比显示，保留 1 位小数」，`0.75 → 75.0%`；写成 `:.1f` 只会得到 `0.8`。\n缺页率的意义：它乘上缺页代价，才决定有效访问时间是否可接受。",
+    out: "缺页率 = 75.0%"
+  }
+];
+/* ==== DATA:CODE:END ==== */
+</script>
+
+<script>
+/* ============================================================
+   解析配图（内联 SVG，随主题变色）
+   ============================================================ */
+window.FIG = {
+  locality: `<div class="figcap">时间局部性看「同一条指令/变量反复用」，空间局部性看「相邻地址一起用」</div>
+  <svg viewBox="0 0 720 250" role="img" aria-label="局部性原理示意">
+    <text class="t" x="12" y="20">时间局部性</text>
+    <g>
+      <rect class="bx" x="12" y="32" width="330" height="86" rx="6"/>
+      <text class="tm" x="24" y="56">for i in range(1000):</text>
+      <text class="tm" x="38" y="76">sum += a[i]</text>
+      <text class="t2" x="24" y="102">循环体指令被反复执行 → 指令本身留在内存</text>
+      <path class="ln-hl" d="M250 56 C300 40 310 74 262 92" marker-end="url(#arw)"/>
+    </g>
+    <text class="t" x="380" y="20">空间局部性</text>
+    <g>
+      <rect class="bx" x="380" y="32" width="328" height="86" rx="6"/>
+      <text class="tm" x="392" y="56">a[0] a[1] a[2] a[3] …</text>
+      <text class="t2" x="392" y="80">访问 a[i] 后紧接着访问 a[i+1]</text>
+      <text class="t2" x="392" y="100">连续地址落在同一页内 → 一次调入多页受益</text>
+      <path class="ln" d="M392 116 L696 116"/>
+      <path class="ln-hl" d="M404 116 L470 116" />
+      <circle cx="404" cy="116" r="3" fill="var(--accent)"/>
+      <circle cx="437" cy="116" r="3" fill="var(--accent)"/>
+      <circle cx="470" cy="116" r="3" fill="var(--accent)"/>
+    </g>
+    <text class="t" x="12" y="160">两者合起来 ⇒ 程序在一段时间内只访问很少一部分页面</text>
+    <rect class="bx-hl" x="12" y="172" width="696" height="58" rx="6"/>
+    <text class="t2" x="26" y="194">这一小部分页面常驻内存即可运行 → 允许「部分装入、按需调入」 → 虚拟存储器成立</text>
+    <text class="tm" x="26" y="216">P. Denning, 1968</text>
+    <defs><marker id="arw" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7 Z" fill="var(--accent)"/></marker></defs>
+  </svg>`,
+
+  pte: `<div class="figcap">请求分页的页表项：在「页号 + 物理块号」之外多出四个字段</div>
+  <svg viewBox="0 0 720 190" role="img" aria-label="请求分页页表项结构">
+    <g class="tm">
+      <rect class="bx" x="12" y="30" width="86" height="52" rx="5"/><text x="34" y="61">页号</text>
+      <rect class="bx" x="98" y="30" width="106" height="52" rx="5"/><text x="112" y="61">物理块号</text>
+      <rect class="bx-hl" x="204" y="30" width="86" height="52" rx="5"/><text x="230" y="61">状态位 P</text>
+      <rect class="bx-hl" x="290" y="30" width="86" height="52" rx="5"/><text x="318" y="61">访问位 A</text>
+      <rect class="bx-hl" x="376" y="30" width="86" height="52" rx="5"/><text x="402" y="61">修改位 M</text>
+      <rect class="bx-amb" x="462" y="30" width="150" height="52" rx="5"/><text x="476" y="61">外存地址</text>
+    </g>
+    <text class="t2" x="204" y="102">P=1 在内存；P=0 不在内存 → 访问即缺页</text>
+    <text class="t2" x="290" y="122">A：一段时间内被访问的次数（供置换算法用）</text>
+    <text class="t2" x="376" y="142">M=1 调入后被改写过 → 换出需写回外存</text>
+    <text class="t2" x="462" y="162">记录该页在磁盘上的位置</text>
+    <path class="dash" d="M204 82 L204 96"/><path class="dash" d="M290 82 L290 116"/><path class="dash" d="M376 82 L376 136"/><path class="dash" d="M462 82 L462 156"/>
+  </svg>`,
+
+  addr: `<div class="figcap">请求分页的地址变换：查快表 → 查页表 → 不在内存则缺页中断</div>
+  <svg viewBox="0 0 720 262" role="img" aria-label="请求分页地址变换流程">
+    <rect class="bx" x="14" y="96" width="112" height="56" rx="6"/>
+    <text class="t" x="36" y="120">逻辑地址</text><text class="tm" x="36" y="140">页号｜页内偏移</text>
+    <path class="ln" d="M126 124 L166 124" marker-end="url(#a2)"/>
+    <rect class="bx" x="166" y="96" width="96" height="56" rx="6"/>
+    <text class="t" x="182" y="120">查快表 TLB</text><text class="t2" x="182" y="140">命中直接出块号</text>
+    <path class="ln" d="M214 96 L214 52 L300 52" marker-end="url(#a2)"/>
+    <text class="t2" x="220" y="44">命中</text>
+    <path class="ln" d="M262 124 L300 124" marker-end="url(#a2)"/>
+    <text class="t2" x="268" y="116">未命中</text>
+    <rect class="bx" x="300" y="96" width="104" height="56" rx="6"/>
+    <text class="t" x="314" y="120">查页表</text><text class="t2" x="314" y="140">看状态位 P</text>
+    <path class="ln-hl" d="M404 124 L448 124" marker-end="url(#a3)"/>
+    <text class="t2" x="406" y="116">P=0</text>
+    <rect class="bx-red" x="448" y="96" width="118" height="56" rx="6"/>
+    <text class="t" x="462" y="120">缺页中断</text><text class="t2" x="462" y="140">调入所缺页面</text>
+    <path class="ln" d="M507 152 L507 190 L300 190" marker-end="url(#a2)"/>
+    <text class="t2" x="380" y="208">调页完成后重执行本条指令</text>
+    <path class="ln" d="M352 96 L352 60 L560 60" marker-end="url(#a2)"/>
+    <text class="t2" x="372" y="52">P=1 → 取块号</text>
+    <rect class="bx-hl" x="560" y="34" width="146" height="52" rx="6"/>
+    <text class="t" x="574" y="58">物理地址 =</text><text class="tm" x="574" y="76">块号 × 页大小 + 偏移</text>
+    <path class="ln" d="M214 52 L300 52"/>
+    <path class="ln" d="M300 52 L300 96"/>
+    <defs>
+      <marker id="a2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7 Z" fill="var(--muted)"/></marker>
+      <marker id="a3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7 Z" fill="var(--accent)"/></marker>
+    </defs>
+  </svg>`,
+
+  algoBars: `<div class="figcap">同一访问串、同样 3 个物理块：OPT 9 次 &lt; LRU 12 次 &lt; FIFO 15 次</div>
+  <svg viewBox="0 0 720 226" role="img" aria-label="三种置换算法缺页次数对比">
+    <path class="ln" d="M74 26 L74 170"/><path class="ln" d="M74 170 L690 170"/>
+    <text class="t2" x="16" y="30">20 次</text><text class="t2" x="16" y="172">0</text>
+    <text class="t2" x="30" y="100" transform="rotate(-90 30 100)">缺页次数</text>
+    <g>
+      <rect class="bx-hl" x="140" y="106" width="74" height="64" rx="4"/>
+      <text class="tm" x="152" y="98">9 次</text><text class="t2" x="146" y="192">OPT</text>
+      <text class="t2" x="146" y="208">理论下界</text>
+    </g>
+    <g>
+      <rect class="bx-amb" x="330" y="58" width="74" height="112" rx="4"/>
+      <text class="tm" x="336" y="50">15 次</text><text class="t2" x="336" y="192">FIFO</text>
+      <text class="t2" x="336" y="208">最差</text>
+    </g>
+    <g>
+      <rect class="bx" x="520" y="74" width="74" height="96" rx="4"/>
+      <text class="tm" x="526" y="66">12 次</text><text class="t2" x="526" y="192">LRU</text>
+      <text class="t2" x="526" y="208">接近 OPT</text>
+    </g>
+    <path class="dash" d="M74 74 L690 74"/>
+    <text class="mono" x="600" y="68">缺页率 60%</text>
+  </svg>`,
+
+  belady: `<div class="figcap">Belady 异常：物理块从 3 增到 4，FIFO 缺页反而由 9 次升到 10 次</div>
+  <svg viewBox="0 0 720 230" role="img" aria-label="Belady 异常折线">
+    <path class="ln" d="M84 26 L84 168"/><path class="ln" d="M84 168 L400 168"/>
+    <text class="t2" x="40" y="32">12</text><text class="t2" x="40" y="172">0</text>
+    <text class="t2" x="60" y="104" transform="rotate(-90 60 104)">缺页次数</text>
+    <path class="ln-red" d="M150 138 L300 128"/>
+    <circle cx="150" cy="138" r="4.5" fill="var(--red)"/><circle cx="300" cy="128" r="4.5" fill="var(--red)"/>
+    <text class="tm" x="128" y="126">9</text><text class="tm" x="292" y="118">10</text>
+    <text class="t2" x="132" y="188">3 块</text><text class="t2" x="282" y="188">4 块</text>
+    <text class="t" x="404" y="52">为什么反常？</text>
+    <text class="t2" x="404" y="76">FIFO 只记「进入内存的先后」，</text>
+    <text class="t2" x="404" y="96">不看「最近是否使用」。</text>
+    <text class="t2" x="404" y="120">块数变化会改变淘汰时机，</text>
+    <text class="t2" x="404" y="140">使被换出的页恰好是马上要用的页。</text>
+    <rect class="bx-hl" x="404" y="154" width="296" height="42" rx="5"/>
+    <text class="t2" x="416" y="180">LRU / OPT / CLOCK 不会出现 Belady 异常</text>
+  </svg>`,
+
+  clock: `<div class="figcap">CLOCK：访问位为 1 就置 0 放过，为 0 就换出，指针循环扫描</div>
+  <svg viewBox="0 0 720 250" role="img" aria-label="时钟置换算法循环队列">
+    <circle cx="250" cy="126" r="86" fill="none" stroke="var(--line2)" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <g class="tm">
+      <rect class="bx-hl" x="212" y="16" width="76" height="48" rx="6"/><text x="228" y="38">页0</text><text class="t2" x="228" y="55">A=1</text>
+      <rect class="bx-amb" x="316" y="86" width="76" height="48" rx="6"/><text x="332" y="108">页1</text><text class="t2" x="332" y="125">A=0</text>
+      <rect class="bx" x="266" y="176" width="76" height="48" rx="6"/><text x="282" y="198">页2</text><text class="t2" x="282" y="215">A=1</text>
+      <rect class="bx" x="152" y="112" width="76" height="48" rx="6"/><text x="168" y="134">页3</text><text class="t2" x="168" y="151">A=0</text>
+    </g>
+    <path class="ln-hl" d="M288 96 L318 118" marker-end="url(#a4)"/>
+    <text class="t2" x="286" y="88">指针从这里开始</text>
+    <text class="t" x="420" y="46">扫描规则</text>
+    <text class="t2" x="420" y="70">① A=1 → 置 0，跳过，指针前移</text>
+    <text class="t2" x="420" y="92">② A=0 → 选它换出，新页装入并置 A=1</text>
+    <text class="t2" x="420" y="114">③ 一圈都救不回来就全清 0 再来一轮</text>
+    <rect class="bx-hl" x="420" y="132" width="286" height="86" rx="6"/>
+    <text class="t2" x="434" y="156">CLOCK = LRU 的低成本近似：</text>
+    <text class="t2" x="434" y="178">LRU 要精确记录时间戳或维护栈，</text>
+    <text class="t2" x="434" y="200">CLOCK 每页只花 1 个访问位。</text>
+    <defs><marker id="a4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7 Z" fill="var(--accent)"/></marker></defs>
+  </svg>`,
+
+  clockAdv: `<div class="figcap">改进型 CLOCK 把 (A, M) 分成四档，优先淘汰 (0,0)</div>
+  <svg viewBox="0 0 720 236" role="img" aria-label="改进型时钟算法四象限">
+    <path class="ln" d="M330 24 L330 196"/><path class="ln" d="M120 110 L660 110"/>
+    <text class="t2" x="176" y="118">A=0</text><text class="t2" x="520" y="118">A=1</text>
+    <text class="t2" x="336" y="40" transform="rotate(-90 336 40)">M=1</text>
+    <g>
+      <rect class="bx-amb" x="140" y="36" width="176" height="62" rx="6"/>
+      <text class="t" x="154" y="60">(0, 1)</text>
+      <text class="t2" x="154" y="82">最近没访问但改过 → 第二优先</text>
+      <rect class="bx-hl" x="344" y="36" width="176" height="62" rx="6"/>
+      <text class="t" x="358" y="60">(1, 1)</text>
+      <text class="t2" x="358" y="82">又访问又修改 → 最后才换</text>
+    </g>
+    <g>
+      <rect class="bx-red" x="140" y="124" width="176" height="62" rx="6"/>
+      <text class="t" x="154" y="148">(0, 0)</text>
+      <text class="t2" x="154" y="170">最佳淘汰页 → 第一优先</text>
+      <rect class="bx" x="344" y="124" width="176" height="62" rx="6"/>
+      <text class="t" x="358" y="148">(1, 0)</text>
+      <text class="t2" x="358" y="170">访问过但没改 → 第三优先</text>
+    </g>
+    <text class="t2" x="536" y="60">优先级：</text>
+    <text class="tm" x="536" y="82">(0,0) &gt; (0,1)</text>
+    <text class="tm" x="536" y="102">&gt; (1,0) &gt; (1,1)</text>
+    <text class="t2" x="536" y="128">同档内按 FIFO</text>
+    <text class="t2" x="536" y="150">M=0 的页换出</text>
+    <text class="t2" x="536" y="170">不必写回磁盘</text>
+  </svg>`,
+
+  thrash: `<div class="figcap">抖动：多道程序度越过峰值后，CPU 利用率不升反降</div>
+  <svg viewBox="0 0 720 240" role="img" aria-label="CPU利用率与多道程序度">
+    <path class="ln" d="M80 26 L80 178"/><path class="ln" d="M80 178 L440 178"/>
+    <text class="t2" x="30" y="32">100%</text><text class="t2" x="52" y="182">0</text>
+    <text class="t2" x="20" y="104" transform="rotate(-90 20 104)">CPU 利用率</text>
+    <text class="t2" x="238" y="200">多道程序度（驻留进程数）</text>
+    <path class="ln-hl" d="M92 168 C150 60 190 44 240 42 C300 40 330 70 372 130"/>
+    <circle cx="240" cy="42" r="4.5" fill="var(--accent)"/>
+    <text class="t" x="196" y="30">峰值</text>
+    <text class="t2" x="316" y="120">抖动区</text>
+    <path class="dash" d="M240 42 L240 178"/>
+    <text class="t2" x="452" y="52">成因</text>
+    <text class="t2" x="452" y="74">进程太多 → 每个进程分到的</text>
+    <text class="t2" x="452" y="94">物理块太少 → 频繁缺页 →</text>
+    <text class="t2" x="452" y="114">CPU 排着队等磁盘 → 利用率跌。</text>
+    <rect class="bx-hl" x="452" y="130" width="254" height="72" rx="6"/>
+    <text class="t2" x="464" y="152">对策：L = S 准则（缺页间隔 = 处理时间）</text>
+    <text class="t2" x="464" y="172">可变分配时尽量用局部置换；</text>
+    <text class="t2" x="464" y="192">必要时挂起部分进程，腾出物理块。</text>
+  </svg>`,
+
+  wss: `<div class="figcap">工作集 W(t, Δ)：最近 Δ 次访问涉及的不同页面</div>
+  <svg viewBox="0 0 720 210" role="img" aria-label="工作集窗口示意">
+    <text class="t" x="12" y="22">访问串</text>
+    <g class="tm">
+      <rect class="bx" x="12" y="34" width="44" height="36" rx="4"/><text x="30" y="58">2</text>
+      <rect class="bx" x="56" y="34" width="44" height="36" rx="4"/><text x="74" y="58">3</text>
+      <rect class="bx" x="100" y="34" width="44" height="36" rx="4"/><text x="118" y="58">1</text>
+      <rect class="bx" x="144" y="34" width="44" height="36" rx="4"/><text x="162" y="58">4</text>
+      <rect class="bx-hl" x="188" y="34" width="44" height="36" rx="4"/><text x="206" y="58">2</text>
+      <rect class="bx-hl" x="232" y="34" width="44" height="36" rx="4"/><text x="250" y="58">3</text>
+      <rect class="bx-hl" x="276" y="34" width="44" height="36" rx="4"/><text x="294" y="58">5</text>
+      <rect class="bx-hl" x="320" y="34" width="44" height="36" rx="4"/><text x="338" y="58">1</text>
+      <rect class="bx" x="364" y="34" width="44" height="36" rx="4"/><text x="382" y="58">2</text>
+      <rect class="bx" x="408" y="34" width="44" height="36" rx="4"/><text x="426" y="58">3</text>
+      <rect class="bx" x="452" y="34" width="44" height="36" rx="4"/><text x="470" y="58">5</text>
+      <rect class="bx" x="496" y="34" width="44" height="36" rx="4"/><text x="514" y="58">4</text>
+    </g>
+    <path class="ln-hl" d="M188 24 L188 78 M364 24 L364 78"/>
+    <path class="ln-hl" d="M188 84 L364 84"/>
+    <text class="t" x="222" y="102">窗口 Δ = 4</text>
+    <rect class="bx-hl" x="12" y="116" width="696" height="74" rx="6"/>
+    <text class="t" x="26" y="140">W = { 2, 3, 5, 1 }，共 4 页</text>
+    <text class="t2" x="26" y="162">窗口过小 → 工作集覆盖不住真实需求 → 频繁缺页；</text>
+    <text class="t2" x="26" y="180">窗口过大 → 等于把整个地址空间常驻 → 失去虚拟存储的意义。</text>
+  </svg>`,
+
+  segTable: `<div class="figcap">请求段式：在「段号 / 段长 / 段始址」之外增加五项，另加增补位</div>
+  <svg viewBox="0 0 720 176" role="img" aria-label="请求段式段表项">
+    <g class="tm">
+      <rect class="bx" x="12" y="34" width="72" height="48" rx="5"/><text x="28" y="63">段号</text>
+      <rect class="bx" x="84" y="34" width="72" height="48" rx="5"/><text x="100" y="63">段长</text>
+      <rect class="bx" x="156" y="34" width="96" height="48" rx="5"/><text x="172" y="63">段始址</text>
+      <rect class="bx-hl" x="252" y="34" width="92" height="48" rx="5"/><text x="268" y="63">存取方式</text>
+      <rect class="bx-hl" x="344" y="34" width="78" height="48" rx="5"/><text x="364" y="63">状态位</text>
+      <rect class="bx-hl" x="422" y="34" width="78" height="48" rx="5"/><text x="442" y="63">访问字段</text>
+      <rect class="bx-hl" x="500" y="34" width="76" height="48" rx="5"/><text x="518" y="63">修改位</text>
+      <rect class="bx-amb" x="576" y="34" width="100" height="48" rx="5"/><text x="590" y="63">外存地址</text>
+    </g>
+    <rect class="bx-red" x="422" y="106" width="132" height="42" rx="5"/>
+    <text class="t" x="434" y="132">增补位：本段是否动态增长过</text>
+    <path class="dash" d="M488 82 L488 106"/>
+    <text class="t2" x="12" y="128">段内地址 &lt; 段长？越界中断</text>
+    <text class="t2" x="12" y="148">状态位 = 0 → 缺段中断（不是缺页）</text>
+  </svg>`,
+
+  dynlink: `<div class="figcap">动态链接的间接字：L=1 表示后面存的是「直接地址的地址」</div>
+  <svg viewBox="0 0 720 210" role="img" aria-label="间接字结构">
+    <rect class="bx" x="14" y="40" width="176" height="52" rx="6"/>
+    <text class="t" x="30" y="64">指令中的地址部分</text>
+    <text class="tm" x="30" y="84">LOAD 1, 0|1000</text>
+    <path class="ln" d="M190 66 L238 66" marker-end="url(#a5)"/>
+    <rect class="bx-hl" x="238" y="34" width="196" height="64" rx="6"/>
+    <text class="t" x="252" y="58">间接字</text>
+    <text class="tm" x="252" y="80">[ L | 间接地址 ]</text>
+    <path class="ln" d="M434 58 L486 58" marker-end="url(#a5)"/>
+    <rect class="bx" x="486" y="26" width="90" height="40" rx="5"/>
+    <text class="tm" x="500" y="51">直接地址</text>
+    <path class="ln" d="M434 84 L486 84" marker-end="url(#a5)"/>
+    <rect class="bx" x="486" y="70" width="218" height="40" rx="5"/>
+    <text class="t2" x="498" y="95">目标段（尚未链接，链接后改写）</text>
+    <text class="t2" x="14" y="134">L = 1：外部引用，需动态链接 → 触发链接中断，装入目标段并改写间接字</text>
+    <text class="t2" x="14" y="156">L = 0：段内引用，已经是直接地址 → 不产生任何中断</text>
+    <rect class="bx-hl" x="14" y="168" width="690" height="30" rx="5"/>
+    <text class="t2" x="26" y="188">动态链接 = 运行时才把目标段连进来，节省首次装入时间和内存</text>
+    <defs><marker id="a5" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7 Z" fill="var(--muted)"/></marker></defs>
+  </svg>`,
+
+  addrSplit: `<div class="figcap">32 位逻辑地址：20 位页号 + 12 位页内偏移（页大小 4 KB）</div>
+  <svg viewBox="0 0 720 214" role="img" aria-label="逻辑地址位划分">
+    <rect class="bx-hl" x="14" y="34" width="392" height="46" rx="5"/>
+    <text class="tm" x="140" y="63">页号 P（20 位）</text>
+    <rect class="bx-amb" x="406" y="34" width="240" height="46" rx="5"/>
+    <text class="tm" x="452" y="63">页内偏移 W（12 位）</text>
+    <path class="dash" d="M406 26 L406 88"/>
+    <text class="t2" x="14" y="24">31</text><text class="t2" x="628" y="24">0</text>
+    <text class="t2" x="14" y="104">2²⁰ = 1 048 576 个页号</text>
+    <text class="t2" x="406" y="104">2¹² = 4096 B = 4 KB</text>
+    <path class="ln" d="M150 80 L150 118" marker-end="url(#a7)"/>
+    <rect class="bx" x="14" y="120" width="392" height="42" rx="5"/>
+    <text class="t2" x="28" y="146">页表：1 048 576 项 × 4 B = 4 MB</text>
+    <text class="t" x="14" y="192">进程实际只用 1 MB → 页表却要 4 MB，单级页表的浪费在这里</text>
+    <defs><marker id="a7" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7 Z" fill="var(--muted)"/></marker></defs>
+  </svg>`,
+
+  pages: `<div class="figcap">物理块与页的对应：逻辑页离散放进物理块，靠页表串起来</div>
+  <svg viewBox="0 0 720 200" role="img" aria-label="页与物理块映射">
+    <text class="t" x="24" y="24">逻辑地址空间</text>
+    <text class="t" x="470" y="24">物理内存</text>
+    <g class="tm">
+      <rect class="bx" x="24" y="36" width="110" height="34" rx="4"/><text x="46" y="58">页 0</text>
+      <rect class="bx" x="24" y="74" width="110" height="34" rx="4"/><text x="46" y="96">页 1</text>
+      <rect class="bx" x="24" y="112" width="110" height="34" rx="4"/><text x="46" y="134">页 2</text>
+      <rect class="bx" x="24" y="150" width="110" height="34" rx="4"/><text x="46" y="172">页 3</text>
+    </g>
+    <g class="tm">
+      <rect class="bx" x="470" y="36" width="110" height="34" rx="4"/><text x="492" y="58">块 0</text>
+      <rect class="bx-hl" x="470" y="74" width="110" height="34" rx="4"/><text x="492" y="96">块 1</text>
+      <rect class="bx" x="470" y="112" width="110" height="34" rx="4"/><text x="492" y="134">块 2</text>
+      <rect class="bx-hl" x="470" y="150" width="110" height="34" rx="4"/><text x="492" y="172">块 3</text>
+    </g>
+    <path class="ln-hl" d="M134 53 L470 91" marker-end="url(#a6)"/>
+    <path class="ln-hl" d="M134 167 L470 53" marker-end="url(#a6)"/>
+    <path class="ln" d="M134 131 L470 167" marker-end="url(#a6)"/>
+    <text class="t2" x="240" y="116">页表：页号 → 物理块号（不连续也没关系）</text>
+    <defs><marker id="a6" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7 Z" fill="var(--accent)"/></marker></defs>
+  </svg>`
+};
+</script>
+
+<script>
+/* ============================================================
+   渲染引擎
+   ============================================================ */
+(function () {
+  const B = window.BANK;
+  const FIG = window.FIG;
+  const LETTER = ['A', 'B', 'C', 'D', 'E', 'F'];
+  const state = { answered: 0, right: 0 };
+
+  const el = (tag, cls, html) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html != null) n.innerHTML = html;
+    return n;
+  };
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const rich = (s) => String(s)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>');
+
+  function figBox(key, cap) {
+    if (!key || !FIG[key]) return null;
+    const w = el('div', 'fig', FIG[key]);
+    if (cap) w.appendChild(el('div', 'figcap', cap));
+    return w;
+  }
+  function exBox(html) {
+    const d = el('div', 'ex', html);
+    d.hidden = true;
+    return d;
+  }
+
+  /* ---------- 题头 ---------- */
+  function head(no, text, tag) {
+    const h = el('div', 'qhead');
+    h.appendChild(el('span', 'qno', no));
+    const body = el('div', 'qbody');
+    const t = el('div', 'qtext', rich(text));
+    if (tag) t.appendChild(el('span', 'tag', tag));
+    body.appendChild(t);
+    h.appendChild(body);
+    return { head: h, body };
+  }
+
+  /* ---------- 选择题 ---------- */
+  function renderChoice(items) {
+    items.forEach((it, idx) => {
+      const card = el('article', 'q');
+      const h = head('选 ' + (idx + 1), it.q, it.tag);
+      card.appendChild(h.head);
+
+      const wrap = el('div', 'opts' + (it.two ? ' two' : ''));
+      const btns = it.opts.map((txt, i) => {
+        const b = el('button', 'opt');
+        b.type = 'button';
+        b.appendChild(el('span', 'k', LETTER[i]));
+        b.appendChild(el('span', 'v', rich(txt)));
+        b.addEventListener('click', () => pick(it, i, btns, verdict, ex));
+        wrap.appendChild(b);
+        return b;
+      });
+      h.body.appendChild(wrap);
+
+      const verdict = el('div', 'verdict');
+      h.body.appendChild(verdict);
+
+      const ex = exBox(
+        '<h4>解析</h4>' +
+        (it.ex ? it.ex.split('\n').map((p) => '<p>' + rich(p) + '</p>').join('') : '') +
+        (it.why ? Object.keys(it.why).map((k) =>
+          '<div class="why' + (+k === it.ans ? ' ok' : ' bad') + '"><b>' + LETTER[+k] + '：</b>' + rich(it.why[k]) + '</div>'
+        ).join('') : '') +
+        (it.fig ? '' : '')
+      );
+      const f = figBox(it.fig, it.cap);
+      if (f) ex.appendChild(f);
+      h.body.appendChild(ex);
+
+
+      document.getElementById('bank-sec-choice').appendChild(card);
+    });
+  }
+
+  function pick(it, i, btns, verdict, ex) {
+    if (btns[0].disabled) return;
+    const ok = i === it.ans;
+    btns.forEach((b, k) => {
+      b.disabled = true;
+      if (k === it.ans) b.classList.add('ok');
+      else if (k === i) b.classList.add('bad');
+      else b.classList.add('dim');
+    });
+    verdict.className = 'verdict show ' + (ok ? 'ok' : 'bad');
+    verdict.textContent = ok ? '✓ 正确' : '✗ 错误 —— 正确答案是 ' + LETTER[it.ans];
+    ex.hidden = false;
+    state.answered++;
+    if (ok) state.right++;
+    updateScore();
+  }
+
+  /* ---------- 填空题 ---------- */
+  const norm = (s) => String(s).trim().toLowerCase()
+    .replace(/\s+/g, '')
+    .replace(/[，。、；：！？,.;:!?（）()《》"'"'「」]/g, '');
+
+  function renderFill(items) {
+    items.forEach((it, idx) => {
+      const card = el('article', 'q');
+      const h = head('填 ' + (idx + 1), '', it.tag);
+      card.appendChild(h.head);
+
+      const holder = el('div', 'filltext');
+      const parts = it.q.split(/_{2,}/);
+      const inputs = [];
+      parts.forEach((p, i) => {
+        holder.appendChild(el('span', null, rich(p)));
+        if (i < parts.length - 1) {
+          const inp = document.createElement('input');
+          inp.className = 'blank';
+          inp.type = 'text';
+          inp.autocomplete = 'off';
+          inp.spellcheck = false;
+          inp.dataset.i = i;
+          inp.placeholder = '…';
+          if (it.w) inp.style.width = it.w;
+          holder.appendChild(inp);
+          inputs.push(inp);
+        }
+      });
+      h.body.appendChild(holder);
+
+      const acts = el('div', 'acts');
+      const bCheck = el('button', 'btn primary', '核对答案');
+      const bShow = el('button', 'btn', '直接看答案');
+      acts.appendChild(bCheck); acts.appendChild(bShow);
+      h.body.appendChild(acts);
+
+      const ex = exBox(
+        '<h4>答案与解析</h4>' +
+        '<p><b>答案：</b>' + it.ans.map((a) => a[0]).join(' ／ ') + '</p>' +
+        (it.ex ? it.ex.split('\n').map((p) => '<p>' + rich(p) + '</p>').join('') : '')
+      );
+      const f = figBox(it.fig, it.cap);
+      if (f) ex.appendChild(f);
+      h.body.appendChild(ex);
+
+      bCheck.addEventListener('click', () => {
+        let all = true;
+        inputs.forEach((inp, k) => {
+          const okSet = (it.ans[k] || []).map(norm);
+          const ok = okSet.includes(norm(inp.value));
+          inp.classList.toggle('ok', ok);
+          inp.classList.toggle('bad', !ok);
+          if (!ok) all = false;
+        });
+        ex.hidden = false;
+        if (!bCheck.dataset.done) {
+          bCheck.dataset.done = '1';
+          state.answered++; if (all) state.right++;
+          updateScore();
+        }
+      });
+      bShow.addEventListener('click', () => {
+        inputs.forEach((inp, k) => { inp.value = (it.ans[k] || [''])[0]; inp.classList.remove('bad'); inp.classList.add('ok'); });
+        ex.hidden = false;
+      });
+
+
+      document.getElementById('bank-sec-fill').appendChild(card);
+    });
+  }
+
+  /* ---------- 计算题 ---------- */
+  function renderCalc(items) {
+    items.forEach((it, idx) => {
+      const card = el('article', 'q calc');
+      const h = head('算 ' + (idx + 1), it.q, '计算');
+      card.appendChild(h.head);
+
+      if (it.given && it.given.length) {
+        const kv = el('div', 'kv');
+        kv.appendChild(row('已知', it.given.map((s) => '<div>' + rich(s) + '</div>').join('')));
+        if (it.ask) kv.appendChild(row('要求', it.ask.map((s) => '<div>' + rich(s) + '</div>').join('')));
+        h.body.appendChild(kv);
+      }
+
+      const acts = el('div', 'acts');
+      const bBoard = el('button', 'btn', '✎ 收起画板');
+      const bCalc = el('button', 'btn', '🧮 计算器');
+      const bRev = el('button', 'btn primary', '▸ 看解析');
+      acts.appendChild(bBoard); acts.appendChild(bCalc); acts.appendChild(bRev);
+      h.body.appendChild(acts);
+
+      const board = buildBoard();
+      board.hidden = false;
+      h.body.appendChild(board);
+      bBoard.addEventListener('click', () => {
+        board.hidden = !board.hidden;
+        bBoard.textContent = board.hidden ? '✎ 打开画板' : '✎ 收起画板';
+        if (!board.hidden) board._resize();
+      });
+
+      const pad = buildCalc();
+      pad.hidden = true;
+      h.body.appendChild(pad);
+      bCalc.addEventListener('click', () => {
+        pad.hidden = !pad.hidden;
+        bCalc.textContent = pad.hidden ? '🧮 计算器' : '🧮 收起计算器';
+      });
+
+      const ex = exBox('');
+      ex.hidden = true;
+      if (it.formula && it.formula.length) {
+        ex.appendChild(el('h4', null, '相关公式 / 规则'));
+        const fml = el('div', 'fml');
+        it.formula.forEach(([n, e]) => {
+          const d = el('div', 'f');
+          d.appendChild(el('div', 'fn', n));
+          d.appendChild(el('div', 'fe', e));
+          fml.appendChild(d);
+        });
+        ex.appendChild(fml);
+      }
+      if (it.rules && it.rules.length) {
+        ex.appendChild(el('h4', null, '规则'));
+        ex.appendChild(el('ul', null, it.rules.map((r) => '<li>' + rich(r) + '</li>').join('')));
+      }
+      if (it.steps && it.steps.length) {
+        ex.appendChild(el('h4', null, '解题步骤'));
+        ex.appendChild(el('ol', 'steps', it.steps.map((s) => '<li>' + rich(s) + '</li>').join('')));
+      }
+      if (it.ans) {
+        const a = el('div', 'ansline');
+        a.appendChild(el('div', 'lbl', '答案'));
+        a.appendChild(el('div', 'val', it.ans));
+        ex.appendChild(a);
+      }
+      const f = figBox(it.fig, it.cap);
+      if (f) ex.appendChild(f);
+      h.body.appendChild(ex);
+      bRev.addEventListener('click', () => {
+        ex.hidden = !ex.hidden;
+        bRev.textContent = ex.hidden ? '▸ 看解析' : '▾ 收起解析';
+      });
+
+
+      document.getElementById('bank-sec-calc').appendChild(card);
+    });
+  }
+
+  function row(k, v) {
+    const r = el('div', 'row');
+    r.appendChild(el('div', 'k', k));
+    r.appendChild(el('div', 'v', v));
+    return r;
+  }
+
+  /* ---------- 计算器 ---------- */
+  function calcEval(s) {
+    const t = String(s)
+      .replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-')
+      .replace(/[^0-9+\-*/().%\s]/g, '');
+    if (!t.trim()) return '';
+    try {
+      const v = Function('"use strict";return (' + t + ')')();
+      if (typeof v !== 'number' || !isFinite(v)) return '错误';
+      return String(Math.round(v * 1e10) / 1e10);
+    } catch (e) { return '错误'; }
+  }
+
+  function buildCalc() {
+    const box = el('div', 'calcpad');
+    const disp = document.createElement('input');
+    disp.className = 'calcdisp';
+    disp.type = 'text';
+    disp.autocomplete = 'off';
+    disp.spellcheck = false;
+    disp.placeholder = '算式，如 (10+3*2)/2，按 = 计算';
+    disp.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); disp.value = calcEval(disp.value); }
+    });
+    box.appendChild(disp);
+
+    const grid = el('div', 'calckeys');
+    const keys = ['C', '⌫', '(', ')', '7', '8', '9', '÷', '4', '5', '6', '×', '1', '2', '3', '−', '0', '.', '±', '+'];
+    keys.forEach((k) => {
+      const b = el('button', 'ck', k);
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        if (k === 'C') disp.value = '';
+        else if (k === '⌫') disp.value = disp.value.slice(0, -1);
+        else if (k === '×') disp.value += '*';
+        else if (k === '÷') disp.value += '/';
+        else if (k === '−') disp.value += '-';
+        else if (k === '±') disp.value = disp.value.startsWith('-') ? disp.value.slice(1) : '-' + disp.value;
+        else disp.value += k;
+        disp.focus();
+      });
+      grid.appendChild(b);
+    });
+    const eq = el('button', 'ck eq', '=');
+    eq.type = 'button';
+    eq.addEventListener('click', () => { disp.value = calcEval(disp.value); disp.focus(); });
+    grid.appendChild(eq);
+    box.appendChild(grid);
+    return box;
+  }
+
+  /* ---------- 白板 ---------- */
+  function buildBoard() {
+    const box = el('div', 'board');
+    const tools = el('div', 'btools');
+    const cwrap = el('div', 'cwrap');
+    const cv = document.createElement('canvas');
+    cwrap.appendChild(cv);
+    const tip = el('div', 'tip', '鼠标 / 手指直接写；橡皮划过即擦掉整笔；写错了用「撤销」');
+
+    let tool = 'pen', w = 2.2, color = '#1d2321', strokes = [], cur = null, W = 1, H = 1, dpr = 1;
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) color = '#e8eae7';
+    const ctx = cv.getContext('2d');
+
+    function redraw() {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      strokes.forEach(draw);
+    }
+    function draw(s) {
+      if (!s.pts.length) return;
+      ctx.save();
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.strokeStyle = s.color; ctx.lineWidth = s.w;
+      if (s.pts.length === 1) {
+        const p = s.pts[0];
+        ctx.beginPath(); ctx.arc(p[0] * W, p[1] * H, s.w / 2, 0, Math.PI * 2);
+        ctx.fillStyle = s.color; ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(s.pts[0][0] * W, s.pts[0][1] * H);
+        for (let i = 1; i < s.pts.length; i++) ctx.lineTo(s.pts[i][0] * W, s.pts[i][1] * H);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+    function resize() {
+      const r = cwrap.getBoundingClientRect();
+      if (r.width < 8) return;
+      W = r.width; H = r.height;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = Math.round(W * dpr);
+      cv.height = Math.round(H * dpr);
+      redraw();
+    }
+    box._resize = resize;
+    new ResizeObserver(resize).observe(cwrap);
+    window.addEventListener('resize', resize);
+
+    const pos = (e) => {
+      const r = cv.getBoundingClientRect();
+      return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height];
+    };
+    cv.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      cv.setPointerCapture(e.pointerId);
+      const p = pos(e);
+      if (tool === 'erase') { eraseAt(p); return; }
+      cur = { color, w, pts: [p] };
+      strokes.push(cur);
+      redraw();
+    });
+    cv.addEventListener('pointermove', (e) => {
+      if (!cur && tool !== 'erase') return;
+      const p = pos(e);
+      if (tool === 'erase') { eraseAt(p); return; }
+      cur.pts.push(p);
+      redraw();
+    });
+    const stop = () => { cur = null; };
+    cv.addEventListener('pointerup', stop);
+    cv.addEventListener('pointercancel', stop);
+    cv.addEventListener('pointerleave', stop);
+
+    function eraseAt(p) {
+      const px = p[0] * W, py = p[1] * H, R = 14;
+      const before = strokes.length;
+      strokes = strokes.filter((s) => !s.pts.some((q) =>
+        Math.hypot(q[0] * W - px, q[1] * H - py) < R + s.w));
+      if (strokes.length !== before) redraw();
+    }
+
+    const mk = (label, fn, isOn) => {
+      const b = el('button', 'tbtn' + (isOn ? ' on' : ''), label);
+      b.type = 'button';
+      b.addEventListener('click', () => { fn(b); });
+      return b;
+    };
+    const bPen = mk('笔', () => { tool = 'pen'; setOn([bPen, bEr]); }, true);
+    const bEr = mk('橡皮', () => { tool = 'erase'; setOn([bPen, bEr]); }, false);
+    function setOn(list) { [bPen, bEr].forEach((b) => b.classList.toggle('on', list.includes(b))); }
+
+    const bThin = mk('细', () => { w = 1.4; setW(); });
+    const bMid = mk('中', () => { w = 2.4; setW(); }, true);
+    const bBold = mk('粗', () => { w = 4.2; setW(); });
+    function setW() { [bThin, bMid, bBold].forEach((b) => b.classList.toggle('on', b === (w === 1.4 ? bThin : w === 2.4 ? bMid : bBold))); }
+
+    const bRed = mk('红笔', () => { color = '#b03a2e'; setC(); });
+    const bInk = mk('墨', () => { color = document.documentElement.getAttribute('data-x') || (matchMedia('(prefers-color-scheme: dark)').matches ? '#e8eae7' : '#1d2321'); setC(); }, true);
+    function setC() { [bRed, bInk].forEach((b) => b.classList.toggle('on', b === (color === '#b03a2e' ? bRed : bInk))); }
+
+    const bUndo = mk('撤销', () => { strokes.pop(); redraw(); });
+    const bClr = mk('清空', () => { strokes = []; redraw(); });
+
+    [bPen, bEr, bThin, bMid, bBold, bRed, bInk, bUndo, bClr].forEach((b) => tools.appendChild(b));
+    box.appendChild(tools);
+    box.appendChild(cwrap);
+    box.appendChild(tip);
+    return box;
+  }
+
+  /* ---------- 代码题 ---------- */
+  function renderCode(items) {
+    items.forEach((it, idx) => {
+      const card = el('article', 'q');
+      const h = head('码 ' + (idx + 1), it.q, '代码');
+      card.appendChild(h.head);
+
+      const KEY = 'osbank_code_' + it.id;
+      let ta = null;
+      if (it.code) {
+        const pre = el('pre', 'code', it.code);
+        h.body.appendChild(pre);
+      }
+      h.body.appendChild(el('div', 'edlabel', '✎ 在这里写你的代码（草稿自动保存）'));
+      ta = document.createElement('textarea');
+      ta.className = 'codeedit';
+      ta.spellcheck = false;
+      ta.placeholder = '// 补全上面的 TODO，按自己的思路写\n';
+      try { ta.value = localStorage.getItem(KEY) || ''; } catch (e) {}
+      ta.addEventListener('input', () => { try { localStorage.setItem(KEY, ta.value); } catch (e) {} });
+      ta.addEventListener('keydown', (e) => {
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          const s = ta.selectionStart, t = ta.selectionEnd;
+          ta.value = ta.value.slice(0, s) + '    ' + ta.value.slice(t);
+          ta.selectionStart = ta.selectionEnd = s + 4;
+        }
+      });
+      h.body.appendChild(ta);
+      if (it.hints && it.hints.length) {
+        const ul = el('ul', null, it.hints.map((s) => '<li>' + rich(s) + '</li>').join(''));
+        ul.style.cssText = 'margin:10px 0 0;padding-left:18px;font-size:14px';
+        h.body.appendChild(ul);
+      }
+
+      const acts = el('div', 'acts');
+      const b = el('button', 'btn primary', '▸ 看参考代码');
+      const bClr = el('button', 'btn', '清空草稿');
+      bClr.addEventListener('click', () => {
+        ta.value = '';
+        try { localStorage.removeItem(KEY); } catch (e) {}
+        ta.focus();
+      });
+      acts.appendChild(b); acts.appendChild(bClr);
+      h.body.appendChild(acts);
+
+      const ex = exBox('<h4>参考实现</h4>' +
+        (it.ans ? '<pre class="code">' + it.ans + '</pre>' : '') +
+        (it.note ? it.note.split('\n').map((p) => '<p>' + rich(p) + '</p>').join('') : '') +
+        (it.out ? '<p><b>输出：</b><code>' + esc(it.out) + '</code></p>' : ''));
+      h.body.appendChild(ex);
+      b.addEventListener('click', () => {
+        ex.hidden = !ex.hidden;
+        b.textContent = ex.hidden ? '▸ 看参考代码' : '▾ 收起参考答案';
+      });
+
+
+      document.getElementById('bank-sec-code').appendChild(card);
+    });
+  }
+
+  /* ---------- 骨架 ---------- */
+  function buildSections() {
+    const bank = document.getElementById('bank');
+    const groups = [
+      { key: 'choice', id: 'bank-sec-choice', title: '一、选择题', hint: '点击选项立即判定' },
+      { key: 'fill', id: 'bank-sec-fill', title: '二、填空题', hint: '逐空输入 → 核对' },
+      { key: 'calc', id: 'bank-sec-calc', title: '三、计算题', hint: '公式 + 步骤 + 计算器 + 画板' },
+      { key: 'code', id: 'bank-sec-code', title: '四、代码题', hint: '最简实现，补全即懂' }
+    ];
+    groups.forEach((g) => {
+      if (!B[g.key] || !B[g.key].length) return;
+      const sec = el('section', 'sec');
+      sec.id = g.id + '-wrap';
+      sec.dataset.kind = g.key;
+      const sh = el('div', 'sechead');
+      sh.appendChild(el('h2', null, g.title));
+      sh.appendChild(el('span', 'cnt', B[g.key].length + ' 题'));
+      sh.appendChild(el('span', 'hint', g.hint));
+      sec.appendChild(sh);
+      const list = el('div');
+      list.id = g.id;
+      sec.appendChild(list);
+      bank.appendChild(sec);
+    });
+  }
+
+  function updateScore() {
+    const s = document.getElementById('score');
+    s.innerHTML = '已作答 <b>' + state.answered + '</b> ／ 正确 <b>' + state.right + '</b>';
+  }
+
+  function buildFilters() {
+    const f = document.getElementById('filters');
+    const map = [['all', '全部'], ['choice', '选择题'], ['fill', '填空题'], ['calc', '计算题'], ['code', '代码题']];
+    map.forEach(([k, label], i) => {
+      const b = el('button', 'fbtn' + (i === 0 ? ' on' : ''), label);
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        f.querySelectorAll('.fbtn').forEach((x) => x.classList.remove('on'));
+        b.classList.add('on');
+        document.querySelectorAll('.sec').forEach((sec) => {
+          sec.style.display = (k === 'all' || sec.dataset.kind === k) ? '' : 'none';
+        });
+      });
+      f.appendChild(b);
+    });
+  }
+
+  function buildMeta() {
+    const m = B.meta, c = m.counts || {};
+    const host = document.getElementById('metaChips');
+    [[m.ch, m.name], ['出处', m.source],
+     ['选择题', (c.choice || 0) + ' 题'], ['填空题', (c.fill || 0) + ' 题'],
+     ['计算题', (c.calc || 0) + ' 题'], ['代码题', (c.code || 0) + ' 题']]
+      .forEach(([k, v]) => host.appendChild(el('span', 'chip', k + ' · ' + v)));
+  }
+
+  buildMeta();
+  buildSections();
+  buildFilters();
+  renderChoice(B.choice);
+  renderFill(B.fill);
+  renderCalc(B.calc);
+  renderCode(B.code);
+  updateScore();
+})();
+</script>
+</body>
+</html>

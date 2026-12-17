@@ -1,0 +1,4003 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ec">
+<title>操作系统期末题库</title>
+<style>
+:root{
+  color-scheme: light;
+  --paper:#f7f4ec;
+  --card:#fffdf8;
+  --ink:#1d2321;
+  --muted:#6b736e;
+  --line:rgba(29,35,33,.12);
+  --line2:rgba(29,35,33,.22);
+  --accent:#155e57;
+  --accent-soft:#e6f0ed;
+  --red:#b03a2e;
+  --red-soft:#fbeeeb;
+  --amber:#9a6a12;
+  --amber-soft:#fbf2df;
+  --mono:"JetBrains Mono","Cascadia Mono",Consolas,"Courier New",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",SimSun,Georgia,serif;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --paper:#121514;
+    --card:#191d1c;
+    --ink:#e8eae7;
+    --muted:#9aa39e;
+    --line:rgba(232,234,231,.13);
+    --line2:rgba(232,234,231,.26);
+    --accent:#6fc0b3;
+    --accent-soft:#17302c;
+    --red:#f08c7d;
+    --red-soft:#2c1a17;
+    --amber:#e0b465;
+    --amber-soft:#2a2114;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font:400 15.5px/1.75 var(--sans);
+  background-image:radial-gradient(rgba(29,35,33,.045) 1px,transparent 1px);
+  background-size:14px 14px;
+}
+@media (prefers-color-scheme: dark){ body{background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px)} }
+.wrap{max-width:1060px;margin:0 auto;padding:clamp(18px,4vw,44px) clamp(14px,3.6vw,30px) 80px}
+
+/* ---------- 页头 ---------- */
+.hero{padding-bottom:clamp(16px,3vw,26px);border-bottom:2px solid var(--ink)}
+.kicker{margin:0 0 10px;font:600 11.5px/1.6 var(--mono);letter-spacing:.16em;color:var(--accent);text-transform:uppercase}
+.hero h1{margin:0;font:600 clamp(24px,5.4vw,38px)/1.24 var(--serif);letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--accent);border-bottom:3px solid var(--accent);padding-bottom:2px}
+.hero .sub{margin:12px 0 0;color:var(--muted);font-size:14px;max-width:64ch}
+.hero .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{font:600 11.5px/1.5 var(--mono);padding:3px 9px;border-radius:99px;border:1px solid var(--line2);color:var(--muted)}
+
+/* ---------- 工具条 ---------- */
+.toolbar{
+  position:sticky;top:0;z-index:20;margin:0 -2px;
+  background:color-mix(in srgb,var(--paper) 92%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  padding:10px 2px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.fbtn{
+  font:600 12.5px/1 var(--sans);padding:7px 12px;border-radius:99px;cursor:pointer;
+  border:1px solid var(--line2);background:transparent;color:var(--muted);
+  transition:background .15s,color .15s,border-color .15s;
+}
+.fbtn:hover{border-color:var(--accent);color:var(--accent)}
+.fbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){ .fbtn.on{color:#0d1513} }
+.score{margin-left:auto;font:600 12px/1 var(--mono);color:var(--muted);white-space:nowrap}
+.score b{color:var(--accent);font-size:14px}
+
+/* ---------- 分组 ---------- */
+.sec{margin-top:clamp(26px,5vw,44px)}
+.sechead{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line2);padding-bottom:8px;margin-bottom:16px}
+.sechead h2{margin:0;font:600 clamp(17px,3vw,21px)/1.4 var(--serif);letter-spacing:.01em}
+.sechead .cnt{font:600 11.5px/1 var(--mono);color:var(--accent);background:var(--accent-soft);padding:4px 8px;border-radius:5px}
+.sechead .hint{margin-left:auto;font-size:12px;color:var(--muted)}
+
+/* ---------- 题目卡 ---------- */
+.q{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:clamp(14px,2.6vw,20px);margin-bottom:12px;
+  box-shadow:0 1px 0 rgba(0,0,0,.02);
+}
+.qhead{display:flex;gap:10px;align-items:flex-start}
+.qno{
+  flex:none;font:700 12px/1 var(--mono);color:var(--accent);
+  background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 35%,transparent);
+  padding:5px 7px;border-radius:5px;margin-top:2px;
+}
+.qbody{flex:1;min-width:0}
+.qtext{font-size:15.5px;line-height:1.8}
+.qtext p{margin:0 0 6px}
+.qtext p:last-child{margin-bottom:0}
+.qtext code, .ex code{
+  font-family:var(--mono);font-size:.88em;background:var(--accent-soft);color:var(--accent);
+  padding:.1em .34em;border-radius:4px;word-break:break-word;
+}
+.tag{display:inline-block;font:600 10.5px/1.5 var(--mono);padding:1px 6px;border-radius:4px;
+  background:var(--amber-soft);color:var(--amber);margin-left:6px;vertical-align:1px}
+
+/* 选项 */
+.opts{display:grid;grid-template-columns:1fr;gap:7px;margin-top:12px}
+@media (min-width:720px){ .opts.two{grid-template-columns:1fr 1fr} }
+.opt{
+  display:flex;gap:9px;align-items:flex-start;text-align:left;cursor:pointer;
+  background:transparent;border:1px solid var(--line2);border-radius:8px;
+  padding:9px 11px;font:400 14.5px/1.65 var(--sans);color:var(--ink);
+  transition:border-color .14s,background .14s,transform .14s;
+}
+.opt:hover{border-color:var(--accent);background:var(--accent-soft)}
+.opt .k{flex:none;font:700 12px/1.7 var(--mono);color:var(--muted);width:14px}
+.opt.ok{border-color:var(--accent);background:var(--accent-soft)}
+.opt.ok .k{color:var(--accent)}
+.opt.bad{border-color:var(--red);background:var(--red-soft)}
+.opt.bad .k{color:var(--red)}
+.opt[disabled]{cursor:default}
+.opt.dim{opacity:.5}
+
+/* 判定条 */
+.verdict{margin-top:10px;font-size:13.5px;font-weight:600;display:none}
+.verdict.show{display:block}
+.verdict.ok{color:var(--accent)}
+.verdict.bad{color:var(--red)}
+
+/* 填空题 */
+.filltext{font-size:15.5px;line-height:2.5;margin-top:10px}
+.blank{
+  font:600 14px/1.35 var(--mono);color:var(--ink);
+  background:var(--accent-soft);border:1px dashed color-mix(in srgb,var(--accent) 50%,var(--line2));
+  border-radius:6px;padding:4px 6px;margin:0 4px;width:8.5em;max-width:70vw;
+  text-align:center;outline:none;cursor:text;
+  transition:border-color .15s,background .15s,box-shadow .15s;
+}
+.blank::placeholder{color:var(--muted);font-weight:400}
+.blank:focus{border-style:solid;border-color:var(--accent);background:var(--card);box-shadow:0 0 0 3px var(--accent-soft)}
+.blank.ok{border-color:var(--accent);color:var(--accent)}
+.blank.bad{border-color:var(--red);color:var(--red)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{
+  font:600 12.5px/1 var(--sans);padding:8px 13px;border-radius:7px;cursor:pointer;
+  border:1px solid var(--line2);background:transparent;color:var(--ink);
+  transition:background .15s,border-color .15s,color .15s;
+}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){ .btn.primary{color:#0d1513} }
+.btn.small{padding:6px 10px;font-size:12px}
+
+/* 解析 */
+.ex{margin-top:14px;border-top:1px dashed var(--line2);padding-top:14px;font-size:14.5px;line-height:1.8}
+.ex[hidden]{display:none}
+.ex h4{margin:0 0 8px;font:600 12px/1.6 var(--mono);letter-spacing:.1em;color:var(--accent);text-transform:uppercase}
+.ex p{margin:0 0 8px}
+.ex ul{margin:6px 0 10px;padding-left:18px}
+.ex li{margin-bottom:4px}
+.why{margin:8px 0 0;padding:8px 10px;border-left:2px solid var(--line2);color:var(--muted);font-size:13.5px}
+.why b{color:var(--ink)}
+.why.ok{border-color:var(--accent)}
+.why.bad{border-color:var(--red)}
+
+/* 相关知识点 */
+.kp{margin-top:12px;border:1px solid color-mix(in srgb,var(--accent) 28%,transparent);border-radius:9px;
+  background:color-mix(in srgb,var(--accent-soft) 45%,var(--card));padding:11px 13px}
+.kptitle{font:600 11.5px/1.6 var(--mono);letter-spacing:.12em;color:var(--accent);margin-bottom:7px}
+.kpitem + .kpitem{margin-top:11px;border-top:1px dashed var(--line2);padding-top:11px}
+.kpitem h5{margin:0 0 6px;font:600 14.5px/1.6 var(--sans);color:var(--ink)}
+.kptext{font-size:13.8px;line-height:1.8}
+.kptext p{margin:0 0 6px}
+.kptext ul{margin:4px 0 6px;padding-left:18px}
+.kptext li{margin-bottom:3px}
+.kptable{margin:8px 0 2px;overflow-x:auto;border:1px solid var(--line);border-radius:7px;background:var(--card)}
+.kptable table{border-collapse:collapse;width:100%;min-width:440px;font-size:12.8px;line-height:1.65}
+.kptable th,.kptable td{border-bottom:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+.kptable th{background:var(--accent-soft);color:var(--accent);font:600 11.5px/1.5 var(--mono);white-space:nowrap}
+.kptable tr:last-child td{border-bottom:0}
+.score b.w{color:var(--red)}
+.fbtn.danger{color:var(--red);border-color:color-mix(in srgb,var(--red) 45%,transparent)}
+.fbtn.danger:hover{background:var(--red-soft);border-color:var(--red)}
+
+/* 图 */
+.fig{margin:12px 0 4px;border:1px solid var(--line);border-radius:8px;background:color-mix(in srgb,var(--card) 60%,var(--paper));padding:10px 10px 6px}
+.fig svg{display:block;width:100%;height:auto}
+.figcap{margin-top:4px;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.6}
+.fig .bx{fill:var(--card);stroke:var(--line2);stroke-width:1.2}
+.fig .bx-hl{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.3}
+.fig .bx-red{fill:var(--red-soft);stroke:var(--red);stroke-width:1.3}
+.fig .bx-amb{fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.2}
+.fig .t{font:600 12px var(--sans);fill:var(--ink)}
+.fig .t2{font:400 11px var(--sans);fill:var(--muted)}
+.fig .tm{font:600 11.5px var(--mono);fill:var(--ink)}
+.fig .ln{stroke:var(--muted);stroke-width:1.2;fill:none}
+.fig .ln-hl{stroke:var(--accent);stroke-width:1.6;fill:none}
+.fig .ln-red{stroke:var(--red);stroke-width:1.4;fill:none}
+.fig .dash{stroke:var(--line2);stroke-width:1;stroke-dasharray:3 3;fill:none}
+.fig .mono{font:400 11px var(--mono);fill:var(--muted)}
+
+/* 计算题 */
+.calc .kv{margin-top:10px;border-top:1px solid var(--line);border-top-style:dotted}
+.calc .kv .row{display:grid;grid-template-columns:1fr;gap:1px;padding:6px 0;border-bottom:1px solid var(--line)}
+@media (min-width:700px){ .calc .kv .row{grid-template-columns:120px 1fr;gap:12px} }
+.calc .kv .k{font:600 11.5px/1.7 var(--mono);letter-spacing:.06em;color:var(--accent)}
+.calc .kv .v{font-size:14.5px}
+.fml{display:grid;grid-template-columns:1fr;gap:6px;margin:10px 0}
+@media (min-width:700px){ .fml{grid-template-columns:1fr 1fr} }
+.fml .f{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);border-radius:7px;padding:8px 10px}
+.fml .fn{font:600 11px/1.6 var(--mono);letter-spacing:.06em;color:var(--accent)}
+.fml .fe{font:600 13px/1.7 var(--mono);color:var(--ink);word-break:break-word}
+.steps{counter-reset:s;margin:10px 0;padding:0;list-style:none}
+.steps li{position:relative;padding-left:24px;margin-bottom:7px;font-size:14px}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:1px;
+  font:700 10.5px/1.6 var(--mono);color:var(--accent);background:var(--accent-soft);
+  width:17px;height:17px;text-align:center;border-radius:4px}
+.ansline{margin-top:10px;border:1px solid var(--accent);background:var(--accent-soft);border-radius:8px;padding:10px 12px}
+.ansline .lbl{font:600 10.5px/1.6 var(--mono);letter-spacing:.14em;color:var(--accent)}
+.ansline .val{font:700 clamp(14px,2.6vw,16px)/1.6 var(--mono);color:var(--ink);word-break:break-word}
+
+/* 白板 */
+.board[hidden]{display:none}
+.board{margin-top:12px;border:1px solid var(--line2);border-radius:10px;overflow:hidden;background:var(--card)}
+.board .btools{display:flex;flex-wrap:wrap;gap:6px;padding:7px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,var(--paper))}
+.tbtn{font:600 11.5px/1 var(--sans);padding:6px 9px;border-radius:6px;border:1px solid var(--line2);
+  background:transparent;color:var(--muted);cursor:pointer}
+.tbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){ .tbtn.on{color:#0d1513} }
+.board .cwrap{position:relative;height:clamp(220px,42vw,340px);touch-action:none}
+.board canvas{display:block;width:100%;height:100%;cursor:crosshair;background:
+  repeating-linear-gradient(0deg,transparent 0 23px,var(--line) 23px 24px),
+  repeating-linear-gradient(90deg,transparent 0 23px,var(--line) 23px 24px)}
+.board .tip{padding:5px 9px;font-size:11px;color:var(--muted);border-top:1px solid var(--line)}
+
+/* 代码题 */
+pre.code{margin:10px 0 0;padding:12px 13px;overflow-x:auto;border:1px solid var(--line);
+  border-radius:8px;background:color-mix(in srgb,var(--card) 70%,var(--paper));
+  font:400 12.8px/1.85 var(--mono);tab-size:4}
+pre.code .cm{color:var(--muted)}
+pre.code .kw{color:var(--accent);font-weight:600}
+pre.code .hole{background:var(--amber-soft);color:var(--amber);border-radius:3px;padding:0 3px}
+
+/* 页脚 */
+.foot{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.foot code{font-family:var(--mono)}
+.noscript{padding:20px;background:var(--red-soft);border:1px solid var(--red);border-radius:8px}
+@media print{
+  .toolbar,.board,.acts{display:none!important}
+  .q{break-inside:avoid;box-shadow:none}
+  .ex[hidden]{display:block!important}
+}
+@media (prefers-reduced-motion:reduce){ *{transition:none!important;scroll-behavior:auto!important} }
+
+/* ---------- 代码作答 ---------- */
+.edlabel{margin:12px 0 6px;font:600 11.5px/1.6 var(--mono);letter-spacing:.08em;color:var(--accent)}
+.codeedit{
+  display:block;width:100%;box-sizing:border-box;min-height:170px;resize:vertical;
+  font:400 13.5px/1.7 var(--mono);padding:12px 14px;border-radius:9px;
+  border:1px solid var(--line2);background:var(--paper);color:var(--ink);outline:none;
+  transition:border-color .15s,box-shadow .15s;
+}
+.codeedit:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.codeedit::placeholder{color:var(--muted)}
+
+/* ---------- 计算器 ---------- */
+.calcpad{margin-top:12px;border:1px solid var(--line2);border-radius:10px;padding:10px;background:color-mix(in srgb,var(--card) 70%,var(--paper))}
+.calcpad[hidden]{display:none}
+.calcdisp{
+  display:block;width:100%;box-sizing:border-box;text-align:right;
+  font:600 18px/1.4 var(--mono);padding:10px 12px;border-radius:8px;
+  border:1px solid var(--line2);background:var(--paper);color:var(--ink);outline:none;
+}
+.calcdisp:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.calckeys{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.ck{
+  font:600 15px/1 var(--mono);padding:11px 0;border-radius:7px;cursor:pointer;
+  border:1px solid var(--line2);background:var(--card);color:var(--ink);
+  transition:border-color .12s,color .12s,background .12s;
+}
+.ck:hover{border-color:var(--accent);color:var(--accent)}
+.ck.eq{grid-column:span 4;background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme: dark){ .ck.eq{color:#0d1513} }
+
+@media (max-width:700px){
+  .blank,.codeedit,.calcdisp{font-size:16px}
+  .codeedit{min-height:200px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="kicker">Operating Systems · Final Exam Bank</p>
+    <h1>操作系统 <em>期末题库</em></h1>
+    <p class="sub">按《操作系统期末考复习》整理：第 5 章存储管理（37 题）→ 第 6 章虚拟存储管理（37 题）→ 第 7 章设备管理（32 题）→ 实验 10 文件与目录管理、实验 12 用户与文件权限管理 → 计算题与命令题。选择题原样保留，填空/计算/命令按考点补全。</p>
+    <div class="meta" id="metaChips"></div>
+  </header>
+
+  <div class="toolbar">
+    <div class="filters" id="filters"></div>
+    <div class="score" id="score"></div>
+    <div class="filters" id="chfilters" style="flex-basis:100%"></div>
+    <div class="filters" id="recfilters" style="flex-basis:100%"></div>
+  </div>
+
+  <main id="bank"></main>
+
+  <footer class="foot">
+    期末题库 · 106 道选择（第 5/6/7 章）· 实验 10/12 命令填空与命令题 · 计算题自带计算器与画板 · 按章节 / 题型双重筛选
+  </footer>
+</div>
+
+<noscript><div class="wrap noscript">此页面需要启用 JavaScript 才能显示题目。</div></noscript>
+
+<script>
+/* ============================================================
+   题库数据（分批写入）
+   ============================================================ */
+window.BANK = {
+  meta: {
+    ch: "期末",
+    name: "操作系统",
+    source: "复习文档：操作系统期末考复习",
+    counts: { choice: 106, fill: 31, calc: 7, code: 7 }
+  },
+  choice: [],
+  fill: [],
+  calc: [],
+  code: []
+};
+/* ==== DATA:CHOICE:BEGIN ==== */
+BANK.choice = [
+  {
+    "id": "ch5-1",
+    "ch": "ch5",
+    "q": "在程序执行过程中，将相对地址（逻辑地址）转换成内存的绝对地址（物理地址）的过程称为：",
+    "opts": [
+      "编译",
+      "链接",
+      "重定位",
+      "装入"
+    ],
+    "ans": 2,
+    "ex": "重定位是将相对地址（逻辑地址）转换成内存的绝对地址（物理地址）的过程。"
+  },
+  {
+    "id": "ch5-2",
+    "ch": "ch5",
+    "q": "静态重定位的特点不包括：",
+    "opts": [
+      "程序执行之前进行重定位",
+      "程序重定位之后不能再在内存中移动",
+      "需要硬件重定位寄存器的支持",
+      "程序的存储空间必须是连续的"
+    ],
+    "ans": 2,
+    "ex": "静态重定位不需要硬件重定位寄存器的支持，而是在程序执行之前进行重定位，重定位后程序不能在内存中移动，且存储空间必须是连续的。"
+  },
+  {
+    "id": "ch5-3",
+    "ch": "ch5",
+    "q": "下列哪种存储管理方式最适合实现程序的动态链接？",
+    "opts": [
+      "连续分配",
+      "页式存储管理",
+      "段式存储管理",
+      "固定分区"
+    ],
+    "ans": 2,
+    "ex": "段式存储管理方式最适合实现程序的动态链接，因为段是信息的逻辑单位，可以根据需要动态地链接和卸载段。"
+  },
+  {
+    "id": "ch5-4",
+    "ch": "ch5",
+    "q": "页式存储管理中，逻辑地址被分为哪两部分？",
+    "opts": [
+      "基址和限长",
+      "段号和段内地址",
+      "页号和页内位移",
+      "主存号和辅存号"
+    ],
+    "ans": 2,
+    "ex": "页式存储管理中，逻辑地址被分为页号和页内位移两部分。"
+  },
+  {
+    "id": "ch5-5",
+    "ch": "ch5",
+    "q": "在段式存储管理中，段的长度是由什么决定的？",
+    "opts": [
+      "系统分配",
+      "用户需求",
+      "编译程序",
+      "链接程序"
+    ],
+    "ans": 1,
+    "ex": "段式存储管理中，段的长度是由相应的逻辑信息的长度决定的，即用户需求。"
+  },
+  {
+    "id": "ch5-6",
+    "ch": "ch5",
+    "q": "下列哪种存储管理方式可以更灵活地满足用户编程的需要，并支持段的共享和动态链接？",
+    "opts": [
+      "连续分配",
+      "页式存储管理",
+      "段式存储管理",
+      "段页式存储管理"
+    ],
+    "ans": 2,
+    "ex": "段式存储管理方式可以更灵活地满足用户编程的需要，支持段的共享和动态链接。"
+  },
+  {
+    "id": "ch5-7",
+    "ch": "ch5",
+    "q": "在页式存储管理中，为了提高地址变换速度，增设了什么硬件？",
+    "opts": [
+      "高速缓存（Cache）",
+      "快表（TLB）",
+      "界限寄存器",
+      "磁盘控制器"
+    ],
+    "ans": 1,
+    "ex": "在页式存储管理中，为了提高地址变换速度，增设了快表（TLB）。"
+  },
+  {
+    "id": "ch5-8",
+    "ch": "ch5",
+    "q": "下列哪种存储管理方式结合了分页和分段的优点？",
+    "opts": [
+      "连续分配",
+      "页式存储管理",
+      "段式存储管理",
+      "段页式存储管理"
+    ],
+    "ans": 3,
+    "ex": "段页式存储管理结合了分页和分段的优点，先将进程分段，再将每段分成若干页。"
+  },
+  {
+    "id": "ch5-9",
+    "ch": "ch5",
+    "q": "在可变分区分配中，首次适应算法的空闲分区链是以什么次序链接的？",
+    "opts": [
+      "存储空间地址递减",
+      "存储空间地址递增",
+      "分区大小递减",
+      "分区大小递增"
+    ],
+    "ans": 1,
+    "ex": "首次适应算法的空闲分区链是以存储空间地址递增的次序链接的。"
+  },
+  {
+    "id": "ch5-10",
+    "ch": "ch5",
+    "q": "下列关于段式存储管理的描述，哪一项是错误的？",
+    "opts": [
+      "段的长度由相应的逻辑信息的长度决定",
+      "分段的作业地址空间是一维的",
+      "段是信息的逻辑单位",
+      "段式存储管理支持段的共享和保护"
+    ],
+    "ans": 1,
+    "ex": "分段的作业地址空间是二维的，程序员在标识一个地址时，需给出段名和段内地址。因此，选项B的描述是错误的。"
+  },
+  {
+    "id": "ch5-11",
+    "ch": "ch5",
+    "q": "在程序装入内存的过程中，如果采用动态重定位，那么地址变换是在何时进行的？",
+    "opts": [
+      "程序编译时",
+      "程序链接时",
+      "程序装入时",
+      "程序执行时"
+    ],
+    "ans": 3,
+    "ex": "动态重定位是在程序执行过程中进行地址重定位，即在每次访问每个地址单元前再进行地址变换。"
+  },
+  {
+    "id": "ch5-12",
+    "ch": "ch5",
+    "q": "以下哪种存储管理方式不支持多道程序设计？",
+    "opts": [
+      "单一连续分配",
+      "固定分区",
+      "可变分区",
+      "页式存储管理"
+    ],
+    "ans": 0,
+    "ex": "单一连续分配是最早出现的一种存储管理方式，它只能用于单用户、单任务的操作系统中，不支持多道程序设计。"
+  },
+  {
+    "id": "ch5-13",
+    "ch": "ch5",
+    "q": "在可变分区分配中，如果采用最佳适应算法，空闲分区链是按照什么顺序排列的？",
+    "opts": [
+      "空闲分区大小递增",
+      "空闲分区大小递减",
+      "空闲分区地址递增",
+      "空闲分区地址递减"
+    ],
+    "ans": 0,
+    "ex": "最佳适应算法中，空闲分区链是按照空闲分区大小递增的顺序排列的，以便选择最接近请求大小的空闲区进行分配。"
+  },
+  {
+    "id": "ch5-14",
+    "ch": "ch5",
+    "q": "页式存储管理中，页面大小的选择通常需要考虑哪些因素？",
+    "opts": [
+      "仅考虑内存利用率",
+      "仅考虑页表大小",
+      "内存利用率和页表大小之间的权衡",
+      "进程数量和内存大小"
+    ],
+    "ans": 2,
+    "ex": "页面大小的选择需要权衡内存利用率和页表大小。页面较小可以减少内存碎片，但会增加页表长度和占用内存空间；页面较大可以减少页表长度，但会增加内存碎片。"
+  },
+  {
+    "id": "ch5-15",
+    "ch": "ch5",
+    "q": "在段式存储管理中，段表的主要作用是什么？",
+    "opts": [
+      "记录进程的页表信息",
+      "记录进程的空闲块信息",
+      "记录进程的段信息，包括段基址和段长",
+      "记录进程的编译和链接信息"
+    ],
+    "ans": 2,
+    "ex": "段表在段式存储管理中用于记录进程的段信息，包括段基址和段长，以便进行地址变换。"
+  },
+  {
+    "id": "ch5-16",
+    "ch": "ch5",
+    "q": "下列哪种存储管理方式可以实现内存的非连续分配？",
+    "opts": [
+      "单一连续分配",
+      "固定分区",
+      "页式存储管理",
+      "上述所有方式"
+    ],
+    "ans": 2,
+    "ex": "页式存储管理可以实现内存的非连续分配，因为页面可以分散地存放在内存的不同物理块中。"
+  },
+  {
+    "id": "ch5-17",
+    "ch": "ch5",
+    "q": "在段页式存储管理中，地址变换的过程是怎样的？",
+    "opts": [
+      "先段式变换，再页式变换",
+      "先页式变换，再段式变换",
+      "段式和页式变换同时进行",
+      "地址变换与段式、页式无关"
+    ],
+    "ans": 0,
+    "ex": "在段页式存储管理中，地址变换的过程是先进行段式变换，将逻辑地址中的段号转换为段基址，然后再进行页式变换，将段内页号转换为物理块号。"
+  },
+  {
+    "id": "ch5-18",
+    "ch": "ch5",
+    "q": "下列关于静态链接和动态链接的描述，哪一项是正确的？",
+    "opts": [
+      "静态链接在程序执行时进行",
+      "动态链接在程序编译时进行",
+      "静态链接生成的装入模块较大，但执行速度较快",
+      "动态链接生成的装入模块较小，但执行速度较慢"
+    ],
+    "ans": 2,
+    "ex": "静态链接在程序编译时进行，将所有需要的目标模块和库函数链接在一起，生成的装入模块较大，但执行时无需再进行链接，因此执行速度较快。"
+  },
+  {
+    "id": "ch5-19",
+    "ch": "ch5",
+    "q": "在可变分区分配中，如果采用下次适应算法，当分配一个进程后，下一次分配应从何处开始查找空闲分区？",
+    "opts": [
+      "空闲分区链的头部",
+      "上一次分配结束后的下一个空闲分区",
+      "空闲分区链的尾部",
+      "随机选择一个空闲分区"
+    ],
+    "ans": 1,
+    "ex": "下次适应算法在分配一个进程后，下一次分配应从上次分配结束后的下一个空闲分区开始查找，而不是从空闲分区链的头部或尾部开始。"
+  },
+  {
+    "id": "ch5-20",
+    "ch": "ch5",
+    "q": "下列关于段保护机制的描述，哪一项是错误的？",
+    "opts": [
+      "可以在段表中增加存取保护位来设置对本段的存取方式",
+      "每个进程都有自己的段表，段表本身对段可起到保护作用",
+      "保护环机制支持多个保护级别，编号越高权限越高",
+      "段的共享和保护是段式存储管理的重要特点"
+    ],
+    "ans": 2,
+    "ex": "保护环机制支持多个保护级别，但编号越高权限越低，而不是越高。因此，选项C的描述是错误的。其他选项均正确描述了段保护机制的特点。"
+  },
+  {
+    "id": "ch5-21",
+    "ch": "ch5",
+    "q": "在程序的装入和链接过程中，哪个步骤负责将多个目标模块和库函数链接在一起？",
+    "opts": [
+      "编译",
+      "链接",
+      "装入",
+      "执行"
+    ],
+    "ans": 1,
+    "ex": "链接是将编译后形成的多个目标模块以及它们所需要的库函数链接在一起形成装入模块的过程。"
+  },
+  {
+    "id": "ch5-22",
+    "ch": "ch5",
+    "q": "静态重定位和动态重定位的主要区别是什么？",
+    "opts": [
+      "静态重定位在程序执行时进行，动态重定位在程序编译时进行",
+      "静态重定位需要硬件支持，动态重定位不需要",
+      "静态重定位在程序执行前进行，动态重定位在程序执行时进行",
+      "静态重定位支持程序在内存中的移动，动态重定位不支持"
+    ],
+    "ans": 2,
+    "ex": "静态重定位在程序执行前进行地址变换，而动态重定位在程序执行时进行地址变换。"
+  },
+  {
+    "id": "ch5-23",
+    "ch": "ch5",
+    "q": "在连续分配存储管理方式中，哪种方式内存利用率最低？",
+    "opts": [
+      "单一连续分配",
+      "固定分区",
+      "可变分区",
+      "页式存储管理"
+    ],
+    "ans": 0,
+    "ex": "单一连续分配只能用于单用户、单任务的操作系统中，整个内存区域被分成系统区域和用户区域，内存利用率最低。"
+  },
+  {
+    "id": "ch5-24",
+    "ch": "ch5",
+    "q": "固定分区分配中，分区大小相等和分区大小不等哪种方式更灵活？",
+    "opts": [
+      "分区大小相等",
+      "分区大小不等",
+      "两者一样灵活",
+      "取决于具体应用"
+    ],
+    "ans": 1,
+    "ex": "分区大小不等的方式更灵活，因为它可以根据进程的大小来分配不同大小的分区。"
+  },
+  {
+    "id": "ch5-25",
+    "ch": "ch5",
+    "q": "在可变分区分配中，首次适应算法的主要缺点是什么？",
+    "opts": [
+      "总是选择最大的空闲分区",
+      "容易留下大量小空闲区",
+      "查找速度慢",
+      "不支持大作业"
+    ],
+    "ans": 1,
+    "ex": "首次适应算法容易留下大量小空闲区，因为常用的大空闲区会被小作业占用。"
+  },
+  {
+    "id": "ch5-26",
+    "ch": "ch5",
+    "q": "页式存储管理中，逻辑地址由哪两部分组成？",
+    "opts": [
+      "段号和段内位移",
+      "页号和页内位移",
+      "基址和限长",
+      "物理块号和块内位移"
+    ],
+    "ans": 1,
+    "ex": "页式存储管理中，逻辑地址由页号和页内位移两部分组成。"
+  },
+  {
+    "id": "ch5-27",
+    "ch": "ch5",
+    "q": "下列关于存储管理方式的描述，哪一项是错误的？",
+    "opts": [
+      "连续分配方式要求进程占用连续的内存空间",
+      "页式存储管理方式可以减少外部碎片",
+      "段式存储管理方式可以方便地进行段的共享和保护",
+      "段页式存储管理方式结合了页式和段式存储管理的所有缺点"
+    ],
+    "ans": 3,
+    "ex": "段页式存储管理方式结合了页式和段式存储管理的优点，而不是缺点。它既可以像页式存储管理那样减少外部碎片，又可以像段式存储管理那样方便地进行段的共享和保护。"
+  },
+  {
+    "id": "ch5-28",
+    "ch": "ch5",
+    "q": "段式存储管理中，段的共享是通过什么实现的？",
+    "opts": [
+      "共享进程计数",
+      "共享内存段",
+      "共享段表",
+      "共享进程表"
+    ],
+    "ans": 2,
+    "ex": "段式存储管理中，段的共享是通过共享段表实现的，其中记录了共享段的相关信息。"
+  },
+  {
+    "id": "ch5-29",
+    "ch": "ch5",
+    "q": "在段页式存储管理中，一个进程的地址空间被如何划分？",
+    "opts": [
+      "划分为多个连续的段",
+      "划分为多个不连续的页",
+      "先划分为多个段，每个段再划分为多个页",
+      "先划分为多个页，每个页再划分为多个段"
+    ],
+    "ans": 2,
+    "ex": "在段页式存储管理中，一个进程的地址空间先划分为多个段，每个段再划分为多个页。"
+  },
+  {
+    "id": "ch5-30",
+    "ch": "ch5",
+    "q": "下列哪种存储管理方式最适合实现内存的保护和共享？",
+    "opts": [
+      "连续分配",
+      "页式存储管理",
+      "段式存储管理",
+      "固定分区"
+    ],
+    "ans": 2,
+    "ex": "段式存储管理方式更适合实现内存的保护和共享，因为段是信息的逻辑单位，易于实现对段的共享和保护。"
+  },
+  {
+    "id": "ch5-31",
+    "ch": "ch5",
+    "q": "在可变分区分配中，如果采用最坏适应算法，空闲分区链是按照什么顺序排列的？",
+    "opts": [
+      "空闲分区大小递增",
+      "空闲分区大小递减",
+      "空闲分区地址递增",
+      "空闲分区地址递减"
+    ],
+    "ans": 1,
+    "ex": "最坏适应算法中，空闲分区链是按照空闲分区大小递减的顺序排列的，以便优先分配大的空闲区。"
+  },
+  {
+    "id": "ch5-32",
+    "ch": "ch5",
+    "q": "页式存储管理中，页面大小的选择对系统性能有何影响？",
+    "opts": [
+      "页面越大，内存利用率越高",
+      "页面越小，页表越长",
+      "页面大小与内存利用率和页表长度无关",
+      "页面越大，内存碎片越小"
+    ],
+    "ans": 1,
+    "ex": "页面越小，需要的页表项就越多，因此页表就越长。"
+  },
+  {
+    "id": "ch5-33",
+    "ch": "ch5",
+    "q": "在段式存储管理中，段的地址空间是怎样的？",
+    "opts": [
+      "一维的",
+      "二维的",
+      "三维的",
+      "随机的"
+    ],
+    "ans": 1,
+    "ex": "段式存储管理中，段的地址空间是二维的，需要给出段名和段内地址。"
+  },
+  {
+    "id": "ch5-34",
+    "ch": "ch5",
+    "q": "下列哪种存储管理方式可以支持虚拟内存？",
+    "opts": [
+      "单一连续分配",
+      "固定分区",
+      "页式存储管理",
+      "上述所有方式"
+    ],
+    "ans": 2,
+    "ex": "页式存储管理可以支持虚拟内存，通过页面置换算法将不在内存中的页面调入内存。"
+  },
+  {
+    "id": "ch5-35",
+    "ch": "ch5",
+    "q": "在可变分区分配中，最佳适应算法可能导致什么问题？",
+    "opts": [
+      "内存利用率降低",
+      "外部碎片增加",
+      "内部碎片增加",
+      "分配速度变慢"
+    ],
+    "ans": 1,
+    "ex": "最佳适应算法可能导致外部碎片增加，因为它总是选择最接近请求大小的空闲区进行分配。"
+  },
+  {
+    "id": "ch5-36",
+    "ch": "ch5",
+    "q": "页式存储管理中，快表（TLB）的主要作用是什么？",
+    "opts": [
+      "存储进程的页表",
+      "加速地址变换过程",
+      "管理内存中的空闲块",
+      "实现内存的保护和共享"
+    ],
+    "ans": 1,
+    "ex": "快表（TLB）的主要作用是加速地址变换过程，通过存储最近使用过的页表项来减少访问内存的次数。"
+  },
+  {
+    "id": "ch5-37",
+    "ch": "ch5",
+    "q": "在段页式存储管理中，地址变换需要哪些步骤？",
+    "opts": [
+      "仅段式变换",
+      "仅页式变换",
+      "先段式变换，再页式变换",
+      "先页式变换，再段式变换"
+    ],
+    "ans": 2,
+    "ex": "在段页式存储管理中，地址变换需要先进行段式变换，将逻辑地址中的段号转换为段基址，然后再进行页式变换，将段内页号转换为物理块号。"
+  },
+  {
+    "id": "ch6-1",
+    "ch": "ch6",
+    "q": "虚拟存储器的主要特征不包括以下哪一项？",
+    "opts": [
+      "离散性",
+      "多次性",
+      "连续性",
+      "虚拟性"
+    ],
+    "ans": 2,
+    "ex": "虚拟存储器的主要特征包括离散性（作业不装入连续的存储空间）、多次性（一个作业被分割，被多次调入内存）、对换性（作业在运行过程中换进、换出内存）和虚拟性（从逻辑上扩充了内存的容量）。连续性不是虚拟存储器的特征。"
+  },
+  {
+    "id": "ch6-2",
+    "ch": "ch6",
+    "q": "请求段式存储管理中，如何实现段的保护和共享？",
+    "opts": [
+      "通过段表中的存取方式和状态位",
+      "通过物理地址直接访问",
+      "通过逻辑地址访问",
+      "不支持段的保护和共享"
+    ],
+    "ans": 0,
+    "ex": "在请求段式存储管理中，段的保护和共享是通过段表中的存取方式和状态位来实现的。存取方式可以指定段的访问权限（如只读、可读写等），状态位可以指示段是否已被其他进程共享。通过这些机制，系统可以有效地控制对段的访问，实现段的保护和共享。"
+  },
+  {
+    "id": "ch6-3",
+    "ch": "ch6",
+    "q": "请求页式存储管理中，页表项中不包括以下哪一项？",
+    "opts": [
+      "状态位P",
+      "访问字段A",
+      "进程ID",
+      "外存地址"
+    ],
+    "ans": 2,
+    "ex": "请求页式存储管理的页表项包括状态位P（记录该页是否在内存）、访问字段A（记录该页在一段时间内被访问的次数）、修改位M（记录该页在内存期间是否被修改过）和外存地址（该页在外存的地址）。进程ID不是页表项的内容。"
+  },
+  {
+    "id": "ch6-4",
+    "ch": "ch6",
+    "q": "缺页中断与一般中断的主要区别是什么？",
+    "opts": [
+      "缺页中断在指令执行期间产生和处理",
+      "缺页中断只能由硬件产生",
+      "缺页中断不需要保存现场",
+      "缺页中断的处理时间更短"
+    ],
+    "ans": 0,
+    "ex": "缺页中断是一种特殊的中断，它在指令执行期间产生和处理，而一般中断可能在指令执行周期的任何时刻产生。缺页中断也可以由软件（如操作系统）在检测到缺页时触发，且需要保存现场以便恢复执行。处理时间取决于缺页调入的效率，不一定更短。"
+  },
+  {
+    "id": "ch6-5",
+    "ch": "ch6",
+    "q": "最佳置换算法（OPT）的特点是什么？",
+    "opts": [
+      "总是淘汰最先进入内存的页",
+      "以过去的行为预测未来，淘汰最近最久未使用的页",
+      "选择置换不再使用的或在最长时间内不再使用的页",
+      "随机选择一个页面进行淘汰"
+    ],
+    "ans": 2,
+    "ex": "最佳置换算法（OPT）选择置换不再使用的或在最长时间内不再使用的页，这是一种理论上的算法，实际上无法实现，因为它需要预知未来页面的访问情况。"
+  },
+  {
+    "id": "ch6-6",
+    "ch": "ch6",
+    "q": "先进先出置换算法（FIFO）的主要缺点是什么？",
+    "opts": [
+      "实现复杂",
+      "可能导致Belady异常",
+      "总是选择最优的页面进行淘汰",
+      "不适用于多道程序环境"
+    ],
+    "ans": 1,
+    "ex": "先进先出置换算法（FIFO）总是淘汰最先进入内存的页，可能导致Belady异常，即当分配给进程的物理块数增加时，缺页次数反而增加。FIFO实现简单，但不一定选择最优的页面进行淘汰，且适用于多道程序环境。"
+  },
+  {
+    "id": "ch6-7",
+    "ch": "ch6",
+    "q": "最近最久未使用置换算法（LRU）的依据是什么？",
+    "opts": [
+      "页面的访问时间",
+      "页面的修改次数",
+      "页面的大小",
+      "页面的创建时间"
+    ],
+    "ans": 0,
+    "ex": "最近最久未使用置换算法（LRU）以过去的行为预测未来，将“最近最久未使用”的页作为淘汰的条件，即依据页面的访问时间来决定淘汰哪个页面。"
+  },
+  {
+    "id": "ch6-8",
+    "ch": "ch6",
+    "q": "时钟置换算法（Clock）的核心思想是什么？",
+    "opts": [
+      "总是淘汰最先进入内存的页",
+      "以过去的行为预测未来，淘汰最近最久未使用的页",
+      "为每页设一访问位，通过循环队列和访问位来决定淘汰页面",
+      "随机选择一个页面进行淘汰"
+    ],
+    "ans": 2,
+    "ex": "时钟置换算法（Clock）为每页设一访问位，将内存中的所有页面链接成一循环队列，通过检查访问位来决定淘汰哪个页面。如果访问位为0，则选择该页换出；如果为1，则重新置为0并继续检查。"
+  },
+  {
+    "id": "ch6-9",
+    "ch": "ch6",
+    "q": "请求页式存储管理中，驻留集管理的主要目的是什么？",
+    "opts": [
+      "减少内存碎片",
+      "提高CPU利用率",
+      "控制进程在内存中的页面数，以平衡缺页率和内存利用率",
+      "加速地址变换过程"
+    ],
+    "ans": 2,
+    "ex": "驻留集管理的主要目的是控制进程在内存中的页面数，以平衡缺页率和内存利用率。分配给进程的存储块数过少会导致缺页率过高，过多则浪费内存资源。"
+  },
+  {
+    "id": "ch6-10",
+    "ch": "ch6",
+    "q": "固定分配策略与可变分配策略的主要区别是什么？",
+    "opts": [
+      "固定分配策略在进程创建时确定分配的存储块数，可变分配策略在进程生命周期内不断变化",
+      "固定分配策略只适用于单道程序环境，可变分配策略适用于多道程序环境",
+      "固定分配策略总是分配最多的存储块数，可变分配策略总是分配最少的存储块数",
+      "固定分配策略不需要考虑缺页率，可变分配策略必须考虑缺页率"
+    ],
+    "ans": 0,
+    "ex": "固定分配策略在进程创建时确定分配的存储块数，并在进程生命周期内保持不变；而可变分配策略则根据进程的缺页率动态调整分配的存储块数。"
+  },
+  {
+    "id": "ch6-11",
+    "ch": "ch6",
+    "q": "请求页式存储管理中，何时调入策略中的“预调”策略主要基于什么原理？",
+    "opts": [
+      "局部性原理",
+      "全局性原理",
+      "随机性原理",
+      "确定性原理"
+    ],
+    "ans": 0,
+    "ex": "预调策略主要基于局部性原理，预计进程要访问的页，并提前将其调入内存。根据局部性原理，每次调入时，也将相邻的若干页调入内存。"
+  },
+  {
+    "id": "ch6-12",
+    "ch": "ch6",
+    "q": "请求页式存储管理中，何处调入策略中的“从对换区调入”方法适用于什么场景？",
+    "opts": [
+      "进程装入时，将其所有页面复制到对换区",
+      "进程首次调入时，只将部分页面调入内存",
+      "进程在执行过程中，总是从文件区调入页面",
+      "进程在执行过程中，总是从缓存区调入页面"
+    ],
+    "ans": 0,
+    "ex": "从对换区调入的方法适用于进程装入时，将其所有页面复制到对换区，以后在执行过程中总是从对换区调入页面。"
+  },
+  {
+    "id": "ch6-13",
+    "ch": "ch6",
+    "q": "最佳置换算法（OPT）在实际中无法实现的主要原因是什么？",
+    "opts": [
+      "算法复杂度太高",
+      "需要预知未来页面的访问情况",
+      "硬件不支持",
+      "操作系统不支持"
+    ],
+    "ans": 1,
+    "ex": "最佳置换算法（OPT）需要预知未来页面的访问情况，以选择不再使用的或在最长时间内不再使用的页进行置换，这在实际上是无法实现的。"
+  },
+  {
+    "id": "ch6-14",
+    "ch": "ch6",
+    "q": "先进先出置换算法（FIFO）在何种情况下可能导致Belady异常？",
+    "opts": [
+      "分配给进程的物理块数固定时",
+      "分配给进程的物理块数增加时",
+      "分配给进程的物理块数减少时",
+      "进程访问页面的顺序固定时"
+    ],
+    "ans": 1,
+    "ex": "先进先出置换算法（FIFO）在分配给进程的物理块数增加时，可能导致Belady异常，即缺页次数反而增加。"
+  },
+  {
+    "id": "ch6-15",
+    "ch": "ch6",
+    "q": "最近最久未使用置换算法（LRU）的性能通常如何？",
+    "opts": [
+      "比FIFO差",
+      "比OPT好",
+      "介于FIFO和OPT之间",
+      "与CLOCK相同"
+    ],
+    "ans": 2,
+    "ex": "最近最久未使用置换算法（LRU）的性能通常介于FIFO和OPT之间，它以过去的行为预测未来，但实现起来比FIFO复杂，比OPT简单。"
+  },
+  {
+    "id": "ch6-16",
+    "ch": "ch6",
+    "q": "时钟置换算法（Clock）相对于LRU算法的主要优势是什么？",
+    "opts": [
+      "实现更简单",
+      "性能更好",
+      "不需要硬件支持",
+      "适用于所有场景"
+    ],
+    "ans": 0,
+    "ex": "时钟置换算法（Clock）相对于LRU算法的主要优势是实现更简单，它只需要为每页设置一个访问位，并通过循环队列来管理页面。"
+  },
+  {
+    "id": "ch6-17",
+    "ch": "ch6",
+    "q": "请求页式存储管理中，驻留集窗口大小的选择对系统性能有何影响？",
+    "opts": [
+      "窗口大小越小，系统吞吐量越高",
+      "窗口大小越大，缺页率越低",
+      "窗口大小与系统性能无关",
+      "窗口大小越大，系统资源利用率越低"
+    ],
+    "ans": 1,
+    "ex": "驻留集窗口大小的选择会影响缺页率，窗口大小越大，进程实际要访问的页面更有可能在内存中，因此缺页率越低。但窗口过大也会失去虚拟存储器的意义。"
+  },
+  {
+    "id": "ch6-18",
+    "ch": "ch6",
+    "q": "在多道程序环境下，如何预防抖动现象？",
+    "opts": [
+      "增加物理块数",
+      "减少进程数",
+      "采用局部置换策略",
+      "提高CPU速度"
+    ],
+    "ans": 2,
+    "ex": "在多道程序环境下，预防抖动现象可以采取局部置换策略，即当多道程序的道数偏高时，挂起一些进程，以便腾出内存空间分配给出现抖动的进程。"
+  },
+  {
+    "id": "ch6-19",
+    "ch": "ch6",
+    "q": "请求段式存储管理与请求页式存储管理的主要区别是什么？",
+    "opts": [
+      "请求段式管理不支持虚拟存储",
+      "请求段式管理以段为单位进行内存分配",
+      "请求页式管理不支持动态链接",
+      "请求段式管理不产生外部碎片"
+    ],
+    "ans": 1,
+    "ex": "请求段式存储管理与请求页式存储管理的主要区别在于内存分配的单位，请求段式管理以段为单位进行内存分配，而请求页式管理以页为单位。"
+  },
+  {
+    "id": "ch6-20",
+    "ch": "ch6",
+    "q": "动态链接在请求段式存储管理中的作用是什么？",
+    "opts": [
+      "提高内存利用率",
+      "减少程序加载时间",
+      "实现程序的共享和重用",
+      "防止内存泄漏"
+    ],
+    "ans": 2,
+    "ex": "动态链接在请求段式存储管理中的作用是实现程序的共享和重用，通过动态链接，可以在程序需要时再对该段进行链接，从而支持程序的共享。"
+  },
+  {
+    "id": "ch6-21",
+    "ch": "ch6",
+    "q": "请求页式存储管理中，缺页中断的处理过程包括哪些步骤？",
+    "opts": [
+      "阻塞进程、分配物理块、调入页面、唤醒进程",
+      "分配物理块、阻塞进程、调入页面、唤醒进程",
+      "阻塞进程、调入页面、分配物理块、唤醒进程",
+      "分配物理块、调入页面、阻塞进程、唤醒进程"
+    ],
+    "ans": 0,
+    "ex": "缺页中断的处理过程通常包括阻塞进程（因为进程无法继续执行）、分配物理块（为进程分配新的物理块以存放调入的页面）、调入页面（从外存调入所需的页面）、唤醒进程（页面调入后，唤醒进程继续执行）。"
+  },
+  {
+    "id": "ch6-22",
+    "ch": "ch6",
+    "q": "在请求页式存储管理中，页面置换算法的选择对系统性能有何影响？",
+    "opts": [
+      "无影响",
+      "仅影响内存利用率",
+      "影响缺页率和系统吞吐量",
+      "仅影响CPU利用率"
+    ],
+    "ans": 2,
+    "ex": "页面置换算法的选择直接影响缺页率和系统吞吐量。不同的置换算法会导致不同的缺页率，进而影响系统的整体性能。"
+  },
+  {
+    "id": "ch6-23",
+    "ch": "ch6",
+    "q": "请求段式存储管理中，段的共享是如何实现的？",
+    "opts": [
+      "通过段表项中的共享标志",
+      "通过物理地址直接共享",
+      "通过逻辑地址共享",
+      "不支持段的共享"
+    ],
+    "ans": 0,
+    "ex": "请求段式存储管理中，段的共享是通过段表项中的共享标志实现的。当多个进程需要共享同一个段时，可以在它们的段表中设置共享标志，并指向同一个物理段。"
+  },
+  {
+    "id": "ch6-24",
+    "ch": "ch6",
+    "q": "在请求页式存储管理中，何时会发生预调策略？",
+    "opts": [
+      "进程创建时",
+      "进程执行过程中发生缺页时",
+      "进程首次调入时",
+      "进程终止时"
+    ],
+    "ans": 2,
+    "ex": "预调策略主要用于进程首次调入时，根据局部性原理，预计进程要访问的页，并提前将其调入内存。"
+  },
+  {
+    "id": "ch6-25",
+    "ch": "ch6",
+    "q": "请求页式存储管理中，固定分配策略与可变分配策略的主要区别在于？",
+    "opts": [
+      "分配的物理块数是否固定",
+      "是否支持虚拟存储",
+      "是否支持动态链接",
+      "是否支持多道程序"
+    ],
+    "ans": 0,
+    "ex": "固定分配策略与可变分配策略的主要区别在于分配给进程的物理块数是否固定。固定分配策略在进程创建时确定分配的物理块数，并在进程生命周期内保持不变；而可变分配策略则根据进程的缺页率动态调整分配的物理块数。"
+  },
+  {
+    "id": "ch6-26",
+    "ch": "ch6",
+    "q": "在请求页式存储管理中，如何减少缺页中断的发生？",
+    "opts": [
+      "增加物理内存容量",
+      "优化页面置换算法",
+      "减少进程数",
+      "所有上述方法"
+    ],
+    "ans": 3,
+    "ex": "减少缺页中断的发生可以通过多种方法来实现，包括增加物理内存容量、优化页面置换算法和减少进程数等。这些方法可以单独使用，也可以结合使用，以提高系统的性能和稳定性。"
+  },
+  {
+    "id": "ch6-27",
+    "ch": "ch6",
+    "q": "请求段式存储管理中，增补位的作用是什么？",
+    "opts": [
+      "记录段的访问次数",
+      "记录段是否被修改过",
+      "表示本段在运行过程中是否进行过动态增长",
+      "记录段的外存地址"
+    ],
+    "ans": 2,
+    "ex": "在请求段式存储管理中，增补位用于表示本段在运行过程中是否进行过动态增长。当段需要动态增长时，增补位会被设置，以便系统进行相应的内存分配和管理。"
+  },
+  {
+    "id": "ch6-28",
+    "ch": "ch6",
+    "q": "在请求页式存储管理中，时钟置换算法（Clock）与LRU算法相比，其主要优势是什么？",
+    "opts": [
+      "实现更简单，性能更好",
+      "实现更复杂，但性能更优",
+      "实现简单，但性能略逊于LRU",
+      "不支持页面置换"
+    ],
+    "ans": 2,
+    "ex": "时钟置换算法（Clock）与LRU算法相比，其主要优势是实现简单。Clock算法通过为每页设置一个访问位，并将内存中的所有页面链接成一个循环队列来实现页面置换，其性能略逊于LRU，但实现起来更为简便。"
+  },
+  {
+    "id": "ch6-29",
+    "ch": "ch6",
+    "q": "请求页式存储管理中，驻留集窗口大小的选择对CPU利用率有何影响？",
+    "opts": [
+      "窗口大小越小，CPU利用率越高",
+      "窗口大小越大，CPU利用率越高",
+      "窗口大小与CPU利用率无关",
+      "窗口大小适中时，CPU利用率最高"
+    ],
+    "ans": 3,
+    "ex": "驻留集窗口大小的选择对CPU利用率有一定影响。窗口大小过小会导致频繁产生缺页中断，降低CPU利用率；窗口大小过大则失去了虚拟存储器的意义。因此，窗口大小适中时，CPU利用率可能达到最高。"
+  },
+  {
+    "id": "ch6-30",
+    "ch": "ch6",
+    "q": "在多道程序环境下，如何通过调整驻留集大小来优化系统性能？",
+    "opts": [
+      "增加所有进程的驻留集大小",
+      "减少所有进程的驻留集大小",
+      "根据进程的缺页率和系统负载动态调整驻留集大小",
+      "驻留集大小固定不变"
+    ],
+    "ans": 2,
+    "ex": "在多道程序环境下，可以通过根据进程的缺页率和系统负载动态调整驻留集大小来优化系统性能。当某个进程的缺页率较高时，可以增加其驻留集大小；当系统负载较高时，可以适当减少一些进程的驻留集大小以腾出内存空间。"
+  },
+  {
+    "id": "ch6-31",
+    "ch": "ch6",
+    "q": "请求页式存储管理中，页面置换算法的选择应考虑哪些因素？",
+    "opts": [
+      "算法的实现复杂度",
+      "算法的缺页率",
+      "系统的具体需求和负载情况",
+      "所有上述因素"
+    ],
+    "ans": 3,
+    "ex": "页面置换算法的选择应综合考虑算法的实现复杂度、缺页率以及系统的具体需求和负载情况。不同的算法在不同的场景下可能有不同的表现，因此需要根据实际情况进行选择。"
+  },
+  {
+    "id": "ch6-32",
+    "ch": "ch6",
+    "q": "在请求页式存储管理中，如何预防抖动现象的发生？",
+    "opts": [
+      "增加物理内存容量",
+      "减少进程数",
+      "优化页面置换算法",
+      "所有上述方法"
+    ],
+    "ans": 3,
+    "ex": "预防抖动现象的发生可以通过增加物理内存容量、减少进程数或优化页面置换算法等方法来实现。这些方法可以单独使用，也可以结合使用，以提高系统的稳定性和性能。"
+  },
+  {
+    "id": "ch6-33",
+    "ch": "ch6",
+    "q": "请求段式存储管理中，段的地址空间是怎样的？",
+    "opts": [
+      "一维的",
+      "二维的",
+      "三维的",
+      "四维的"
+    ],
+    "ans": 1,
+    "ex": "在请求段式存储管理中，段的地址空间是二维的，包括段号和段内地址。这种地址空间结构使得段式存储管理能够方便地实现段的共享和保护。"
+  },
+  {
+    "id": "ch6-34",
+    "ch": "ch6",
+    "q": "动态链接在请求段式存储管理中的实现需要哪些硬件支持？",
+    "opts": [
+      "间接字和链接中断机构",
+      "高速缓存（Cache）",
+      "快表（TLB）",
+      "磁盘缓存"
+    ],
+    "ans": 0,
+    "ex": "动态链接在请求段式存储管理中的实现需要间接字和链接中断机构的硬件支持。间接字用于表示要动态链接的段是否已链接上，并指向存放直接地址的地址；链接中断机构则用于处理动态链接过程中的中断情况。"
+  },
+  {
+    "id": "ch6-35",
+    "ch": "ch6",
+    "q": "在请求页式存储管理中，采用可变分配策略时，如何调整进程的存储块数？",
+    "opts": [
+      "根据进程类型确定",
+      "由操作员根据经验确定",
+      "根据进程的缺页率动态调整",
+      "在进程创建时确定，不再改变"
+    ],
+    "ans": 2,
+    "ex": "在请求页式存储管理中，采用可变分配策略时，进程的存储块数是根据进程的缺页率动态调整的。如果进程的缺页率较高，则增加分配给它的存储块数；反之，则减少分配给它的存储块数。"
+  },
+  {
+    "id": "ch6-36",
+    "ch": "ch6",
+    "q": "请求页式存储管理中，页面置换算法的选择对系统吞吐量有何影响？",
+    "opts": [
+      "无影响",
+      "正面影响，提高系统吞吐量",
+      "负面影响，降低系统吞吐量",
+      "影响不确定，取决于具体算法和系统负载"
+    ],
+    "ans": 3,
+    "ex": "页面置换算法的选择对系统吞吐量的影响是不确定的，它取决于具体算法和系统负载情况。不同的页面置换算法在不同的系统负载下可能表现出不同的性能特点，因此需要根据实际情况进行选择和优化。"
+  },
+  {
+    "id": "ch6-37",
+    "ch": "ch6",
+    "q": "在请求段式存储管理中，如何实现段的动态增长？",
+    "opts": [
+      "通过修改段表中的段长字段",
+      "通过增补位指示",
+      "通过重新分配内存空间",
+      "不支持段的动态增长"
+    ],
+    "ans": 1,
+    "ex": "在请求段式存储管理中，段的动态增长是通过增补位来指示的。当段需要动态增长时，增补位会被设置，系统会根据需要重新分配内存空间以容纳段的增长。"
+  },
+  {
+    "id": "ch7-1",
+    "ch": "ch7",
+    "q": "I/O管理的主要目标不包括以下哪一项？",
+    "opts": [
+      "选择、分配及控制I/O设备",
+      "提高CPU与I/O设备之间的并行程度",
+      "最大化CPU的利用率而不考虑I/O设备",
+      "为用户提供一个统一友好的接口"
+    ],
+    "ans": 2,
+    "ex": "I/O管理的主要目标包括选择、分配及控制I/O设备，提高CPU与I/O设备之间的并行程度，以及为用户提供一个统一友好的接口。最大化CPU的利用率而不考虑I/O设备不是I/O管理的主要目标，因为I/O管理的核心是协调CPU和I/O设备的工作。"
+  },
+  {
+    "id": "ch7-2",
+    "ch": "ch7",
+    "q": "下列哪项不是I/O设备的类型？",
+    "opts": [
+      "块设备",
+      "字符设备",
+      "网络设备",
+      "虚拟设备"
+    ],
+    "ans": 2,
+    "ex": "I/O设备的类型主要包括块设备（如磁盘、磁带）和字符设备（如键盘、打印机）。虚拟设备是通过SPOOLing等技术实现的逻辑设备，不是物理设备的直接分类。网络设备虽然也是计算机系统的一部分，但在I/O设备分类中通常不直接提及。"
+  },
+  {
+    "id": "ch7-3",
+    "ch": "ch7",
+    "q": "设备控制器的主要功能是什么？",
+    "opts": [
+      "执行CPU的指令",
+      "管理端口、总线或设备，实现设备主体与主机之间的连接与通信",
+      "提供图形用户界面",
+      "存储数据"
+    ],
+    "ans": 1,
+    "ex": "设备控制器用于管理端口、总线或设备，实现设备主体（机械部分）与主机之间的连接与通信。它并不直接执行CPU的指令，也不提供图形用户界面或存储数据。"
+  },
+  {
+    "id": "ch7-4",
+    "ch": "ch7",
+    "q": "下列哪种I/O控制方式的数据传送单位最大？",
+    "opts": [
+      "程序直接控制方式",
+      "中断驱动方式",
+      "DMA控制方式",
+      "通道控制方式"
+    ],
+    "ans": 3,
+    "ex": "通道控制方式的数据传送单位最大，它是对一组数据块为单位的干预。相比之下，程序直接控制方式和中断驱动方式的数据传送单位是字节，DMA控制方式的数据传送单位是数据块，但通道控制方式在DMA的基础上进一步减少了CPU的干预，提高了数据传送的效率。"
+  },
+  {
+    "id": "ch7-5",
+    "ch": "ch7",
+    "q": "在DMA控制方式中，哪个寄存器用于存放数据从设备传送到内存的目标地址？",
+    "opts": [
+      "控制/状态寄存器",
+      "内存地址寄存器",
+      "数据寄存器",
+      "数据计数器"
+    ],
+    "ans": 1,
+    "ex": "在DMA控制方式中，内存地址寄存器用于存放数据从设备传送到内存的目标地址，或从内存传到设备时内存的源地址。"
+  },
+  {
+    "id": "ch7-6",
+    "ch": "ch7",
+    "q": "SPOOLing技术的主要作用是什么？",
+    "opts": [
+      "提高CPU的利用率",
+      "将独占设备改造成共享设备",
+      "减少内存的使用",
+      "加速I/O设备的访问速度"
+    ],
+    "ans": 1,
+    "ex": "SPOOLing技术的主要作用是将独占设备改造成共享设备，通过模拟独占设备的操作，使得多个用户可以同时使用该设备。"
+  },
+  {
+    "id": "ch7-7",
+    "ch": "ch7",
+    "q": "设备驱动程序的主要功能不包括以下哪一项？",
+    "opts": [
+      "接收来自上层软件的抽象读写请求",
+      "向I/O设备的控制/状态寄存器发出控制命令",
+      "管理内存中的数据",
+      "处理来自设备的中断"
+    ],
+    "ans": 2,
+    "ex": "设备驱动程序的主要功能包括接收来自上层软件的抽象读写请求，向I/O设备的控制/状态寄存器发出控制命令，以及处理来自设备的中断。管理内存中的数据不是设备驱动程序的主要功能。"
+  },
+  {
+    "id": "ch7-8",
+    "ch": "ch7",
+    "q": "下列哪种磁盘调度算法可能导致“饥饿”现象？",
+    "opts": [
+      "先来先服务(FCFS)",
+      "最短寻道时间优先(SSTF)",
+      "扫描算法(SCAN)",
+      "循环扫描算法(C-SCAN)"
+    ],
+    "ans": 1,
+    "ex": "最短寻道时间优先(SSTF)算法可能导致“饥饿”现象，因为它总是优先满足寻道时间短的进程，可能导致某些进程长时间得不到服务。"
+  },
+  {
+    "id": "ch7-9",
+    "ch": "ch7",
+    "q": "RAID 0的主要特点是什么？",
+    "opts": [
+      "具有磁盘镜像功能",
+      "采用并行传输方式，提高传输速度",
+      "具有容错技术",
+      "磁盘利用率只有50%"
+    ],
+    "ans": 1,
+    "ex": "RAID 0的主要特点是采用并行传输方式，将各个磁盘条带中的数据同时向内存中传输，从而提高传输速度。它不具有磁盘镜像功能，也不具有容错技术，磁盘利用率接近100%。"
+  },
+  {
+    "id": "ch7-10",
+    "ch": "ch7",
+    "q": "在I/O控制方式中，哪种方式的数据传输速度最高？",
+    "opts": [
+      "程序直接控制方式",
+      "中断驱动方式",
+      "DMA控制方式",
+      "通道控制方式"
+    ],
+    "ans": 3,
+    "ex": "在I/O控制方式中，通道控制方式的数据传输速度最高，因为它建立独立的I/O操作，数据的传送能独立于CPU，并且有关I/O操作的组织、管理及结束也尽量独立。"
+  },
+  {
+    "id": "ch7-11",
+    "ch": "ch7",
+    "q": "下列哪种设备属于块设备？",
+    "opts": [
+      "键盘",
+      "打印机",
+      "磁盘",
+      "显示器"
+    ],
+    "ans": 2,
+    "ex": "磁盘属于块设备，它可寻址、速度高、随机访问，I/O采用DMA。键盘、打印机和显示器属于字符设备，它们速度低、不可寻址，I/O采用中断驱动。"
+  },
+  {
+    "id": "ch7-12",
+    "ch": "ch7",
+    "q": "设备独立性的主要优点是什么？",
+    "opts": [
+      "提高CPU的利用率",
+      "设备分配时的灵活性",
+      "减少内存的使用",
+      "加速I/O设备的访问速度"
+    ],
+    "ans": 1,
+    "ex": "设备独立性的主要优点是设备分配时的灵活性，它使得用户程序独立于具体物理设备，提高了设备分配的灵活性和I/O重定向的能力。"
+  },
+  {
+    "id": "ch7-13",
+    "ch": "ch7",
+    "q": "在磁盘管理中，减少磁盘访问时间的方法不包括以下哪一项？",
+    "opts": [
+      "优化磁盘调度算法",
+      "增加磁盘转速",
+      "减少磁盘容量",
+      "采用磁盘高速缓存"
+    ],
+    "ans": 2,
+    "ex": "减少磁盘访问时间的方法包括优化磁盘调度算法、增加磁盘转速和采用磁盘高速缓存等。减少磁盘容量并不能直接减少磁盘访问时间，反而可能降低存储效率。"
+  },
+  {
+    "id": "ch7-14",
+    "ch": "ch7",
+    "q": "下列哪种缓冲管理方式可以最大限度地提高CPU和I/O设备之间的并行性？",
+    "opts": [
+      "单缓冲",
+      "双缓冲",
+      "循环缓冲",
+      "缓冲池"
+    ],
+    "ans": 3,
+    "ex": "缓冲池可以最大限度地提高CPU和I/O设备之间的并行性，因为它采用了公用缓冲池的方式，提高了缓冲区的利用率，并且支持多个进程同时使用缓冲区。"
+  },
+  {
+    "id": "ch7-15",
+    "ch": "ch7",
+    "q": "在设备分配中，安全分配方式的主要特点是什么？",
+    "opts": [
+      "允许进程在未获得设备时继续执行",
+      "在进程获得设备前一直阻塞",
+      "允许进程在设备使用期间访问其他设备",
+      "不需要为设备分配建立数据结构"
+    ],
+    "ans": 1,
+    "ex": "安全分配方式的主要特点是在进程获得设备前一直阻塞，直到设备可用为止。这种方式可以避免死锁的发生，但可能导致进程等待时间较长。"
+  },
+  {
+    "id": "ch7-16",
+    "ch": "ch7",
+    "q": "下列哪种磁盘调度算法考虑了磁头的当前移动方向？",
+    "opts": [
+      "先来先服务(FCFS)",
+      "最短寻道时间优先(SSTF)",
+      "扫描算法(SCAN)",
+      "循环扫描算法(C-SCAN)"
+    ],
+    "ans": 2,
+    "ex": "扫描算法(SCAN)考虑了磁头的当前移动方向，它不仅考虑要访问的磁道与当前磁盘的距离，更优先考虑磁头的当前移动方向，因此也被称为电梯调度算法。"
+  },
+  {
+    "id": "ch7-17",
+    "ch": "ch7",
+    "q": "在I/O系统中，设备驱动程序的位置是什么？",
+    "opts": [
+      "用户层",
+      "操作系统内核层",
+      "硬件层",
+      "应用层"
+    ],
+    "ans": 1,
+    "ex": "在I/O系统中，设备驱动程序位于操作系统内核层，它负责接收来自上层软件的抽象读写请求，并向I/O设备的控制/状态寄存器发出控制命令。"
+  },
+  {
+    "id": "ch7-18",
+    "ch": "ch7",
+    "q": "下列哪种技术可以提高I/O速度？",
+    "opts": [
+      "SPOOLing技术",
+      "虚拟内存技术",
+      "页面置换算法",
+      "进程调度算法"
+    ],
+    "ans": 0,
+    "ex": "SPOOLing技术可以提高I/O速度，它通过将低速I/O设备上的操作演变成对输入井或输出井中数据的存取，从而提高了I/O操作的效率。"
+  },
+  {
+    "id": "ch7-19",
+    "ch": "ch7",
+    "q": "在磁盘管理中，如何减少磁盘的访问时间？",
+    "opts": [
+      "增加磁盘转速",
+      "减少磁盘容量",
+      "增加磁盘寻道时间",
+      "采用随机访问方式"
+    ],
+    "ans": 0,
+    "ex": "增加磁盘转速可以减少磁盘的旋转延迟时间，从而减少磁盘的访问时间。减少磁盘容量、增加磁盘寻道时间或采用随机访问方式都不会有效减少磁盘的访问时间。"
+  },
+  {
+    "id": "ch7-20",
+    "ch": "ch7",
+    "q": "下列哪种I/O控制方式需要CPU的干预最少？",
+    "opts": [
+      "程序直接控制方式",
+      "中断驱动方式",
+      "DMA控制方式",
+      "通道控制方式"
+    ],
+    "ans": 3,
+    "ex": "通道控制方式需要CPU的干预最少，它通过建立独立的I/O操作，使数据的传送能独立于CPU，并且有关I/O操作的组织、管理及结束也尽量独立。"
+  },
+  {
+    "id": "ch7-21",
+    "ch": "ch7",
+    "q": "在设备管理中，缓冲池的主要作用是什么？",
+    "opts": [
+      "提高CPU的利用率",
+      "减少内存的使用",
+      "提高缓冲区的利用率",
+      "加速I/O设备的读写速度"
+    ],
+    "ans": 2,
+    "ex": "缓冲池的主要作用是提高缓冲区的利用率，通过公用缓冲池的方式，使得多个进程可以共享缓冲区资源，从而提高缓冲区的利用率和系统的整体性能。"
+  },
+  {
+    "id": "ch7-22",
+    "ch": "ch7",
+    "q": "在磁盘管理中，如何提高磁盘的I/O速度？",
+    "opts": [
+      "增加磁盘转速",
+      "减少磁盘寻道时间",
+      "采用磁盘高速缓存",
+      "所有上述方法"
+    ],
+    "ans": 3,
+    "ex": "提高磁盘的I/O速度可以通过增加磁盘转速、减少磁盘寻道时间和采用磁盘高速缓存等方法来实现。"
+  },
+  {
+    "id": "ch7-23",
+    "ch": "ch7",
+    "q": "在设备管理中，缓冲的主要作用是什么？",
+    "opts": [
+      "提高CPU的利用率",
+      "减少中断CPU的次数",
+      "增加内存的使用",
+      "加速网络传输速度"
+    ],
+    "ans": 1,
+    "ex": "缓冲的主要作用是减少中断CPU的次数，通过引入一个中间层次来缓和CPU与I/O设备间速度不匹配的矛盾。"
+  },
+  {
+    "id": "ch7-24",
+    "ch": "ch7",
+    "q": "下列哪种I/O控制方式的数据传输单位是数据块：(1)程序直接控制方式；(2)中断驱动方式；(3)DMA控制方式；(4)通道控制方式？",
+    "opts": [
+      "(1)、(2)、(3)、(4)",
+      "(2)、(3)、(4)",
+      "(3)、(4)",
+      "仅(4)"
+    ],
+    "ans": 2,
+    "ex": "DMA控制方式和通道控制方式的数据传输单位都是数据块。DMA方式在DMA的控制下完成数据传送，仅在传送数据块的开始和结束时需要CPU的干预；通道方式则通过一系列通道指令来控制数据块的传送。"
+  },
+  {
+    "id": "ch7-25",
+    "ch": "ch7",
+    "q": "下列哪种磁盘阵列级别提供了最高的数据可靠性？",
+    "opts": [
+      "RAID 0",
+      "RAID 1",
+      "RAID 5",
+      "RAID 6"
+    ],
+    "ans": 3,
+    "ex": "RAID 6提供了最高的数据可靠性，它采用了两种不同的奇偶校验计算方法，并保存在两个不同磁盘的不同块中，使得即使有两个包含用户数据的磁盘出现故障，也可以重新生成数据。"
+  },
+  {
+    "id": "ch7-26",
+    "ch": "ch7",
+    "q": "下列哪种设备属于独享设备？",
+    "opts": [
+      "磁盘",
+      "打印机",
+      "键盘",
+      "显示器"
+    ],
+    "ans": 1,
+    "ex": "打印机属于独享设备，因为它在同一时间内只能被一个进程使用。磁盘、键盘和显示器通常属于共享设备，可以被多个进程同时使用（通过时间片轮转等方式）。"
+  },
+  {
+    "id": "ch7-27",
+    "ch": "ch7",
+    "q": "在I/O系统中，设备分配数据结构不包括以下哪一项？",
+    "opts": [
+      "系统设备表(SDT)",
+      "设备控制表(DCT)",
+      "进程控制块(PCB)",
+      "控制器控制表(COCT)"
+    ],
+    "ans": 2,
+    "ex": "在I/O系统中，设备分配数据结构包括系统设备表(SDT)、设备控制表(DCT)、控制器控制表(COCT)和通道控制表(CHCT，虽然题目中未提及，但属于相关概念）。进程控制块(PCB)是进程管理的数据结构，不属于设备分配数据结构。"
+  },
+  {
+    "id": "ch7-28",
+    "ch": "ch7",
+    "q": "下列哪种技术可以实现I/O设备与CPU之间的并行操作？",
+    "opts": [
+      "缓冲技术",
+      "虚拟内存技术",
+      "进程调度技术",
+      "内存管理技术"
+    ],
+    "ans": 0,
+    "ex": "缓冲技术可以实现I/O设备与CPU之间的并行操作，通过引入缓冲区来缓和CPU与I/O设备间速度不匹配的矛盾，提高系统的整体效率。"
+  },
+  {
+    "id": "ch7-29",
+    "ch": "ch7",
+    "q": "在设备管理中，设备分配的主要依据是什么？",
+    "opts": [
+      "设备的物理地址",
+      "设备的逻辑地址",
+      "设备的类型号和相对设备号",
+      "设备的访问权限"
+    ],
+    "ans": 2,
+    "ex": "设备分配的主要依据是设备的类型号和相对设备号。操作系统为每类设备规定一个编号（设备类型号），用户程序使用系统规定的设备类型号以及用户自己规定的相对设备号向操作系统提出设备申请，操作系统再将其转换成系统中的绝对设备号为其分配设备。"
+  },
+  {
+    "id": "ch7-30",
+    "ch": "ch7",
+    "q": "下列哪种I/O控制方式需要CPU的频繁干预？",
+    "opts": [
+      "程序直接控制方式",
+      "中断驱动方式",
+      "DMA控制方式",
+      "通道控制方式"
+    ],
+    "ans": 0,
+    "ex": "程序直接控制方式需要CPU的频繁干预，因为CPU与外设只能串行工作，且CPU在一段时间内只能与一台外设交换数据信息。中断驱动方式、DMA控制方式和通道控制方式都减少了CPU的干预。"
+  },
+  {
+    "id": "ch7-31",
+    "ch": "ch7",
+    "q": "下列哪种I/O控制方式适用于高速外设：(1)程序直接控制方式；(2)中断驱动方式；(3)DMA控制方式；(4)通道控制方式？",
+    "opts": [
+      "(1)、(2)、(3)、(4)",
+      "(2)、(3)、(4)",
+      "(3)、(4)",
+      "仅(4)"
+    ],
+    "ans": 2,
+    "ex": "DMA控制方式和通道控制方式都适用于高速外设。DMA方式以数据块为基本单位进行数据传送，适用于高速外设；通道方式则通过一系列通道指令构成通道程序，实现对一组数据块的独立操作，也适用于高速外设。"
+  },
+  {
+    "id": "ch7-32",
+    "ch": "ch7",
+    "q": "下列哪种技术可以实现I/O设备的重定向？",
+    "opts": [
+      "SPOOLing技术",
+      "缓冲技术",
+      "设备独立性技术",
+      "虚拟内存技术"
+    ],
+    "ans": 2,
+    "ex": "设备独立性技术可以实现I/O设备的重定向，它使得用户程序独立于具体物理设备，通过逻辑设备表实现逻辑设备到物理设备的转换。 填空题 实验10文件与目录管理 实验12用户与文件的权限管理 相关命令10个 实验题 1.假设一个进程在逻辑地址空间中有以下页面引用字符串：2, 3, 2, 1, 5, 2, 4, 5, 3, 2, 5, 2。系统为进程分配了3个物理页框。请使用最佳置换算法（OPT）确定页面置换的次数，并列出页面引用过程中物理页框的内容。 答案： Optimal置换算法会选择在未来最长时间内不会被引用的页面进行置换。 步骤 | 引用 | 置换 | 页框内容 1 | 2 | - | 2,-,- 2 | 3 | - | 2,3,- 3 | 2 | - | 2,3,- 4 | 1 | - | 2,3,1 5 | 5 | 1 | 2,3,5 6 | 2 | - | 2,3,5 7 | 4 | 2 | 4,3,5 8 | 5 | - | 4,3,5 9 | 3 | - | 4,3,5 10 | 2 | 4 | 2,3,5 11 | 5 | - | 2,3,5 12 | 2 | - | 2,3,5 页面置换次数为3次。 2.假设一个进程在逻辑地址空间中有以下页面引用字符串：2, 3, 2, 1, 5, 2, 4, 5, 3, 2, 5, 2。系统为进程分配了3个物理页框。请使用先进先出置换算法（FIFO）确定页面置换的次数，并列出页面引用过程中物理页框的内容。 答案： 先进先出置换算法会总是淘汰最先进入内存的页面进行置换。 步骤 | 引用 | 置换 | 页框内容 1 | 2 | - | 2,-,- 2 | 3 | - | 2,3,- 3 | 2 | - | 2,3,- 4 | 1 | - | 2,3,1 5 | 5 | 2 | 5,3,1 6 | 2 | 3 | 5,2,1 7 | 4 | 1 | 5,2,4 8 | 5 | - | 5,2,4 9 | 3 | 5 | 3,2,4 10 | 2 | - | 3,2,4 11 | 5 | 2 | 3,5,4 12 | 2 | 4 | 3,5,2 页面置换次数为6次。 3.假设一个进程在逻辑地址空间中有以下页面引用字符串：2, 3, 2, 1, 5, 2, 4, 5, 3, 2, 5, 2。系统为进程分配了3个物理页框。请使用最近最久未使用置换算法（LRU）确定页面置换的次数，并列出页面引用过程中物理页框的内容。 答案： 最近最久未使用置换算法以过去的行为预测未来，将“最近最久未使用”的页作为淘汰的条件。 步骤 | 引用 | 置换 | 页框内容 1 | 2 | - | 2,-,- 2 | 3 | - | 2,3,- 3 | 2 | - | 2,3,- 4 | 1 | - | 2,3,1 5 | 5 | 3 | 2,5,1 6 | 2 | - | 2,5,1 7 | 4 | 1 | 2,5,4 8 | 5 | - | 2,5,4 9 | 3 | 2 | 3,5,4 10 | 2 | 4 | 3,5,2 11 | 5 | - | 3,5,2 12 | 2 | - | 3,5,2 页面置换次数为4次。 计算题 第四章存储管理 1.在采用页式存储管理的系统中，逻辑地址0B2C（H）对应的页面号为2，页面大小为1024B，页面2在物理内存中的块号为5。请计算逻辑地址0B2C（H）对应的物理地址。 答： 转换逻辑地址到十进制： 逻辑地址0B2C（H）转换为十进制为0×163+B×162+2×161+C×160=2860（D）。 计算页面号和页内偏移： 页面号P=逻辑地址/页面大小=2860/1024=2 页内偏移W=逻辑地址mod页面大小=2860 mod 1024=812 计算物理地址： 物理地址=物理块号×页面大小+页内偏移 =5×1024+812 =5932（D） 转换物理地址到十六进制： 物理地址5932（D）转换为十六进制为172C（H）。"
+  }
+];
+/* ==== DATA:CHOICE:END ==== */
+/* ==== DATA:FILL:BEGIN ==== */
+BANK.fill = [
+  {
+    id: "f1", ch: "ch5",
+    q: "把逻辑地址转换成物理地址的过程称为 ______；在程序执行时进行地址变换的是 ______ 重定位。",
+    ans: [["重定位", "地址重定位"], ["动态"]],
+    ex: "静态重定位在程序装入前一次完成，程序不能再移动；动态重定位在每次访问前由硬件完成，程序可在内存中移动。"
+  },
+  {
+    id: "f2", ch: "ch5",
+    q: "页式存储管理中，逻辑地址分为 ______ 和 ______ 两部分。",
+    ans: [["页号"], ["页内偏移", "页内位移", "页内地址", "偏移量"]],
+    ex: "页号用于查页表得到物理块号，页内偏移直接照搬，因此页的大小通常是 2 的整数次幂。"
+  },
+  {
+    id: "f3", ch: "ch5",
+    q: "为提高页式地址变换速度，在地址变换机构中增设 ______，又称 TLB。",
+    ans: [["快表", "翻译后备缓冲器", "TLB", "联想寄存器"]],
+    ex: "快表存放最近用过的页表项，命中时不必再访问内存中的页表，一次访存即可取数。"
+  },
+  {
+    id: "f4", ch: "ch5",
+    q: "段式存储管理的地址空间是 ______ 维的，段的长度由 ______ 决定。",
+    ans: [["二", "2", "两"], ["逻辑信息长度", "用户需求", "程序逻辑", "逻辑信息的长度"]],
+    ex: "访问一个地址要给出段名和段内地址，所以是二维；段是逻辑单位，长度由程序本身的逻辑结构决定。"
+  },
+  {
+    id: "f5", ch: "ch5",
+    q: "可变分区中，首次适应算法的空闲分区链按地址 ______ 排列；最佳适应算法按分区大小 ______ 排列。",
+    ans: [["递增", "由小到大"], ["递增", "由小到大"]],
+    ex: "首次适应从低地址找第一个够用的分区；最佳适应从小到大找第一个够用的分区，容易留下大量小碎片。"
+  },
+  {
+    id: "f6", ch: "ch5",
+    q: "段页式存储管理的地址变换顺序是：先 ______ 变换，再 ______ 变换。",
+    ans: [["段式", "段"], ["页式", "页"]],
+    ex: "先由段号查段表得到该段页表的起始地址，再由段内页号查页表得到物理块号，最后拼接页内偏移。"
+  },
+  {
+    id: "f7", ch: "ch6",
+    q: "虚拟存储器的四个特征是 ______、______、______、______。",
+    ans: [["离散性"], ["多次性"], ["对换性"], ["虚拟性"]],
+    w: "5em",
+    ex: "离散性指不必连续存放；多次性指作业分多次调入；对换性指运行中可换进换出；虚拟性指逻辑上扩充内存。"
+  },
+  {
+    id: "f8", ch: "ch6",
+    q: "请求页式的页表项在基本页表之外，还增加了 ______、______、______ 和 ______。",
+    ans: [["状态位", "状态位P", "存在位"], ["访问字段", "访问位", "访问字段A"], ["修改位", "修改位M", "脏位"], ["外存地址", "外存地址项"]],
+    w: "6em",
+    ex: "状态位判断是否在内存，访问字段供置换算法参考，修改位决定换出时是否要写回，外存地址用于缺页时调入。"
+  },
+  {
+    id: "f9", ch: "ch6",
+    q: "访问某页时发现状态位 P=0，便产生一次 ______ 中断；一条指令执行期间可能发生 ______ 次缺页中断。",
+    ans: [["缺页"], ["多", "若干", "多"]],
+    ex: "缺页中断在指令执行期间产生并处理，且一条指令可能跨页、多次缺页，这是它区别于一般中断的两大特点。"
+  },
+  {
+    id: "f10", ch: "ch6",
+    q: "页面调入策略分为 ______ 和 ______；其中前者是发生缺页时才把所缺页调入。",
+    ans: [["请调", "请求调入", "请调策略"], ["预调", "预调策略", "预先调入"]],
+    ex: "请调实现简单、内存利用率高；预调利用局部性一次调入相邻页，适合进程首次装入。"
+  },
+  {
+    id: "f11", ch: "ch6",
+    q: "抖动（颠簸）是指 ______ 急剧上升、CPU 利用率明显下降的现象。",
+    ans: [["缺页率", "缺页中断率", "页面置换频率"]],
+    ex: "多道程度过高，每个进程分到的物理块太少，刚换出又立刻要访问，大量时间耗在换页上。"
+  },
+  {
+    id: "f12", ch: "ch6",
+    q: "OPT 淘汰未来 ______ 不再使用的页；FIFO 淘汰 ______ 进入内存的页；LRU 淘汰 ______ 未使用的页。",
+    ans: [["最长时间内", "最久", "最长时间", "永远"], ["最先", "最早"], ["最近最久", "最久"]],
+    w: "6em",
+    ex: "OPT 是理论最优但无法实现；FIFO 实现简单但可能出现 Belady 异常；LRU 用过去预测未来，性能接近 OPT。"
+  },
+  {
+    id: "f13", ch: "ch7",
+    q: "磁盘访问时间由 ______ 时间、______ 时间和 ______ 时间三部分组成。",
+    ans: [["寻道"], ["旋转延迟", "旋转"], ["传输", "传送", "数据传送"]],
+    ex: "寻道是磁头移动到目标磁道，旋转延迟是等待目标扇区转到磁头下，传输是实际读写数据。"
+  },
+  {
+    id: "f14", ch: "ch7",
+    q: "平均旋转延迟取转一周时间的 ______，即 Tr = ______（r 为每秒转数）。",
+    ans: [["一半", "1/2"], ["1/(2r)", "1/2r", "0.5/r"]],
+    ex: "目标扇区平均要等半圈才到磁头下，一周时间为 1/r，故平均延迟为 1/(2r)。"
+  },
+  {
+    id: "f15", ch: "ch7",
+    q: "SCAN 算法又称 ______ 调度算法；C-SCAN 规定磁头 ______ 移动，到端点后直接返回另一端。",
+    ans: [["电梯"], ["单向", "只向一个方向", "一个方向"]],
+    ex: "SCAN 先看方向再看距离，像电梯上下运行；C-SCAN 只单向服务，使各磁道等待更均匀。"
+  },
+  {
+    id: "f16", ch: "ch7",
+    q: "DMA 控制器有 CR、MAR、DR、DC 四个寄存器，其中 DC 是 ______，用来存放本次还要读写的 ______。",
+    ans: [["数据计数器", "计数器"], ["字节数", "数据字节数", "字节"]],
+    ex: "CR（Command Register）是命令/控制寄存器，存放控制命令和状态；MAR（Memory Address Register）是内存地址寄存器，存放本次读写的内存地址；DR（Data Register）是数据寄存器，暂存传送的数据；DC（Data Counter）是数据计数器，存放本次还要读写的字节数，每传一个字节减 1，减到 0 表示整块传完。"
+  },
+  {
+    id: "f17", ch: "ch7",
+    q: "通道指令中 P=1 表示 ______；R=1 表示该指令处理的数据是最后一个 ______。",
+    ans: [["通道程序结束", "通道程序最后一条指令", "程序结束"], ["记录"]],
+    ex: "P 是通道程序结束位，R 是记录结束位；P=0、R=1 表示一个记录结束但通道程序还没完。"
+  },
+  {
+    id: "f18", ch: "ch7",
+    q: "SPOOLing 又称 ______ 技术，它把打印机这类 ______ 设备改造成可同时供多个用户使用的共享设备。",
+    ans: [["假脱机"], ["独享", "独占", "独占型"]],
+    ex: "SPOOLing 用磁盘上的输入井/输出井加输入输出进程模拟独占设备，用户感觉自己独占了一台打印机。"
+  },
+  {
+    id: "f19", ch: "exp10",
+    q: "显示当前工作目录用 ______；以长格式列出全部文件（含隐藏文件）用 ______。",
+    ans: [["pwd"], ["ls -al", "ls -la", "ls -l -a", "ls -a -l", "ls -alh"]],
+    w: "8em",
+    ex: "pwd = print working directory；ls 的 -a 显示隐藏文件，-l 显示权限、属主、大小等详细信息。"
+  },
+  {
+    id: "f20", ch: "exp10",
+    q: "进入上一级目录用 ______；回到当前用户主目录用 ______。",
+    ans: [["cd ..", "cd.."], ["cd ~", "cd", "cd $HOME"]],
+    w: "7em",
+    ex: ".. 表示父目录，~ 表示当前用户主目录；只敲 cd 也等价于 cd ~。"
+  },
+  {
+    id: "f21", ch: "exp10",
+    q: "递归创建多级目录 /home/stu/a/b 用 ______；删除非空目录及其内容用 ______。",
+    ans: [["mkdir -p /home/stu/a/b", "mkdir -p ~/a/b"], ["rm -r", "rm -rf", "rm -r 目录名"]],
+    w: "11em",
+    ex: "mkdir 的 -p 会自动创建缺失的父目录且目录已存在时不报错；rmdir 只能删空目录，非空目录要用 rm -r。"
+  },
+  {
+    id: "f22", ch: "exp10",
+    q: "复制目录时必须给 cp 加上 ______ 选项；移动文件或给文件改名用 ______ 命令。",
+    ans: [["-r", "-R", "-a"], ["mv"]],
+    ex: "cp 默认只复制文件，复制目录要递归（-r）；mv 既能把文件移到别处，也能在同目录下改名。"
+  },
+  {
+    id: "f23", ch: "exp10",
+    q: "创建一个空文件用 ______；统计文件的行数用 ______。",
+    ans: [["touch"], ["wc -l", "wc"]],
+    w: "7em",
+    ex: "touch 在文件不存在时创建空文件，存在时只更新时间戳；wc -l 输出行数，-w 词数，-c 字节数。"
+  },
+  {
+    id: "f24", ch: "exp10",
+    q: "按文件名查找文件用 ______ 命令；查看文件是文本、目录还是可执行文件用 ______ 命令。",
+    ans: [["find"], ["file"]],
+    ex: "find 按路径、名称、大小、时间等条件查找，如 find . -name '*.c'；file 根据文件头判断类型。"
+  },
+  {
+    id: "f25", ch: "exp12",
+    q: "文件权限中 r、w、x 对应的数字分别是 ______、______、______。",
+    ans: [["4"], ["2"], ["1"]],
+    w: "4em",
+    ex: "读 4、写 2、执行 1，把一组三位相加就得到该组权限，如 rwx=7、r-x=5、rw-=6。"
+  },
+  {
+    id: "f26", ch: "exp12",
+    q: "chmod 755 文件 表示：属主 ______、属组 ______、其他用户 ______。",
+    ans: [["rwx", "读写执行", "7", "读写执行"], ["r-x", "rx", "读执行", "5"], ["r-x", "rx", "读执行", "5"]],
+    w: "6em",
+    ex: "7=4+2+1 即 rwx，5=4+1 即 r-x；所以 755 是属主可读写执行，同组和其他人只能读和执行。"
+  },
+  {
+    id: "f27", ch: "exp12",
+    q: "修改文件属主用 ______ 命令；修改文件属组用 ______ 命令。",
+    ans: [["chown"], ["chgrp"]],
+    ex: "chown 用户名 文件 改属主，chown 用户:组 文件 可同时改；chgrp 组名 文件 只改属组，目录加 -R 递归。"
+  },
+  {
+    id: "f28", ch: "exp12",
+    q: "新建用户用 ______ 命令；为新用户设置密码用 ______ 命令；切换用户用 ______ 命令。",
+    ans: [["useradd", "adduser"], ["passwd"], ["su", "su -"]],
+    w: "6em",
+    ex: "useradd tom 创建用户，passwd tom 设置密码，su - tom 切换并加载对方环境变量。"
+  },
+  {
+    id: "f29", ch: "exp12",
+    q: "查看当前登录用户名用 ______；以超级用户身份执行单条命令用 ______。",
+    ans: [["whoami", "id -un"], ["sudo"]],
+    ex: "whoami 输出当前有效用户名；sudo 命令 临时提权执行，需输入自己的密码。"
+  },
+  {
+    id: "f30", ch: "exp12",
+    q: "ls -l 输出第一列首字符为 d 表示 ______，为 - 表示 ______；新建文件的默认权限由 ______ 决定。",
+    ans: [["目录", "文件夹"], ["普通文件", "文件"], ["umask", "权限掩码"]],
+    w: "6em",
+    ex: "首字符 d=directory、-=普通文件、l=符号链接；umask 常见 022，新建文件默认 644、目录 755。"
+  },
+  {
+    id: "f31", ch: "exp12",
+    q: "Linux 用户账号信息存放在 ______ 文件中，加密后的密码存放在 ______ 文件中。",
+    ans: [["/etc/passwd"], ["/etc/shadow"]],
+    w: "9em",
+    ex: "/etc/passwd 对所有用户可读，只存占位 x；真正的密码散列在只有 root 可读的 /etc/shadow 中。"
+  }
+];
+/* ==== DATA:FILL:END ==== */
+/* ==== DATA:CALC:BEGIN ==== */
+BANK.calc = [
+  {
+    id: "k1", ch: "ch5",
+    q: "某页式系统页面大小为 1024 B，逻辑地址 0B2C(H) 的页号为 2，页面 2 对应的物理块号为 5。求该逻辑地址对应的物理地址。",
+    given: ["页面大小 = 1024 B", "逻辑地址 = 0B2C(H)", "页号 P = 2，物理块号 = 5"],
+    ask: ["逻辑地址的十进制值", "页内偏移 W", "物理地址（十进制与十六进制）"],
+    formula: [
+      ["十六进制转十进制", "0B2C(H) = 0×16³ + 11×16² + 2×16 + 12"],
+      ["页号与偏移", "P = 逻辑地址 ÷ 页面大小（取整），W = 逻辑地址 mod 页面大小"],
+      ["物理地址", "物理地址 = 物理块号 × 页面大小 + 页内偏移 W"]
+    ],
+    rules: [
+      "页面大小是 2 的整数次幂时，可直接按二进制位切分：1024 B = 2¹⁰，低 10 位是偏移，高位是页号。",
+      "页内偏移在地址变换中保持不变，只把页号换成物理块号。",
+      "十六进制与十进制换算要逐位加权，B 表示 11、C 表示 12。"
+    ],
+    steps: [
+      "**转十进制**：0B2C(H) = 0×4096 + 11×256 + 2×16 + 12 = 0 + 2816 + 32 + 12 = **2860**。",
+      "**求页号**：2860 ÷ 1024 = 2，余 812，所以 P = 2、W = **812**，与题给页号一致。",
+      "**算物理地址**：5 × 1024 + 812 = 5120 + 812 = **5932**。",
+      "**转十六进制**：5932 ÷ 16 = 370 余 12(C)；370 ÷ 16 = 23 余 2；23 ÷ 16 = 1 余 7；1 ÷ 16 = 0 余 1，倒序得 **172C(H)**。",
+      "**核对**：物理块号 5 对应二进制 101，拼上 10 位偏移 1100101100，得到 1011100101100₂ = 5932，换算无误。"
+    ],
+    ans: "物理地址 = 5932(D) = 172C(H)",
+    fig: "addr",
+    cap: "页式地址变换：页号换块号，页内偏移不变"
+  },
+  {
+    id: "k2", ch: "ch6",
+    q: "页面引用串为 2, 3, 2, 1, 5, 2, 4, 5, 3, 2, 5, 2，进程分到 3 个物理块。用最佳置换算法 OPT 求置换次数，并写出各步物理块内容。",
+    given: ["引用串：2, 3, 2, 1, 5, 2, 4, 5, 3, 2, 5, 2", "物理块数 = 3", "初始 3 块全空"],
+    ask: ["每次缺页时淘汰哪一页", "页面置换次数", "最终 3 个物理块的内容"],
+    formula: [
+      ["缺页判定", "所访问页不在物理块中即缺页；有空闲块时直接放入，不算置换"],
+      ["OPT 淘汰规则", "在缺页时，淘汰「未来最长时间内不再被访问」的页"],
+      ["置换次数", "缺页次数 − 初始装入次数（装入空闲块不计置换）"]
+    ],
+    rules: [
+      "OPT 需要预知未来引用串，现实中无法实现，只用于理论比较。",
+      "若某页以后再也不被访问，它的「下次使用距离」视为无穷大，优先淘汰。",
+      "只在缺页且无空闲块时才算一次置换；命中不置换。",
+      "物理块内容写成集合即可，块内顺序不影响结果。"
+    ],
+    steps: [
+      "2：缺页，放入 → {2}",
+      "3：缺页，放入 → {2,3}",
+      "2：命中 → {2,3}",
+      "1：缺页，有空块，放入 → {2,3,1}（装填，不计置换）",
+      "5：缺页，无空块。未来序列 2,4,5,3,2,5,2 中，1 再也不会出现 → 淘汰 1 → {2,3,5}，第 1 次置换",
+      "2：命中 → {2,3,5}",
+      "4：缺页。未来 5,3,2,5,2 中，2 最晚（第 10 步）才用，3 在第 9 步用，5 下一步就用 → 淘汰 2 → {4,3,5}，第 2 次置换",
+      "5：命中；3：命中 → {4,3,5}",
+      "2：缺页。未来只剩 5,2，4 不再使用 → 淘汰 4 → {2,3,5}，第 3 次置换",
+      "5：命中；2：命中 → {2,3,5}",
+      "**结论**：共缺页 6 次，其中 3 次装入空闲块，置换 **3 次**。"
+    ],
+    ans: "置换 3 次，依次淘汰 1、2、4；最终物理块为 {2, 3, 5}",
+    fig: "algoBars",
+    cap: "三种置换算法在同一引用串下的缺页次数对比"
+  },
+  {
+    id: "k3", ch: "ch6",
+    q: "引用串仍为 2, 3, 2, 1, 5, 2, 4, 5, 3, 2, 5, 2，3 个物理块。用先进先出算法 FIFO 求置换次数与各步物理块内容。",
+    given: ["引用串：2, 3, 2, 1, 5, 2, 4, 5, 3, 2, 5, 2", "物理块数 = 3", "按进入内存的先后排队，队首页被淘汰"],
+    ask: ["每次置换淘汰哪一页", "页面置换次数", "最终物理块内容"],
+    formula: [
+      ["FIFO 淘汰规则", "淘汰最早进入内存的页（队首）"],
+      ["队列维护", "新页入队尾；命中不改变队列顺序"],
+      ["置换次数", "缺页且无空闲块时计数一次"]
+    ],
+    rules: [
+      "FIFO 只看进入时间，不看访问频率，可能把常用页换出。",
+      "命中时队列顺序不变，这是与 LRU 的关键区别。",
+      "增加物理块数缺页反而可能增多，称为 Belady 异常。",
+      "按队列顺序写物理块内容更直观，集合相同但顺序不同。"
+    ],
+    steps: [
+      "2、3、1 依次装入 → 队列 [2,3,1]（前 4 步：2、3、2 命中、1 装入）",
+      "5：淘汰队首 2 → [3,1,5]，第 1 次",
+      "2：淘汰 3 → [1,5,2]，第 2 次",
+      "4：淘汰 1 → [5,2,4]，第 3 次",
+      "5：命中；3：淘汰 5 → [2,4,3]，第 4 次",
+      "2：命中；5：淘汰 2 → [4,3,5]，第 5 次",
+      "2：淘汰 4 → [3,5,2]，第 6 次",
+      "**结论**：共缺页 9 次，置换 **6 次**，最终物理块为 {3,5,2}。"
+    ],
+    ans: "置换 6 次，依次淘汰 2、3、1、5、2、4；最终物理块为 {3, 5, 2}",
+    fig: "algoBars"
+  },
+  {
+    id: "k4", ch: "ch6",
+    q: "引用串仍为 2, 3, 2, 1, 5, 2, 4, 5, 3, 2, 5, 2，3 个物理块。用最近最久未使用算法 LRU 求置换次数与各步物理块内容。",
+    given: ["引用串：2, 3, 2, 1, 5, 2, 4, 5, 3, 2, 5, 2", "物理块数 = 3", "每次访问都更新该页的「最近使用时刻」"],
+    ask: ["每次置换淘汰哪一页", "页面置换次数", "最终物理块内容"],
+    formula: [
+      ["LRU 淘汰规则", "淘汰上一次使用时刻离当前最远的页"],
+      ["命中处理", "命中时把该页移到「最近使用」一端"],
+      ["置换次数", "缺页且无空闲块时计数一次"]
+    ],
+    rules: [
+      "LRU 用过去预测未来，依据局部性原理，性能接近 OPT。",
+      "与 FIFO 的区别：命中也会改变淘汰顺序。",
+      "实现可用栈或链表，每次访问把页移到栈顶，栈底即淘汰对象。",
+      "LRU 不会出现 Belady 异常。"
+    ],
+    steps: [
+      "2 装入、3 装入、2 命中（2 变为最近使用）→ 使用顺序 3 < 2",
+      "1 装入 → {2,3,1}，使用顺序 3 < 2 < 1",
+      "5：缺页，最久未用是 3 → 淘汰 3 → {2,1,5}，第 1 次",
+      "2：命中 → {2,1,5}，顺序 1 < 5 < 2",
+      "4：缺页，最久未用是 1 → 淘汰 1 → {2,5,4}，第 2 次",
+      "5：命中 → 顺序 2 < 4 < 5",
+      "3：缺页，最久未用是 2 → 淘汰 2 → {5,4,3}，第 3 次",
+      "2：缺页，最久未用是 4 → 淘汰 4 → {5,3,2}，第 4 次",
+      "5、2 命中 → 最终 {5,3,2}",
+      "**结论**：共缺页 7 次，置换 **4 次**。"
+    ],
+    ans: "置换 4 次，依次淘汰 3、1、2、4；最终物理块为 {5, 3, 2}",
+    fig: "algoBars"
+  },
+  {
+    id: "k5", ch: "ch7",
+    q: "一个磁盘有 1000 个磁道，每磁道 100 个扇区，每扇区 512 B。求整个磁盘的存储容量。",
+    given: ["磁道数 = 1000", "每磁道扇区数 = 100", "每扇区容量 = 512 B"],
+    ask: ["磁盘总容量（字节）", "折算成 MB 约为多少"],
+    formula: [
+      ["总容量", "容量 = 磁道数 × 每磁道扇区数 × 每扇区字节数"],
+      ["单位换算", "1 KB = 1024 B，1 MB = 1024 KB = 1048576 B"]
+    ],
+    rules: [
+      "磁盘容量按「面 × 道 × 扇区 × 扇区大小」计算，本题已把面数折算进磁道数。",
+      "厂商标称容量常用 1 MB = 10⁶ B，操作系统显示常用 2²⁰ B，两者会有差异。",
+      "扇区是磁盘读写的最小单位，通常为 512 B。"
+    ],
+    steps: [
+      "先算一个磁道：100 × 512 = 51200 B = 50 KB。",
+      "再乘磁道数：1000 × 51200 = **51 200 000 B**。",
+      "折算 MB（按 2²⁰）：51 200 000 ÷ 1048576 ≈ **48.83 MB**。",
+      "若按厂商标称 10⁶：约 51.2 MB。"
+    ],
+    ans: "51 200 000 B（约 48.83 MB，按 1 MB = 2²⁰ B）",
+    fig: "diskStruct",
+    cap: "磁道、柱面、扇区的层次关系"
+  },
+  {
+    id: "k6", ch: "ch7",
+    q: "某磁盘转速为 7200 r/min，求它转一周的时间（旋转周期）和平均旋转延迟。",
+    given: ["转速 r = 7200 r/min"],
+    ask: ["转一周需要多少毫秒", "平均旋转延迟是多少毫秒"],
+    formula: [
+      ["旋转周期", "T = 60 / r（r 为每分钟转数，结果单位 s，再乘 1000 得 ms）"],
+      ["平均旋转延迟", "Tr = T / 2"]
+    ],
+    rules: [
+      "r/min 要先除以 60 换成 r/s，再取倒数得到每周秒数。",
+      "平均旋转延迟取半周，因为目标扇区平均要等半圈才转到磁头下。",
+      "转速越高，旋转延迟越小，但寻道时间不一定改善。"
+    ],
+    steps: [
+      "**换单位**：7200 r/min ÷ 60 = 120 r/s。",
+      "**周期**：T = 1 ÷ 120 s = 0.008333 s = **8.333 ms**。",
+      "**平均旋转延迟**：Tr = 8.333 ÷ 2 = **4.167 ms**。",
+      "也可直接用 T = 60 ÷ 7200 × 1000 = 8.333 ms。"
+    ],
+    ans: "旋转周期 ≈ 8.333 ms，平均旋转延迟 ≈ 4.167 ms",
+    fig: "accessTime"
+  },
+  {
+    id: "k7", ch: "ch7",
+    q: "磁盘平均寻道时间 10 ms，转速 7200 r/min，数据传输率 1 MB/s。读取一个 1 KB 的扇区，估计总 I/O 时间。",
+    given: ["平均寻道时间 Ts = 10 ms", "转速 7200 r/min", "传输率 = 1 MB/s", "读取数据量 = 1 KB"],
+    ask: ["平均旋转延迟", "传输时间", "总 I/O 时间"],
+    formula: [
+      ["旋转周期", "T = 60 / r"],
+      ["平均旋转延迟", "Tr = T / 2"],
+      ["传输时间", "Tt = 数据量 ÷ 传输率"],
+      ["总时间", "Ta = Ts + Tr + Tt"]
+    ],
+    rules: [
+      "传输时间用「字节数 ÷ 每秒字节数」，注意单位统一。",
+      "1 KB 按 1024 B、1 MB 按 1024 KB 计算，则 1 KB ÷ 1 MB/s = 1/1024 s ≈ 0.977 ms；若按十进制 1000 则约 1 ms。",
+      "本题沿用课件口径取 1 ms，答案写 ≈15.17 ms。",
+      "平均旋转延迟按半周估算，实际取决于扇区相对磁头的位置。"
+    ],
+    steps: [
+      "**旋转周期**：60 ÷ 7200 = 0.008333 s = 8.333 ms。",
+      "**平均旋转延迟**：8.333 ÷ 2 = 4.167 ms。",
+      "**传输时间**：1 KB ÷ 1 MB/s = 1/1024 s ≈ 0.977 ms（课件取 1 ms）。",
+      "**总时间**：10 + 4.167 + 1 = **15.167 ms ≈ 15.17 ms**。",
+      "**注意**：课件答案写成 15.166 s 是单位笔误，量级应为毫秒。"
+    ],
+    ans: "总 I/O 时间 ≈ 15.17 ms（寻道 10 ms + 旋转 4.167 ms + 传输约 1 ms）",
+    fig: "accessTime"
+  }
+];
+/* ==== DATA:CALC:END ==== */
+/* ==== DATA:CODE:BEGIN ==== */
+BANK.code = [
+  {
+    id: "s1", ch: "exp10",
+    q: "实验 10：在当前用户主目录下递归创建 dir1/dir2 两级目录，并把 /etc/hosts 复制为 dir1/hosts.bak。写出命令。",
+    code: `# 1) 递归创建 ~/dir1/dir2
+# 2) 把 /etc/hosts 复制为 ~/dir1/hosts.bak
+`,
+    hints: [
+      "mkdir 加 -p 才能一次创建多级目录，且目录已存在时不报错。",
+      "cp 的源在前、目标在后；目标写完整路径就不会搞混。",
+      "~ 表示当前用户主目录，等价于 $HOME。"
+    ],
+    ans: `mkdir -p ~/dir1/dir2
+cp /etc/hosts ~/dir1/hosts.bak`,
+    note: "验证：`ls -l ~/dir1 ~/dir1/dir2` 应看到 hosts.bak 与 dir2。\n若父目录已存在，-p 不会报错，这也是它比连续两次 mkdir 更稳妥的原因。"
+  },
+  {
+    id: "s2", ch: "exp10",
+    q: "实验 10：统计 /etc 目录下（不含子目录）以 .conf 结尾的文件有多少个。写出命令。",
+    code: `# 只统计 /etc 本层的 *.conf 文件数量
+`,
+    hints: [
+      "find 的 -maxdepth 1 限制只查本层，不递归子目录。",
+      "文件名匹配用 -name \"*.conf\"，通配符要加引号，避免被 shell 提前展开。",
+      "wc -l 统计行数，每行一个文件路径。"
+    ],
+    ans: `find /etc -maxdepth 1 -name "*.conf" | wc -l`,
+    note: "也可以 `ls /etc/*.conf 2>/dev/null | wc -l`，但没有匹配文件时 ls 会报错，find 更稳。\n若不加 -maxdepth 1，会把子目录里的 .conf 也统计进来。"
+  },
+  {
+    id: "s3", ch: "exp12",
+    q: "实验 12：把 note.txt 的权限设为「属主读写、同组只读、其他人无权限」，用数字法写命令并说明每一位的含义。",
+    code: `# 用三位八进制设置 note.txt 的权限
+`,
+    hints: [
+      "r=4、w=2、x=1，三位分别对应属主、属组、其他。",
+      "属主读写 = 4+2 = 6；同组只读 = 4；其他人无权限 = 0。",
+      "数字法命令格式：chmod XYZ 文件名。"
+    ],
+    ans: `chmod 640 note.txt`,
+    note: "6 = rw-（属主可读可写）\n4 = r--（同组只读）\n0 = ---（其他人无任何权限）\n验证：`ls -l note.txt` 第一列应显示 -rw-r-----。"
+  },
+  {
+    id: "s4", ch: "exp12",
+    q: "实验 12：把 project 目录及其内部所有文件和子目录的属主改为 alice、属组改为 dev。写出命令。",
+    code: `# 递归修改 project 的属主与属组
+`,
+    hints: [
+      "chown 可以同时写「用户:组」，一次改两项。",
+      "目录要加 -R 才能递归到内部所有文件和子目录。",
+      "只有 root（或 sudo）才能把文件送给别的用户。"
+    ],
+    ans: `sudo chown -R alice:dev project`,
+    note: "验证：`ls -l project` 应显示 alice dev。\n若只改属组，也可用 `chgrp -R dev project`；只改属主则去掉冒号和组名。"
+  },
+  {
+    id: "s5", ch: "exp12",
+    q: "实验 12：新建用户 tom 并设置密码，然后创建 /data 目录并把它的属主改为 tom。写出命令序列。",
+    code: `# 1) 新建用户 tom
+# 2) 为 tom 设置密码
+# 3) 创建 /data
+# 4) 把 /data 的属主改为 tom
+`,
+    hints: [
+      "useradd 只建账号，密码要再用 passwd 设置。",
+      "创建根目录下的目录需要 sudo。",
+      "chown tom /data 只改目录本身，若要连内部一起改加 -R。"
+    ],
+    ans: `sudo useradd tom
+sudo passwd tom
+sudo mkdir -p /data
+sudo chown tom /data`,
+    note: "验证：`id tom` 看用户是否存在，`ls -ld /data` 看属主是否为 tom。\n不同发行版也可能用 adduser，交互式引导更友好。"
+  },
+  {
+    id: "s6", ch: "exp12",
+    q: "实验 12：用符号法给脚本 run.sh 增加属主的执行权限，然后查看权限确认。写出命令。",
+    code: `# 1) 给属主增加执行权限
+# 2) 查看 run.sh 的权限
+`,
+    hints: [
+      "符号法格式：chmod 对象+权限 文件，对象 u=属主、g=属组、o=其他、a=全部。",
+      "增加用 +，取消用 -，设定用 =。",
+      "查看权限用 ls -l。"
+    ],
+    ans: `chmod u+x run.sh
+ls -l run.sh`,
+    note: "若希望所有用户都能执行，用 `chmod +x run.sh`（等价 a+x）。\n执行脚本还要求有读权限，否则解释器读不到内容。"
+  },
+  {
+    id: "s7", ch: "exp10",
+    q: "实验 10：把当前目录下所有 .log 文件移动到 archive 目录；archive 不存在时先创建。写出命令。",
+    code: `# 1) 确保 archive 目录存在
+# 2) 把所有 .log 文件移进去
+`,
+    hints: [
+      "mkdir -p 可保证目录存在且不报错。",
+      "通配符 *.log 由 shell 展开，没有匹配时会原样传给 mv 导致报错。",
+      "移动多个文件时，目标必须是目录。"
+    ],
+    ans: `mkdir -p archive
+mv *.log archive/`,
+    note: "验证：`ls archive` 应看到所有 .log。\n更稳妥的写法是先判断：`[ -d archive ] || mkdir archive`。"
+  }
+];
+/* ==== DATA:CODE:END ==== */
+</script>
+
+<script>
+/* ============================================================
+   解析配图（内联 SVG，随主题变色）
+   ============================================================ */
+window.FIG = {
+  ioStack: `<div class="figcap">主机 I/O 四级结构：CPU/内存 → 通道 → 设备控制器 → 设备</div>
+  <svg viewBox="0 0 720 250" role="img" aria-label="I/O系统四级结构">
+    <rect class="bx-hl" x="252" y="12" width="216" height="40" rx="6"/>
+    <text class="t" x="300" y="37">CPU + 内存</text>
+    <path class="ln" d="M360 52 L360 82" marker-end="url(#m1)"/>
+    <rect class="bx-hl" x="252" y="86" width="216" height="40" rx="6"/>
+    <text class="t" x="322" y="111">通道</text>
+    <path class="ln" d="M300 126 L140 158" marker-end="url(#m1)"/>
+    <path class="ln" d="M360 126 L360 158" marker-end="url(#m1)"/>
+    <path class="ln" d="M420 126 L580 158" marker-end="url(#m1)"/>
+    <rect class="bx" x="40" y="162" width="200" height="38" rx="6"/>
+    <text class="t2" x="66" y="186">设备控制器 1</text>
+    <rect class="bx" x="260" y="162" width="200" height="38" rx="6"/>
+    <text class="t2" x="286" y="186">设备控制器 2</text>
+    <rect class="bx" x="480" y="162" width="200" height="38" rx="6"/>
+    <text class="t2" x="506" y="186">设备控制器 n</text>
+    <path class="ln" d="M140 200 L140 214" marker-end="url(#m1)"/>
+    <path class="ln" d="M360 200 L360 214" marker-end="url(#m1)"/>
+    <path class="ln" d="M580 200 L580 214" marker-end="url(#m1)"/>
+    <text class="t2" x="112" y="232">磁盘 / 打印机 / 终端</text>
+    <text class="t2" x="470" y="232">一台控制器可带多台同类设备</text>
+    <defs><marker id="m1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7 Z" fill="var(--muted)"/></marker></defs>
+  </svg>`,
+
+  ctrl: `<div class="figcap">设备控制器的三部分：两个接口 + 一段 I/O 逻辑</div>
+  <svg viewBox="0 0 720 196" role="img" aria-label="设备控制器组成">
+    <rect class="dash" x="12" y="14" width="696" height="150" rx="8"/>
+    <text class="t2" x="24" y="34">设备控制器（适配器）</text>
+    <rect class="bx-hl" x="32" y="48" width="180" height="52" rx="6"/>
+    <text class="t" x="46" y="70">与 CPU 的接口</text>
+    <text class="t2" x="46" y="90">数据 / 地址 / 控制线</text>
+    <rect class="bx" x="244" y="48" width="216" height="52" rx="6"/>
+    <text class="t" x="258" y="70">I/O 逻辑</text>
+    <text class="t2" x="258" y="90">译码命令、控制设备动作</text>
+    <rect class="bx" x="492" y="48" width="196" height="52" rx="6"/>
+    <text class="t" x="506" y="70">与设备的接口</text>
+    <text class="t2" x="506" y="90">数据 / 状态 / 控制信号</text>
+    <rect class="bx-amb" x="32" y="112" width="180" height="38" rx="5"/>
+    <text class="t2" x="46" y="136">控制/状态寄存器</text>
+    <rect class="bx-amb" x="244" y="112" width="216" height="38" rx="5"/>
+    <text class="t2" x="258" y="136">数据寄存器（缓冲一个字/字节）</text>
+    <text class="t2" x="12" y="186">CPU 通过「与 CPU 的接口」发命令、读状态；控制器再去驱动机械部分</text>
+  </svg>`,
+
+  channels: `<div class="figcap">三种通道：低速交叉、高速独占、高速交叉</div>
+  <svg viewBox="0 0 720 208" role="img" aria-label="三种通道类型对比">
+    <rect class="bx" x="12" y="26" width="220" height="146" rx="8"/>
+    <text class="t" x="26" y="50">字节多路通道</text>
+    <text class="t2" x="26" y="76">设备：打印机、终端</text>
+    <text class="t2" x="26" y="98">单位：字节</text>
+    <text class="t2" x="26" y="120">多设备交叉传送</text>
+    <text class="t2" x="26" y="142">一个字节后立刻让出</text>
+    <rect class="bx" x="250" y="26" width="220" height="146" rx="8"/>
+    <text class="t" x="264" y="50">数组选择通道</text>
+    <text class="t2" x="264" y="76">设备：磁盘等高速外设</text>
+    <text class="t2" x="264" y="98">单位：数据块</text>
+    <text class="t2" x="264" y="120">一段时期被一台设备独占</text>
+    <text class="t2" x="264" y="142">释放后才给下一台</text>
+    <rect class="bx-hl" x="488" y="26" width="220" height="146" rx="8"/>
+    <text class="t" x="502" y="50">数组多路通道</text>
+    <text class="t2" x="502" y="76">设备：高速磁盘</text>
+    <text class="t2" x="502" y="98">单位：数据块</text>
+    <text class="t2" x="502" y="120">利用「定位」时间换设备</text>
+    <text class="t2" x="502" y="142">兼得并行与高速</text>
+    <text class="t2" x="12" y="194">三者都是「特殊处理机」：指令类型单一、无自己的内存、由 CPU 启动</text>
+  </svg>`,
+
+  ctrlModes: `<div class="figcap">四种 I/O 控制方式：CPU 的干预粒度逐级变粗</div>
+  <svg viewBox="0 0 720 258" role="img" aria-label="四种IO控制方式CPU干预对比">
+    <text class="t2" x="12" y="24">CPU 干预（深色）与设备工作（浅色）</text>
+    <g>
+      <text class="t2" x="12" y="56">程序直接控制</text>
+      <rect class="bx-red" x="150" y="42" width="530" height="20" rx="4"/>
+      <text class="mono" x="150" y="80">全程忙等 / 轮询，CPU 不能做别的事</text>
+    </g>
+    <g>
+      <text class="t2" x="12" y="106">中断驱动</text>
+      <rect class="bx" x="150" y="92" width="530" height="20" rx="4"/>
+      <g fill="var(--red)">
+        <rect x="150" y="92" width="12" height="20"/><rect x="190" y="92" width="12" height="20"/>
+        <rect x="230" y="92" width="12" height="20"/><rect x="270" y="92" width="12" height="20"/>
+        <rect x="310" y="92" width="12" height="20"/><rect x="350" y="92" width="12" height="20"/>
+        <rect x="390" y="92" width="12" height="20"/><rect x="430" y="92" width="12" height="20"/>
+        <rect x="470" y="92" width="12" height="20"/><rect x="510" y="92" width="12" height="20"/>
+        <rect x="550" y="92" width="12" height="20"/><rect x="590" y="92" width="12" height="20"/>
+        <rect x="630" y="92" width="12" height="20"/>
+      </g>
+      <text class="mono" x="150" y="130">每传一个字节中断一次</text>
+    </g>
+    <g>
+      <text class="t2" x="12" y="156">DMA</text>
+      <rect class="bx" x="150" y="142" width="530" height="20" rx="4"/>
+      <rect class="bx-red" x="150" y="142" width="26" height="20" rx="4"/>
+      <rect class="bx-red" x="640" y="142" width="40" height="20" rx="4"/>
+      <text class="mono" x="150" y="180">每传一个数据块干预一次（首尾各一次）</text>
+    </g>
+    <g>
+      <text class="t2" x="12" y="206">通道</text>
+      <rect class="bx" x="150" y="192" width="530" height="20" rx="4"/>
+      <rect class="bx-red" x="150" y="192" width="16" height="20" rx="4"/>
+      <text class="mono" x="150" y="230">一组数据块只启动一次，通道程序自己跑完</text>
+    </g>
+    <text class="t2" x="12" y="250">方向：把 CPU 从 I/O 控制中一步步解放出来</text>
+  </svg>`,
+
+  dmaRegs: `<div class="figcap">DMA 控制器四类寄存器：CR 命令/状态、MAR 内存地址、DR 数据、DC 计数</div>
+  <svg viewBox="0 0 720 206" role="img" aria-label="DMA控制器寄存器">
+    <rect class="bx-hl" x="12" y="76" width="112" height="52" rx="6"/>
+    <text class="t" x="34" y="100">CPU</text>
+    <text class="t2" x="26" y="120">发命令后离开</text>
+    <rect class="dash" x="164" y="16" width="300" height="176" rx="8"/>
+    <text class="t2" x="176" y="36">DMA 控制器</text>
+    <rect class="bx" x="176" y="44" width="276" height="30" rx="4"/>
+    <text class="t2" x="186" y="64">CR 命令/状态寄存器（Command Register）</text>
+    <rect class="bx-hl" x="176" y="80" width="276" height="30" rx="4"/>
+    <text class="t2" x="186" y="100">MAR 内存地址寄存器（Memory Address Register）</text>
+    <rect class="bx" x="176" y="116" width="276" height="30" rx="4"/>
+    <text class="t2" x="186" y="136">DR 数据寄存器（Data Register）</text>
+    <rect class="bx-hl" x="176" y="152" width="276" height="30" rx="4"/>
+    <text class="t2" x="186" y="172">DC 数据计数器（Data Counter，本次字节数）</text>
+    <rect class="bx" x="504" y="52" width="200" height="48" rx="6"/>
+    <text class="t2" x="518" y="82">内存 / 磁盘缓冲区</text>
+    <path class="ln" d="M124 102 L164 102" marker-end="url(#m2)"/>
+    <path class="ln" d="M464 76 L504 76" marker-end="url(#m2)"/>
+    <path class="ln-hl" d="M464 160 L504 100" marker-end="url(#m3)"/>
+    <text class="t2" x="504" y="136">数据不经 CPU</text>
+    <defs>
+      <marker id="m2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7 Z" fill="var(--muted)"/></marker>
+      <marker id="m3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7 Z" fill="var(--accent)"/></marker>
+    </defs>
+  </svg>`,
+
+  spool: `<div class="figcap">SPOOLing：用磁盘上的「井」把独占打印机改造成共享设备</div>
+  <svg viewBox="0 0 720 216" role="img" aria-label="SPOOLing系统结构">
+    <rect class="bx" x="12" y="26" width="150" height="48" rx="6"/>
+    <text class="t2" x="26" y="50">用户进程</text>
+    <text class="t2" x="26" y="68">请求打印</text>
+    <path class="ln-hl" d="M162 50 L206 50" marker-end="url(#m4)"/>
+    <rect class="bx-hl" x="210" y="26" width="176" height="112" rx="6"/>
+    <text class="t" x="224" y="50">输出井（磁盘）</text>
+    <text class="t2" x="224" y="74">申请的盘块 + 待打印数据</text>
+    <text class="t2" x="224" y="96">用户请求打印表排队</text>
+    <text class="t2" x="224" y="118">顺序存放，可并发写入</text>
+    <path class="ln" d="M386 82 L424 82" marker-end="url(#m5)"/>
+    <rect class="bx" x="428" y="58" width="120" height="48" rx="6"/>
+    <text class="t2" x="442" y="82">输出缓冲区</text>
+    <text class="t2" x="442" y="100">内存中的中转</text>
+    <path class="ln" d="M548 82 L586 82" marker-end="url(#m5)"/>
+    <rect class="bx" x="590" y="58" width="118" height="48" rx="6"/>
+    <text class="t2" x="604" y="82">打印机</text>
+    <text class="t2" x="604" y="100">独享 → 共享</text>
+    <rect class="bx-amb" x="210" y="156" width="176" height="42" rx="6"/>
+    <text class="t2" x="224" y="182">输出进程 SPo：按表逐张打印</text>
+    <path class="ln" d="M298 156 L298 138" marker-end="url(#m5)"/>
+    <text class="t2" x="404" y="172">要点：I/O 从「对低速设备操作」</text>
+    <text class="t2" x="404" y="192">变成「对磁盘井的存取」→ 速度提高</text>
+    <defs>
+      <marker id="m4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7 Z" fill="var(--accent)"/></marker>
+      <marker id="m5" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7 Z" fill="var(--muted)"/></marker>
+    </defs>
+  </svg>`,
+
+  diskStruct: `<div class="figcap">盘面 · 磁道 · 柱面 · 扇区：定位一个数据要三层共同确定</div>
+  <svg viewBox="0 0 720 240" role="img" aria-label="磁盘结构">
+    <circle cx="170" cy="120" r="100" fill="none" stroke="var(--line2)" stroke-width="1.4"/>
+    <circle cx="170" cy="120" r="72" fill="none" stroke="var(--line2)" stroke-width="1.4"/>
+    <circle cx="170" cy="120" r="44" fill="none" stroke="var(--line2)" stroke-width="1.4"/>
+    <circle cx="170" cy="120" r="6" fill="var(--muted)"/>
+    <path d="M170 120 L270 120 A100 100 0 0 1 265 89 L170 120 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/>
+    <text class="t2" x="228" y="106">扇区</text>
+    <text class="t2" x="176" y="52">磁道</text>
+    <text class="t2" x="176" y="24">盘面</text>
+    <path class="ln" d="M252 52 L292 52"/>
+    <text class="t" x="300" y="56">磁道：同心圆环，最外圈为 0 号</text>
+    <text class="t" x="300" y="96">柱面：各盘面同一半径的磁道集合</text>
+    <text class="t2" x="300" y="118">磁头不必移动就能读同一柱面的所有盘面</text>
+    <text class="t" x="300" y="158">扇区：磁道按角度等分，典型 512 B 数据</text>
+    <text class="t2" x="300" y="180">另有 88 B 控制信息 → 格式化容量 &gt; 数据容量</text>
+    <rect class="bx-hl" x="300" y="194" width="400" height="34" rx="5"/>
+    <text class="t2" x="312" y="216">定位 = 柱面号（寻道）+ 盘面号（选磁头）+ 扇区号（旋转）</text>
+  </svg>`,
+
+  accessTime: `<div class="figcap">磁盘访问时间 = 寻道 + 旋转延迟 + 传输；顺序与随机相差约 400 倍</div>
+  <svg viewBox="0 0 720 236" role="img" aria-label="磁盘访问时间构成与对比">
+    <text class="t" x="12" y="24">访问时间的三个组成部分</text>
+    <rect class="bx-amb" x="12" y="34" width="250" height="30" rx="4"/>
+    <text class="t2" x="26" y="54">寻道时间 Ts 10 ms</text>
+    <rect class="bx-hl" x="262" y="34" width="120" height="30" rx="4"/>
+    <text class="t2" x="274" y="54">旋转 Tr 3 ms</text>
+    <rect class="bx" x="382" y="34" width="326" height="30" rx="4"/>
+    <text class="t2" x="396" y="54">传输 Tt（读 2560 扇区共 48 ms）</text>
+    <text class="t" x="12" y="98">读 2560 个扇区（1.3 MB）</text>
+    <rect class="bx-hl" x="12" y="110" width="150" height="26" rx="4"/>
+    <text class="tm" x="20" y="128">顺序：82 ms</text>
+    <rect class="bx-red" x="12" y="146" width="600" height="26" rx="4"/>
+    <text class="tm" x="20" y="164">随机：33 328 ms（≈33.3 s）</text>
+    <text class="t2" x="12" y="196">顺序只需 1 次寻道 + 8 周旋转；随机要 2560 次寻道 + 2560 次旋转</text>
+    <text class="t2" x="12" y="216">结论：连续存放 + 一次读多扇区，才能把寻道和旋转摊薄</text>
+  </svg>`,
+
+  sched: `<div class="figcap">同一请求串：FCFS 移动 640 道，SSTF 只需 236 道</div>
+  <svg viewBox="0 0 720 250" role="img" aria-label="FCFS与SSTF磁头移动对比">
+    <text class="t" x="12" y="20">FCFS（按到达顺序）</text>
+    <path class="ln" d="M70 30 L690 30"/>
+    <text class="t2" x="40" y="34">199</text>
+    <path class="ln" d="M70 104 L690 104"/>
+    <text class="t2" x="46" y="108">0</text>
+    <path class="ln-red" d="M235 84 L365 80 L629 33 L175 101 L440 62 L104 103 L446 61 L262 94 L270 93"/>
+    <g fill="var(--red)">
+      <circle cx="235" cy="84" r="3"/><circle cx="365" cy="80" r="3"/><circle cx="629" cy="33" r="3"/>
+      <circle cx="175" cy="101" r="3"/><circle cx="440" cy="62" r="3"/><circle cx="104" cy="103" r="3"/>
+      <circle cx="446" cy="61" r="3"/><circle cx="262" cy="94" r="3"/><circle cx="270" cy="93" r="3"/>
+    </g>
+    <text class="tm" x="476" y="118">总移动 640 道</text>
+    <text class="t" x="12" y="146">SSTF（每次选最近的）</text>
+    <path class="ln" d="M70 156 L690 156"/>
+    <text class="t2" x="40" y="160">199</text>
+    <path class="ln" d="M70 230 L690 230"/>
+    <text class="t2" x="46" y="234">0</text>
+    <path class="ln-hl" d="M235 206 L262 209 L270 209 L365 197 L440 181 L446 180 L629 159 L175 227 L104 230"/>
+    <g fill="var(--accent)">
+      <circle cx="235" cy="206" r="3"/><circle cx="262" cy="209" r="3"/><circle cx="270" cy="209" r="3"/>
+      <circle cx="365" cy="197" r="3"/><circle cx="440" cy="181" r="3"/><circle cx="446" cy="180" r="3"/>
+      <circle cx="629" cy="159" r="3"/><circle cx="175" cy="227" r="3"/><circle cx="104" cy="230" r="3"/>
+    </g>
+    <text class="tm" x="476" y="222">总移动 236 道</text>
+  </svg>`,
+
+  scanDir: `<div class="figcap">SCAN 折返扫全程；C-SCAN 只朝一个方向服务，回头不服务</div>
+  <svg viewBox="0 0 720 214" role="img" aria-label="SCAN与CSCAN方向">
+    <text class="t" x="12" y="22">SCAN（电梯）</text>
+    <path class="ln" d="M60 44 L690 44"/>
+    <text class="t2" x="30" y="48">0</text><text class="t2" x="664" y="36">199</text>
+    <path class="ln-hl" d="M210 44 L690 44" marker-end="url(#m6)"/>
+    <path class="ln-hl" d="M690 70 L60 70" marker-end="url(#m6)"/>
+    <text class="t2" x="300" y="62">去程服务到端点</text>
+    <text class="t2" x="300" y="88">回程继续服务</text>
+    <text class="t" x="12" y="120">C-SCAN（循环扫描）</text>
+    <path class="ln" d="M60 142 L690 142"/>
+    <text class="t2" x="30" y="146">0</text><text class="t2" x="664" y="134">199</text>
+    <path class="ln-hl" d="M210 142 L690 142" marker-end="url(#m6)"/>
+    <path class="dash" d="M690 142 L60 142"/>
+    <path class="ln-hl" d="M60 168 L150 168" marker-end="url(#m6)"/>
+    <text class="t2" x="300" y="160">去程服务到 199</text>
+    <text class="t2" x="300" y="182">快速回到 0（不服务）再继续</text>
+    <text class="t2" x="12" y="206">两者都比 SSTF 公平，不会让远处请求无限等待；C-SCAN 的响应更均匀</text>
+    <defs><marker id="m6" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7 Z" fill="var(--accent)"/></marker></defs>
+  </svg>`,
+
+  raid: `<div class="figcap">RAID 0 只并行无冗余；RAID 1 全镜像；RAID 5 条带 + 分布式校验</div>
+  <svg viewBox="0 0 720 210" role="img" aria-label="RAID0/1/5布局">
+    <text class="t" x="12" y="20">RAID 0</text>
+    <g class="tm">
+      <rect class="bx" x="12" y="30" width="54" height="30" rx="3"/><text x="26" y="50">A1</text>
+      <rect class="bx" x="12" y="64" width="54" height="30" rx="3"/><text x="26" y="84">A2</text>
+      <rect class="bx" x="12" y="98" width="54" height="30" rx="3"/><text x="26" y="118">A3</text>
+      <rect class="bx" x="74" y="30" width="54" height="30" rx="3"/><text x="88" y="50">B1</text>
+      <rect class="bx" x="74" y="64" width="54" height="30" rx="3"/><text x="88" y="84">B2</text>
+      <rect class="bx" x="74" y="98" width="54" height="30" rx="3"/><text x="88" y="118">B3</text>
+      <rect class="bx" x="136" y="30" width="54" height="30" rx="3"/><text x="150" y="50">C1</text>
+      <rect class="bx" x="136" y="64" width="54" height="30" rx="3"/><text x="150" y="84">C2</text>
+      <rect class="bx" x="136" y="98" width="54" height="30" rx="3"/><text x="150" y="118">C3</text>
+    </g>
+    <text class="t2" x="12" y="152">并行读写，利用率 100%</text>
+    <text class="t2" x="12" y="172">无冗余，坏一块全丢</text>
+    <text class="t" x="234" y="20">RAID 1</text>
+    <g class="tm">
+      <rect class="bx" x="234" y="30" width="54" height="30" rx="3"/><text x="248" y="50">A</text>
+      <rect class="bx" x="234" y="64" width="54" height="30" rx="3"/><text x="248" y="84">B</text>
+      <rect class="bx-hl" x="296" y="30" width="54" height="30" rx="3"/><text x="310" y="50">A</text>
+      <rect class="bx-hl" x="296" y="64" width="54" height="30" rx="3"/><text x="310" y="84">B</text>
+    </g>
+    <text class="t2" x="234" y="118">镜像：两份完全相同</text>
+    <text class="t2" x="234" y="138">利用率仅 50%</text>
+    <text class="t" x="404" y="20">RAID 5</text>
+    <g class="tm">
+      <rect class="bx" x="404" y="30" width="54" height="28" rx="3"/><text x="418" y="49">A1</text>
+      <rect class="bx" x="404" y="62" width="54" height="28" rx="3"/><text x="418" y="81">B1</text>
+      <rect class="bx-amb" x="404" y="94" width="54" height="28" rx="3"/><text x="420" y="113">P</text>
+      <rect class="bx" x="466" y="30" width="54" height="28" rx="3"/><text x="480" y="49">B2</text>
+      <rect class="bx-amb" x="466" y="62" width="54" height="28" rx="3"/><text x="482" y="81">P</text>
+      <rect class="bx" x="466" y="94" width="54" height="28" rx="3"/><text x="480" y="113">C2</text>
+      <rect class="bx-amb" x="528" y="30" width="54" height="28" rx="3"/><text x="544" y="49">P</text>
+      <rect class="bx" x="528" y="62" width="54" height="28" rx="3"/><text x="542" y="81">C1</text>
+      <rect class="bx" x="528" y="94" width="54" height="28" rx="3"/><text x="542" y="113">D1</text>
+    </g>
+    <text class="t2" x="404" y="142">校验盘轮流坐庄，无专用校验盘</text>
+    <text class="t2" x="404" y="162">坏一块可恢复，利用率 (N-1)/N</text>
+    <text class="t2" x="12" y="200">RAID 0 追求速度，RAID 1 追求可靠，RAID 5 在容量、速度、可靠性之间折中</text>
+  </svg>`,
+
+  lut: `<div class="figcap">设备独立性：用户只写逻辑设备名，LUT 负责换成物理设备</div>
+  <svg viewBox="0 0 720 190" role="img" aria-label="逻辑设备表">
+    <rect class="bx" x="12" y="56" width="160" height="56" rx="6"/>
+    <text class="t2" x="26" y="80">用户程序</text>
+    <text class="tm" x="26" y="100">print("LPT1")</text>
+    <path class="ln" d="M172 84 L214 84" marker-end="url(#m7)"/>
+    <rect class="bx-hl" x="218" y="40" width="240" height="92" rx="6"/>
+    <text class="t" x="232" y="62">逻辑设备表 LUT</text>
+    <text class="t2" x="232" y="86">逻辑名 LPT1 → 物理设备 3</text>
+    <text class="t2" x="232" y="106">逻辑名 CON → 物理设备 1</text>
+    <text class="t2" x="232" y="124">单用户一张 / 多用户各一张</text>
+    <path class="ln" d="M458 84 L500 84" marker-end="url(#m7)"/>
+    <rect class="bx" x="504" y="56" width="200" height="56" rx="6"/>
+    <text class="t2" x="518" y="80">物理设备（DCT）</text>
+    <text class="t2" x="518" y="100">3 号打印机 / 状态 / 队列</text>
+    <text class="t2" x="12" y="164">好处：换设备不必改程序；容易实现 I/O 重定向（把输出从屏幕改到打印机）</text>
+    <defs><marker id="m7" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7 Z" fill="var(--muted)"/></marker></defs>
+  </svg>`
+};
+Object.assign(window.FIG, {
+  locality: `<div class="figcap">时间局部性看「同一条指令/变量反复用」，空间局部性看「相邻地址一起用」</div>
+  <svg viewBox="0 0 720 250" role="img" aria-label="局部性原理示意">
+    <text class="t" x="12" y="20">时间局部性</text>
+    <g>
+      <rect class="bx" x="12" y="32" width="330" height="86" rx="6"/>
+      <text class="tm" x="24" y="56">for i in range(1000):</text>
+      <text class="tm" x="38" y="76">sum += a[i]</text>
+      <text class="t2" x="24" y="102">循环体指令被反复执行 → 指令本身留在内存</text>
+      <path class="ln-hl" d="M250 56 C300 40 310 74 262 92" marker-end="url(#arw)"/>
+    </g>
+    <text class="t" x="380" y="20">空间局部性</text>
+    <g>
+      <rect class="bx" x="380" y="32" width="328" height="86" rx="6"/>
+      <text class="tm" x="392" y="56">a[0] a[1] a[2] a[3] …</text>
+      <text class="t2" x="392" y="80">访问 a[i] 后紧接着访问 a[i+1]</text>
+      <text class="t2" x="392" y="100">连续地址落在同一页内 → 一次调入多页受益</text>
+      <path class="ln" d="M392 116 L696 116"/>
+      <path class="ln-hl" d="M404 116 L470 116" />
+      <circle cx="404" cy="116" r="3" fill="var(--accent)"/>
+      <circle cx="437" cy="116" r="3" fill="var(--accent)"/>
+      <circle cx="470" cy="116" r="3" fill="var(--accent)"/>
+    </g>
+    <text class="t" x="12" y="160">两者合起来 ⇒ 程序在一段时间内只访问很少一部分页面</text>
+    <rect class="bx-hl" x="12" y="172" width="696" height="58" rx="6"/>
+    <text class="t2" x="26" y="194">这一小部分页面常驻内存即可运行 → 允许「部分装入、按需调入」 → 虚拟存储器成立</text>
+    <text class="tm" x="26" y="216">P. Denning, 1968</text>
+    <defs><marker id="arw" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7 Z" fill="var(--accent)"/></marker></defs>
+  </svg>`,
+
+  pte: `<div class="figcap">请求分页的页表项：在「页号 + 物理块号」之外多出四个字段</div>
+  <svg viewBox="0 0 720 190" role="img" aria-label="请求分页页表项结构">
+    <g class="tm">
+      <rect class="bx" x="12" y="30" width="86" height="52" rx="5"/><text x="34" y="61">页号</text>
+      <rect class="bx" x="98" y="30" width="106" height="52" rx="5"/><text x="112" y="61">物理块号</text>
+      <rect class="bx-hl" x="204" y="30" width="86" height="52" rx="5"/><text x="230" y="61">状态位 P</text>
+      <rect class="bx-hl" x="290" y="30" width="86" height="52" rx="5"/><text x="318" y="61">访问位 A</text>
+      <rect class="bx-hl" x="376" y="30" width="86" height="52" rx="5"/><text x="402" y="61">修改位 M</text>
+      <rect class="bx-amb" x="462" y="30" width="150" height="52" rx="5"/><text x="476" y="61">外存地址</text>
+    </g>
+    <text class="t2" x="204" y="102">P=1 在内存；P=0 不在内存 → 访问即缺页</text>
+    <text class="t2" x="290" y="122">A：一段时间内被访问的次数（供置换算法用）</text>
+    <text class="t2" x="376" y="142">M=1 调入后被改写过 → 换出需写回外存</text>
+    <text class="t2" x="462" y="162">记录该页在磁盘上的位置</text>
+    <path class="dash" d="M204 82 L204 96"/><path class="dash" d="M290 82 L290 116"/><path class="dash" d="M376 82 L376 136"/><path class="dash" d="M462 82 L462 156"/>
+  </svg>`,
+
+  addr: `<div class="figcap">请求分页的地址变换：查快表 → 查页表 → 不在内存则缺页中断</div>
+  <svg viewBox="0 0 720 262" role="img" aria-label="请求分页地址变换流程">
+    <rect class="bx" x="14" y="96" width="112" height="56" rx="6"/>
+    <text class="t" x="36" y="120">逻辑地址</text><text class="tm" x="36" y="140">页号｜页内偏移</text>
+    <path class="ln" d="M126 124 L166 124" marker-end="url(#a2)"/>
+    <rect class="bx" x="166" y="96" width="96" height="56" rx="6"/>
+    <text class="t" x="182" y="120">查快表 TLB</text><text class="t2" x="182" y="140">命中直接出块号</text>
+    <path class="ln" d="M214 96 L214 52 L300 52" marker-end="url(#a2)"/>
+    <text class="t2" x="220" y="44">命中</text>
+    <path class="ln" d="M262 124 L300 124" marker-end="url(#a2)"/>
+    <text class="t2" x="268" y="116">未命中</text>
+    <rect class="bx" x="300" y="96" width="104" height="56" rx="6"/>
+    <text class="t" x="314" y="120">查页表</text><text class="t2" x="314" y="140">看状态位 P</text>
+    <path class="ln-hl" d="M404 124 L448 124" marker-end="url(#a3)"/>
+    <text class="t2" x="406" y="116">P=0</text>
+    <rect class="bx-red" x="448" y="96" width="118" height="56" rx="6"/>
+    <text class="t" x="462" y="120">缺页中断</text><text class="t2" x="462" y="140">调入所缺页面</text>
+    <path class="ln" d="M507 152 L507 190 L300 190" marker-end="url(#a2)"/>
+    <text class="t2" x="380" y="208">调页完成后重执行本条指令</text>
+    <path class="ln" d="M352 96 L352 60 L560 60" marker-end="url(#a2)"/>
+    <text class="t2" x="372" y="52">P=1 → 取块号</text>
+    <rect class="bx-hl" x="560" y="34" width="146" height="52" rx="6"/>
+    <text class="t" x="574" y="58">物理地址 =</text><text class="tm" x="574" y="76">块号 × 页大小 + 偏移</text>
+    <path class="ln" d="M214 52 L300 52"/>
+    <path class="ln" d="M300 52 L300 96"/>
+    <defs>
+      <marker id="a2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7 Z" fill="var(--muted)"/></marker>
+      <marker id="a3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7 Z" fill="var(--accent)"/></marker>
+    </defs>
+  </svg>`,
+
+  algoBars: `<div class="figcap">同一访问串、同样 3 个物理块：OPT 9 次 &lt; LRU 12 次 &lt; FIFO 15 次</div>
+  <svg viewBox="0 0 720 226" role="img" aria-label="三种置换算法缺页次数对比">
+    <path class="ln" d="M74 26 L74 170"/><path class="ln" d="M74 170 L690 170"/>
+    <text class="t2" x="16" y="30">20 次</text><text class="t2" x="16" y="172">0</text>
+    <text class="t2" x="30" y="100" transform="rotate(-90 30 100)">缺页次数</text>
+    <g>
+      <rect class="bx-hl" x="140" y="106" width="74" height="64" rx="4"/>
+      <text class="tm" x="152" y="98">9 次</text><text class="t2" x="146" y="192">OPT</text>
+      <text class="t2" x="146" y="208">理论下界</text>
+    </g>
+    <g>
+      <rect class="bx-amb" x="330" y="58" width="74" height="112" rx="4"/>
+      <text class="tm" x="336" y="50">15 次</text><text class="t2" x="336" y="192">FIFO</text>
+      <text class="t2" x="336" y="208">最差</text>
+    </g>
+    <g>
+      <rect class="bx" x="520" y="74" width="74" height="96" rx="4"/>
+      <text class="tm" x="526" y="66">12 次</text><text class="t2" x="526" y="192">LRU</text>
+      <text class="t2" x="526" y="208">接近 OPT</text>
+    </g>
+    <path class="dash" d="M74 74 L690 74"/>
+    <text class="mono" x="600" y="68">缺页率 60%</text>
+  </svg>`,
+
+  belady: `<div class="figcap">Belady 异常：物理块从 3 增到 4，FIFO 缺页反而由 9 次升到 10 次</div>
+  <svg viewBox="0 0 720 230" role="img" aria-label="Belady 异常折线">
+    <path class="ln" d="M84 26 L84 168"/><path class="ln" d="M84 168 L400 168"/>
+    <text class="t2" x="40" y="32">12</text><text class="t2" x="40" y="172">0</text>
+    <text class="t2" x="60" y="104" transform="rotate(-90 60 104)">缺页次数</text>
+    <path class="ln-red" d="M150 138 L300 128"/>
+    <circle cx="150" cy="138" r="4.5" fill="var(--red)"/><circle cx="300" cy="128" r="4.5" fill="var(--red)"/>
+    <text class="tm" x="128" y="126">9</text><text class="tm" x="292" y="118">10</text>
+    <text class="t2" x="132" y="188">3 块</text><text class="t2" x="282" y="188">4 块</text>
+    <text class="t" x="404" y="52">为什么反常？</text>
+    <text class="t2" x="404" y="76">FIFO 只记「进入内存的先后」，</text>
+    <text class="t2" x="404" y="96">不看「最近是否使用」。</text>
+    <text class="t2" x="404" y="120">块数变化会改变淘汰时机，</text>
+    <text class="t2" x="404" y="140">使被换出的页恰好是马上要用的页。</text>
+    <rect class="bx-hl" x="404" y="154" width="296" height="42" rx="5"/>
+    <text class="t2" x="416" y="180">LRU / OPT / CLOCK 不会出现 Belady 异常</text>
+  </svg>`,
+
+  clock: `<div class="figcap">CLOCK：访问位为 1 就置 0 放过，为 0 就换出，指针循环扫描</div>
+  <svg viewBox="0 0 720 250" role="img" aria-label="时钟置换算法循环队列">
+    <circle cx="250" cy="126" r="86" fill="none" stroke="var(--line2)" stroke-width="1.4" stroke-dasharray="4 4"/>
+    <g class="tm">
+      <rect class="bx-hl" x="212" y="16" width="76" height="48" rx="6"/><text x="228" y="38">页0</text><text class="t2" x="228" y="55">A=1</text>
+      <rect class="bx-amb" x="316" y="86" width="76" height="48" rx="6"/><text x="332" y="108">页1</text><text class="t2" x="332" y="125">A=0</text>
+      <rect class="bx" x="266" y="176" width="76" height="48" rx="6"/><text x="282" y="198">页2</text><text class="t2" x="282" y="215">A=1</text>
+      <rect class="bx" x="152" y="112" width="76" height="48" rx="6"/><text x="168" y="134">页3</text><text class="t2" x="168" y="151">A=0</text>
+    </g>
+    <path class="ln-hl" d="M288 96 L318 118" marker-end="url(#a4)"/>
+    <text class="t2" x="286" y="88">指针从这里开始</text>
+    <text class="t" x="420" y="46">扫描规则</text>
+    <text class="t2" x="420" y="70">① A=1 → 置 0，跳过，指针前移</text>
+    <text class="t2" x="420" y="92">② A=0 → 选它换出，新页装入并置 A=1</text>
+    <text class="t2" x="420" y="114">③ 一圈都救不回来就全清 0 再来一轮</text>
+    <rect class="bx-hl" x="420" y="132" width="286" height="86" rx="6"/>
+    <text class="t2" x="434" y="156">CLOCK = LRU 的低成本近似：</text>
+    <text class="t2" x="434" y="178">LRU 要精确记录时间戳或维护栈，</text>
+    <text class="t2" x="434" y="200">CLOCK 每页只花 1 个访问位。</text>
+    <defs><marker id="a4" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7 Z" fill="var(--accent)"/></marker></defs>
+  </svg>`,
+
+  clockAdv: `<div class="figcap">改进型 CLOCK 把 (A, M) 分成四档，优先淘汰 (0,0)</div>
+  <svg viewBox="0 0 720 236" role="img" aria-label="改进型时钟算法四象限">
+    <path class="ln" d="M330 24 L330 196"/><path class="ln" d="M120 110 L660 110"/>
+    <text class="t2" x="176" y="118">A=0</text><text class="t2" x="520" y="118">A=1</text>
+    <text class="t2" x="336" y="40" transform="rotate(-90 336 40)">M=1</text>
+    <g>
+      <rect class="bx-amb" x="140" y="36" width="176" height="62" rx="6"/>
+      <text class="t" x="154" y="60">(0, 1)</text>
+      <text class="t2" x="154" y="82">最近没访问但改过 → 第二优先</text>
+      <rect class="bx-hl" x="344" y="36" width="176" height="62" rx="6"/>
+      <text class="t" x="358" y="60">(1, 1)</text>
+      <text class="t2" x="358" y="82">又访问又修改 → 最后才换</text>
+    </g>
+    <g>
+      <rect class="bx-red" x="140" y="124" width="176" height="62" rx="6"/>
+      <text class="t" x="154" y="148">(0, 0)</text>
+      <text class="t2" x="154" y="170">最佳淘汰页 → 第一优先</text>
+      <rect class="bx" x="344" y="124" width="176" height="62" rx="6"/>
+      <text class="t" x="358" y="148">(1, 0)</text>
+      <text class="t2" x="358" y="170">访问过但没改 → 第三优先</text>
+    </g>
+    <text class="t2" x="536" y="60">优先级：</text>
+    <text class="tm" x="536" y="82">(0,0) &gt; (0,1)</text>
+    <text class="tm" x="536" y="102">&gt; (1,0) &gt; (1,1)</text>
+    <text class="t2" x="536" y="128">同档内按 FIFO</text>
+    <text class="t2" x="536" y="150">M=0 的页换出</text>
+    <text class="t2" x="536" y="170">不必写回磁盘</text>
+  </svg>`,
+
+  thrash: `<div class="figcap">抖动：多道程序度越过峰值后，CPU 利用率不升反降</div>
+  <svg viewBox="0 0 720 240" role="img" aria-label="CPU利用率与多道程序度">
+    <path class="ln" d="M80 26 L80 178"/><path class="ln" d="M80 178 L440 178"/>
+    <text class="t2" x="30" y="32">100%</text><text class="t2" x="52" y="182">0</text>
+    <text class="t2" x="20" y="104" transform="rotate(-90 20 104)">CPU 利用率</text>
+    <text class="t2" x="238" y="200">多道程序度（驻留进程数）</text>
+    <path class="ln-hl" d="M92 168 C150 60 190 44 240 42 C300 40 330 70 372 130"/>
+    <circle cx="240" cy="42" r="4.5" fill="var(--accent)"/>
+    <text class="t" x="196" y="30">峰值</text>
+    <text class="t2" x="316" y="120">抖动区</text>
+    <path class="dash" d="M240 42 L240 178"/>
+    <text class="t2" x="452" y="52">成因</text>
+    <text class="t2" x="452" y="74">进程太多 → 每个进程分到的</text>
+    <text class="t2" x="452" y="94">物理块太少 → 频繁缺页 →</text>
+    <text class="t2" x="452" y="114">CPU 排着队等磁盘 → 利用率跌。</text>
+    <rect class="bx-hl" x="452" y="130" width="254" height="72" rx="6"/>
+    <text class="t2" x="464" y="152">对策：L = S 准则（缺页间隔 = 处理时间）</text>
+    <text class="t2" x="464" y="172">可变分配时尽量用局部置换；</text>
+    <text class="t2" x="464" y="192">必要时挂起部分进程，腾出物理块。</text>
+  </svg>`,
+
+  wss: `<div class="figcap">工作集 W(t, Δ)：最近 Δ 次访问涉及的不同页面</div>
+  <svg viewBox="0 0 720 210" role="img" aria-label="工作集窗口示意">
+    <text class="t" x="12" y="22">访问串</text>
+    <g class="tm">
+      <rect class="bx" x="12" y="34" width="44" height="36" rx="4"/><text x="30" y="58">2</text>
+      <rect class="bx" x="56" y="34" width="44" height="36" rx="4"/><text x="74" y="58">3</text>
+      <rect class="bx" x="100" y="34" width="44" height="36" rx="4"/><text x="118" y="58">1</text>
+      <rect class="bx" x="144" y="34" width="44" height="36" rx="4"/><text x="162" y="58">4</text>
+      <rect class="bx-hl" x="188" y="34" width="44" height="36" rx="4"/><text x="206" y="58">2</text>
+      <rect class="bx-hl" x="232" y="34" width="44" height="36" rx="4"/><text x="250" y="58">3</text>
+      <rect class="bx-hl" x="276" y="34" width="44" height="36" rx="4"/><text x="294" y="58">5</text>
+      <rect class="bx-hl" x="320" y="34" width="44" height="36" rx="4"/><text x="338" y="58">1</text>
+      <rect class="bx" x="364" y="34" width="44" height="36" rx="4"/><text x="382" y="58">2</text>
+      <rect class="bx" x="408" y="34" width="44" height="36" rx="4"/><text x="426" y="58">3</text>
+      <rect class="bx" x="452" y="34" width="44" height="36" rx="4"/><text x="470" y="58">5</text>
+      <rect class="bx" x="496" y="34" width="44" height="36" rx="4"/><text x="514" y="58">4</text>
+    </g>
+    <path class="ln-hl" d="M188 24 L188 78 M364 24 L364 78"/>
+    <path class="ln-hl" d="M188 84 L364 84"/>
+    <text class="t" x="222" y="102">窗口 Δ = 4</text>
+    <rect class="bx-hl" x="12" y="116" width="696" height="74" rx="6"/>
+    <text class="t" x="26" y="140">W = { 2, 3, 5, 1 }，共 4 页</text>
+    <text class="t2" x="26" y="162">窗口过小 → 工作集覆盖不住真实需求 → 频繁缺页；</text>
+    <text class="t2" x="26" y="180">窗口过大 → 等于把整个地址空间常驻 → 失去虚拟存储的意义。</text>
+  </svg>`,
+
+  segTable: `<div class="figcap">请求段式：在「段号 / 段长 / 段始址」之外增加五项，另加增补位</div>
+  <svg viewBox="0 0 720 176" role="img" aria-label="请求段式段表项">
+    <g class="tm">
+      <rect class="bx" x="12" y="34" width="72" height="48" rx="5"/><text x="28" y="63">段号</text>
+      <rect class="bx" x="84" y="34" width="72" height="48" rx="5"/><text x="100" y="63">段长</text>
+      <rect class="bx" x="156" y="34" width="96" height="48" rx="5"/><text x="172" y="63">段始址</text>
+      <rect class="bx-hl" x="252" y="34" width="92" height="48" rx="5"/><text x="268" y="63">存取方式</text>
+      <rect class="bx-hl" x="344" y="34" width="78" height="48" rx="5"/><text x="364" y="63">状态位</text>
+      <rect class="bx-hl" x="422" y="34" width="78" height="48" rx="5"/><text x="442" y="63">访问字段</text>
+      <rect class="bx-hl" x="500" y="34" width="76" height="48" rx="5"/><text x="518" y="63">修改位</text>
+      <rect class="bx-amb" x="576" y="34" width="100" height="48" rx="5"/><text x="590" y="63">外存地址</text>
+    </g>
+    <rect class="bx-red" x="422" y="106" width="132" height="42" rx="5"/>
+    <text class="t" x="434" y="132">增补位：本段是否动态增长过</text>
+    <path class="dash" d="M488 82 L488 106"/>
+    <text class="t2" x="12" y="128">段内地址 &lt; 段长？越界中断</text>
+    <text class="t2" x="12" y="148">状态位 = 0 → 缺段中断（不是缺页）</text>
+  </svg>`,
+
+  dynlink: `<div class="figcap">动态链接的间接字：L=1 表示后面存的是「直接地址的地址」</div>
+  <svg viewBox="0 0 720 210" role="img" aria-label="间接字结构">
+    <rect class="bx" x="14" y="40" width="176" height="52" rx="6"/>
+    <text class="t" x="30" y="64">指令中的地址部分</text>
+    <text class="tm" x="30" y="84">LOAD 1, 0|1000</text>
+    <path class="ln" d="M190 66 L238 66" marker-end="url(#a5)"/>
+    <rect class="bx-hl" x="238" y="34" width="196" height="64" rx="6"/>
+    <text class="t" x="252" y="58">间接字</text>
+    <text class="tm" x="252" y="80">[ L | 间接地址 ]</text>
+    <path class="ln" d="M434 58 L486 58" marker-end="url(#a5)"/>
+    <rect class="bx" x="486" y="26" width="90" height="40" rx="5"/>
+    <text class="tm" x="500" y="51">直接地址</text>
+    <path class="ln" d="M434 84 L486 84" marker-end="url(#a5)"/>
+    <rect class="bx" x="486" y="70" width="218" height="40" rx="5"/>
+    <text class="t2" x="498" y="95">目标段（尚未链接，链接后改写）</text>
+    <text class="t2" x="14" y="134">L = 1：外部引用，需动态链接 → 触发链接中断，装入目标段并改写间接字</text>
+    <text class="t2" x="14" y="156">L = 0：段内引用，已经是直接地址 → 不产生任何中断</text>
+    <rect class="bx-hl" x="14" y="168" width="690" height="30" rx="5"/>
+    <text class="t2" x="26" y="188">动态链接 = 运行时才把目标段连进来，节省首次装入时间和内存</text>
+    <defs><marker id="a5" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7 Z" fill="var(--muted)"/></marker></defs>
+  </svg>`,
+
+  addrSplit: `<div class="figcap">32 位逻辑地址：20 位页号 + 12 位页内偏移（页大小 4 KB）</div>
+  <svg viewBox="0 0 720 214" role="img" aria-label="逻辑地址位划分">
+    <rect class="bx-hl" x="14" y="34" width="392" height="46" rx="5"/>
+    <text class="tm" x="140" y="63">页号 P（20 位）</text>
+    <rect class="bx-amb" x="406" y="34" width="240" height="46" rx="5"/>
+    <text class="tm" x="452" y="63">页内偏移 W（12 位）</text>
+    <path class="dash" d="M406 26 L406 88"/>
+    <text class="t2" x="14" y="24">31</text><text class="t2" x="628" y="24">0</text>
+    <text class="t2" x="14" y="104">2²⁰ = 1 048 576 个页号</text>
+    <text class="t2" x="406" y="104">2¹² = 4096 B = 4 KB</text>
+    <path class="ln" d="M150 80 L150 118" marker-end="url(#a7)"/>
+    <rect class="bx" x="14" y="120" width="392" height="42" rx="5"/>
+    <text class="t2" x="28" y="146">页表：1 048 576 项 × 4 B = 4 MB</text>
+    <text class="t" x="14" y="192">进程实际只用 1 MB → 页表却要 4 MB，单级页表的浪费在这里</text>
+    <defs><marker id="a7" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7 Z" fill="var(--muted)"/></marker></defs>
+  </svg>`,
+
+  pages: `<div class="figcap">物理块与页的对应：逻辑页离散放进物理块，靠页表串起来</div>
+  <svg viewBox="0 0 720 200" role="img" aria-label="页与物理块映射">
+    <text class="t" x="24" y="24">逻辑地址空间</text>
+    <text class="t" x="470" y="24">物理内存</text>
+    <g class="tm">
+      <rect class="bx" x="24" y="36" width="110" height="34" rx="4"/><text x="46" y="58">页 0</text>
+      <rect class="bx" x="24" y="74" width="110" height="34" rx="4"/><text x="46" y="96">页 1</text>
+      <rect class="bx" x="24" y="112" width="110" height="34" rx="4"/><text x="46" y="134">页 2</text>
+      <rect class="bx" x="24" y="150" width="110" height="34" rx="4"/><text x="46" y="172">页 3</text>
+    </g>
+    <g class="tm">
+      <rect class="bx" x="470" y="36" width="110" height="34" rx="4"/><text x="492" y="58">块 0</text>
+      <rect class="bx-hl" x="470" y="74" width="110" height="34" rx="4"/><text x="492" y="96">块 1</text>
+      <rect class="bx" x="470" y="112" width="110" height="34" rx="4"/><text x="492" y="134">块 2</text>
+      <rect class="bx-hl" x="470" y="150" width="110" height="34" rx="4"/><text x="492" y="172">块 3</text>
+    </g>
+    <path class="ln-hl" d="M134 53 L470 91" marker-end="url(#a6)"/>
+    <path class="ln-hl" d="M134 167 L470 53" marker-end="url(#a6)"/>
+    <path class="ln" d="M134 131 L470 167" marker-end="url(#a6)"/>
+    <text class="t2" x="240" y="116">页表：页号 → 物理块号（不连续也没关系）</text>
+    <defs><marker id="a6" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L7 4 L1 7 Z" fill="var(--accent)"/></marker></defs>
+  </svg>`
+});
+</script>
+
+<script>
+/* ============================================================
+   相关知识点（每题解析中附带讲解）
+   ============================================================ */
+window.KP = {
+  reloc: {
+    title: '地址变换与重定位',
+    html: `<p>地址变换（重定位）就是把程序中的<strong>逻辑地址</strong>换成内存中的<strong>物理地址</strong>。按发生时机分两种：</p>
+      <ul>
+        <li><strong>静态重定位</strong>：在程序装入时一次性完成地址转换，运行期间程序不能再移动。不需要额外硬件，但必须连续存放，难以实现共享、动态链接和虚拟存储。</li>
+        <li><strong>动态重定位</strong>：装入时保持逻辑地址不变，执行每条指令时由<strong>重定位寄存器（基址寄存器）</strong>把逻辑地址加上基址得到物理地址。支持程序移动、离散分配、共享和虚拟存储，但需要硬件支持。</li>
+      </ul>
+      <p>程序要经过<strong>编译 → 链接 → 装入</strong>三步才能运行；地址变换可以发生在装入时（静态），也可以发生在执行时（动态）。</p>`,
+    table: {
+      head: ['方式', '变换时机', '硬件支持', '程序能否移动'],
+      rows: [
+        ['静态重定位', '装入时一次完成', '不需要专门硬件', '不能'],
+        ['动态重定位', '每条指令执行时', '需要重定位/基址寄存器', '可以']
+      ]
+    }
+  },
+  link: {
+    title: '链接（静态链接与动态链接）',
+    html: `<p>链接是把多个目标模块和库函数拼接成一个可执行装入模块的过程，按发生时机分三类：</p>
+      <ul>
+        <li><strong>静态链接</strong>：装入前一次链接完成。装入模块大、执行速度快，但库代码被复制进每个程序，浪费空间，库升级后必须重新链接。</li>
+        <li><strong>装入时动态链接</strong>：边装入边链接，便于修改和更新模块。</li>
+        <li><strong>运行时动态链接</strong>：执行中真正用到某个模块时才链接装入，节省内存、加快装入，并便于多个进程共享同一模块；需要操作系统和链接机构支持（如间接字 + 链接中断）。</li>
+      </ul>
+      <p>动态链接通常以<strong>段</strong>为单位，与段式、段页式管理配合使用。</p>`,
+    table: {
+      head: ['方式', '链接时机', '装入模块大小', '执行速度', '便于库升级'],
+      rows: [
+        ['静态链接', '装入前', '较大', '较快', '不方便'],
+        ['装入时动态链接', '装入过程中', '较小', '较快', '较方便'],
+        ['运行时动态链接', '执行中用到时', '最小', '首次调用略慢', '方便']
+      ]
+    }
+  },
+  paging: {
+    title: '页式存储管理',
+    html: `<p>把逻辑地址空间等分成<strong>页</strong>，内存等分成<strong>物理块（页框）</strong>，页与块大小相同，页可以离散装入任意空闲块。</p>
+      <ul>
+        <li>逻辑地址 = <strong>页号 P</strong> + <strong>页内偏移 W</strong>；物理地址 = <strong>块号 b × 页大小 + W</strong>。</li>
+        <li><strong>页表</strong>记录“页号 → 物理块号”；页表项还常含状态位、访问位、修改位、外存地址。</li>
+        <li><strong>快表 TLB</strong> 是页表的高速缓存，命中时不必访问内存中的页表，用来加速地址变换。</li>
+        <li><strong>页面大小</strong>是折中：页小则内部碎片小，但页表长、缺页与换入换出次数多；页大则页表短，但内部碎片大。</li>
+        <li>页式没有外部碎片，只有最后一页的<strong>内部碎片</strong>；页是物理划分单位，不便于按逻辑共享。</li>
+      </ul>`,
+    fig: 'pages',
+    cap: '页式存储：逻辑页离散放入物理块，用页表串起来'
+  },
+  segment: {
+    title: '段式存储管理',
+    html: `<p>按程序的<strong>逻辑结构</strong>分段（代码段、数据段、栈段等），每段有段名、段长和基址；内存按段分配，段内连续、段间可以离散。</p>
+      <ul>
+        <li>逻辑地址是<strong>二维</strong>的：段号 S + 段内偏移 W；段的长度由该段<strong>逻辑信息长度</strong>决定，是可变的。</li>
+        <li><strong>段表</strong>：段号 → 段基址 + 段长 + 存取方式/状态位。</li>
+        <li>地址变换：段号查段表 → 检查偏移是否小于段长（越界保护）→ 段基址 + 偏移。</li>
+        <li>优点：便于<strong>共享</strong>（共享段表项）、<strong>保护</strong>（按段设权限）、<strong>动态链接</strong>和段的动态增长。</li>
+        <li>缺点：段长不固定，会产生<strong>外部碎片</strong>，内存分配与回收较复杂。</li>
+      </ul>`
+  },
+  segpage: {
+    title: '段页式存储管理',
+    html: `<p>先把进程按逻辑分成<strong>段</strong>，再把每段等分成<strong>页</strong>，内存按块分配：<strong>段号 S → 段内页号 P → 页内偏移 W</strong>。</p>
+      <ul>
+        <li>每个进程一张段表，每个段一张页表；段表项给出该段页表长度和页表始址。</li>
+        <li>地址变换：段号查段表 → 页号查页表 → 块号 + 页内偏移，共需<strong>三次访问内存</strong>（段表、页表、数据），可用快表加速。</li>
+        <li>兼具段式“便于共享、保护、动态链接”和页式“无外部碎片、内存利用率高”的优点；缺点是硬件复杂、开销大。</li>
+      </ul>`,
+    table: {
+      head: ['项目', '页式', '段式', '段页式'],
+      rows: [
+        ['划分单位', '页（物理，等长）', '段（逻辑，不等长）', '先分段，段内再分页'],
+        ['地址维度', '一维（页号+偏移）', '二维（段号+偏移）', '二维（段号+页号+偏移）'],
+        ['碎片', '内部碎片', '外部碎片', '内部碎片'],
+        ['共享与保护', '按页，不方便', '按段，方便', '按段，方便'],
+        ['地址变换', '页表 1 次', '段表 1 次', '段表 + 页表 2 次']
+      ]
+    }
+  },
+  part: {
+    title: '连续分配与可变分区算法',
+    html: `<p>连续分配要求一个进程占一片<strong>连续</strong>内存，分单一连续、固定分区、可变分区三类。</p>
+      <ul>
+        <li><strong>单一连续分配</strong>：内存分系统区和用户区，一次只放一道程序；无外部碎片，但内存利用率最低，不支持多道程序设计。</li>
+        <li><strong>固定分区</strong>：分区大小可相等或不等；不等分区更灵活，但会产生<strong>内部碎片</strong>，分区数固定。</li>
+        <li><strong>可变分区</strong>：按需划分，无内部碎片，但会产生<strong>外部碎片</strong>，需要“紧凑（拼接）”来合并。</li>
+      </ul>
+      <p>空闲分区链的四种放置算法见下表。首次适应通常性能最好；最佳适应容易留下难以利用的小碎片；最坏适应分配后剩余块仍较大；下次适应从上次结束位置继续查找。</p>`,
+    table: {
+      head: ['算法', '空闲链排序', '主要特点', '主要缺点'],
+      rows: [
+        ['首次适应 FF', '地址递增', '低地址优先，实现简单、速度快', '低地址被反复切割，留下小碎片'],
+        ['下次适应 NF', '地址递增（循环）', '从上次结束处继续找，分配均匀', '缺少大空闲区'],
+        ['最佳适应 BF', '容量递增', '尽量用最合适的块，大块保留', '产生大量小碎片，外部碎片多'],
+        ['最坏适应 WF', '容量递减', '总用最大块，剩余块仍较大', '大块很快被耗尽']
+      ]
+    }
+  },
+  vm: {
+    title: '虚拟存储器',
+    html: `<p>虚拟存储器是<strong>从逻辑上扩充内存</strong>的技术：程序只装入部分页面或段就能运行，访问到不在内存的部分再由系统自动调入。</p>
+      <ul>
+        <li>四个特征：<strong>离散性</strong>（不必连续存放）、<strong>多次性</strong>（分多次调入）、<strong>对换性</strong>（运行中可换入换出）、<strong>虚拟性</strong>（逻辑上扩充容量）。</li>
+        <li>理论依据是<strong>局部性原理</strong>：时间局部性 + 空间局部性，程序在一段时间内只访问少量页面。</li>
+        <li>实现方式：请求分页、请求分段、请求段页式；需要页表/段表、缺页中断机构、地址变换机构和页面置换算法。</li>
+        <li>虚拟容量不是无限大，上限由<strong>逻辑地址空间</strong>与<strong>内存 + 外存总容量</strong>共同决定。</li>
+      </ul>`
+  },
+  demandpage: {
+    title: '请求分页与缺页中断',
+    html: `<p>在基本分页基础上增加“按需调页”，页表项增加四个字段：</p>
+      <ul>
+        <li><strong>状态位 P</strong>：1 表示在内存，0 表示不在内存；访问 P=0 的页就产生<strong>缺页中断</strong>。</li>
+        <li><strong>访问字段 A</strong>：记录该页一段时间内被访问的次数，供置换算法使用。</li>
+        <li><strong>修改位 M</strong>：1 表示调入后被改写过，换出时必须写回外存。</li>
+        <li><strong>外存地址</strong>：记录该页在磁盘上的位置。</li>
+      </ul>
+      <p><strong>缺页中断</strong>是在指令执行期间产生并处理的内部中断，一条指令可能触发<strong>多次</strong>缺页；一般中断要等一条指令执行完才响应。</p>
+      <p>处理过程：保存现场 → 查外存地址 → 找空闲块（无空闲则置换）→ 调入页面并更新页表 → 恢复现场、重新执行被中断的指令。</p>
+      <p>调入策略：<strong>请调</strong>（缺页才调入，常用）与<strong>预调</strong>（按局部性提前调入若干页）；调入位置可选对换区（速度快，适合频繁换入换出）或文件区。</p>`,
+    fig: 'pte',
+    cap: '请求分页的页表项：在页号、块号之外多出四个字段'
+  },
+  replace: {
+    title: '页面置换算法',
+    html: `<p>内存没有空闲块时，必须选一页换出。评价标准是<strong>缺页率</strong>，同时要考虑实现开销。</p>
+      <ul>
+        <li><strong>OPT（最佳）</strong>：淘汰未来最长时间不再使用的页，缺页率最低；但需要预知未来，<strong>无法实现</strong>，只作理论下界。</li>
+        <li><strong>FIFO</strong>：淘汰最先进入内存的页。实现最简单，但可能换出常用页，且会出现<strong>Belady 异常</strong>（物理块增多、缺页反而增加）。</li>
+        <li><strong>LRU</strong>：淘汰最近最久未使用的页，依据页面上一次访问时间。性能接近 OPT，但需要硬件记录访问历史，开销大。</li>
+        <li><strong>Clock（NRU）</strong>：每页设一个访问位，指针循环扫描，遇到 1 置 0 并跳过，遇到 0 就淘汰；是 LRU 的近似，开销小、性能接近 LRU。</li>
+      </ul>`,
+    table: {
+      head: ['算法', '淘汰依据', '优点', '缺点'],
+      rows: [
+        ['OPT', '未来最久不再使用', '缺页率最低', '无法实现，只能作标准'],
+        ['FIFO', '最先进入内存', '实现最简单', '可能出现 Belady 异常'],
+        ['LRU', '最近最久未使用', '性能接近 OPT', '需要硬件支持，开销大'],
+        ['Clock', '访问位 + 循环指针', '开销小，接近 LRU', '精度略低于 LRU']
+      ]
+    }
+  },
+  resident: {
+    title: '驻留集、分配策略与抖动',
+    html: `<p><strong>驻留集</strong>是进程当前实际占用的物理块集合。驻留集太小则缺页频繁；太大则浪费内存、降低并发度。</p>
+      <ul>
+        <li><strong>固定分配</strong>：进程创建时确定块数，运行中不变；实现简单，但难以适应程序阶段性变化。</li>
+        <li><strong>可变分配</strong>：运行中按缺页率动态增减块数，灵活但开销大；可配合全局置换或局部置换。</li>
+        <li><strong>抖动（颠簸）</strong>：分配的块数少于工作集需要，刚换出的页立刻又被访问，导致<strong>缺页率急剧上升、CPU 利用率明显下降</strong>。</li>
+        <li>预防抖动：采用<strong>局部置换</strong>、按工作集模型分配足够块数、控制多道程序度、挂起部分进程、动态调整驻留集。</li>
+      </ul>`,
+    table: {
+      head: ['分配方式', '块数是否固定', '置换范围', '特点'],
+      rows: [
+        ['固定分配 + 局部置换', '固定', '仅在本进程内置换', '简单，但块数难确定'],
+        ['可变分配 + 全局置换', '可变', '可换出其他进程的页', '灵活，但影响其他进程'],
+        ['可变分配 + 局部置换', '可变', '仅在本进程内置换', '常用，兼顾灵活与稳定']
+      ]
+    }
+  },
+  locality: {
+    title: '局部性原理与预调策略',
+    html: `<p>程序执行具有<strong>局部性</strong>：</p>
+      <ul>
+        <li><strong>时间局部性</strong>：刚被访问的指令或数据很可能马上再次被访问（循环、计数器）。</li>
+        <li><strong>空间局部性</strong>：刚访问的地址附近的单元很可能马上被访问（数组、顺序指令）。</li>
+      </ul>
+      <p>局部性是虚拟存储、Cache 和<strong>预调（预取）</strong>策略的共同依据：只把当前工作集调入内存，程序就能高效运行。预调按“最近访问页的相邻页”提前调入，可减少缺页，但调得过多会浪费内存、增加 I/O。</p>`,
+    fig: 'locality',
+    cap: '时间局部性与空间局部性'
+  },
+  demandseg: {
+    title: '请求段式存储管理',
+    html: `<p>请求段式在段式基础上按需调入段，段表项增加<strong>状态位、访问位、修改位、增补位、外存地址</strong>等。</p>
+      <ul>
+        <li>以<strong>段</strong>为单位分配和换入换出；段长可变，便于按逻辑共享、保护和动态链接。</li>
+        <li><strong>共享</strong>：多个进程的段表项指向同一段的内存地址，通过共享标志或共享段表实现。</li>
+        <li><strong>动态链接</strong>：运行中用到某段才链接装入；需要间接字和链接中断机构，访问未链接段时产生中断完成链接。</li>
+        <li><strong>增补位</strong>：标记该段在运行中是否允许或发生过动态增长，便于段的动态扩展。</li>
+        <li>缺点：段长不定，换入换出开销大，仍可能有外部碎片。</li>
+      </ul>`,
+    table: {
+      head: ['项目', '请求页式', '请求段式'],
+      rows: [
+        ['划分单位', '页（等长）', '段（不等长，按逻辑）'],
+        ['地址空间', '一维', '二维'],
+        ['共享与保护', '按页，较困难', '按段，方便'],
+        ['动态链接与增长', '不方便', '方便'],
+        ['碎片', '内部碎片', '外部碎片']
+      ]
+    }
+  },
+  io: {
+    title: 'I/O 系统与设备管理',
+    html: `<p>I/O 管理的目标是<strong>提高设备利用率、提高 CPU 与设备并行度、方便用户使用、统一管理设备</strong>，而不是只顾 CPU 利用率。</p>
+      <ul>
+        <li>按传输单位分：<strong>块设备</strong>（磁盘，可寻址，以数据块为单位）和<strong>字符设备</strong>（键盘、打印机，不可寻址，以字符为单位）。</li>
+        <li>按共享属性分：<strong>独占设备</strong>（打印机）、<strong>共享设备</strong>（磁盘）、<strong>虚拟设备</strong>（SPOOLing 改造后的设备）。</li>
+        <li>四级结构：<strong>CPU/内存 → 通道 → 设备控制器 → 设备</strong>；控制器由与 CPU 的接口、I/O 逻辑、与设备的接口组成。</li>
+        <li><strong>设备驱动程序</strong>位于内核 I/O 子系统和设备控制器之间，负责把抽象 I/O 请求翻译成设备命令、启动设备并处理中断；它不负责管理内存中的数据。</li>
+        <li><strong>设备独立性</strong>：用户使用逻辑设备名，系统通过逻辑设备表 LUT 映射到物理设备；好处是分配灵活、更换设备不必改程序、便于 I/O 重定向。</li>
+      </ul>`,
+    fig: 'ioStack',
+    cap: '主机 I/O 的四级结构'
+  },
+  iocontrol: {
+    title: '四种 I/O 控制方式',
+    html: `<p>按 CPU 干预程度从多到少排列：<strong>程序直接控制 → 中断驱动 → DMA → 通道</strong>。</p>
+      <ul>
+        <li><strong>程序直接控制</strong>：CPU 不断轮询设备状态，忙等；以字或字节为单位传送，CPU 几乎全程参与。</li>
+        <li><strong>中断驱动</strong>：每传送一个字节或字中断一次；CPU 等待期间可做其他工作，但中断过于频繁。</li>
+        <li><strong>DMA</strong>：以<strong>数据块</strong>为单位，由 DMA 控制器的四个寄存器配合完成传送：<strong>CR</strong>（Command Register，命令/控制寄存器）、<strong>MAR</strong>（Memory Address Register，内存地址寄存器）、<strong>DR</strong>（Data Register，数据寄存器）、<strong>DC</strong>（Data Counter，数据计数器）；数据不经过 CPU，CPU 只在传送开始和结束时干预。</li>
+        <li><strong>通道</strong>：通道是“特殊处理机”，执行通道程序，一次启动可完成一组数据块的传送；CPU 干预最少，适合高速外设，传输速度最高。</li>
+      </ul>`,
+    table: {
+      head: ['方式', '传送单位', 'CPU 干预', '数据是否经 CPU', '适用场景'],
+      rows: [
+        ['程序直接控制', '字/字节', '全程轮询', '经过', '极简单、低速设备'],
+        ['中断驱动', '字/字节', '每个数据一次', '经过', '中低速字符设备'],
+        ['DMA', '数据块', '每块首尾各一次', '不经过', '高速块设备'],
+        ['通道', '一组数据块', '一组只启动一次', '不经过', '大型机高速外设']
+      ]
+    },
+    fig: 'ctrlModes',
+    cap: '四种 I/O 控制方式的 CPU 干预对比'
+  },
+  buffer: {
+    title: '缓冲管理',
+    html: `<p>缓冲是在 CPU 与设备之间设置中转区，目的是<strong>缓和速度差异、减少中断次数、提高 CPU 与 I/O 的并行性</strong>。</p>
+      <ul>
+        <li><strong>单缓冲</strong>：只有一个缓冲区，输入/输出与处理只能部分并行。</li>
+        <li><strong>双缓冲</strong>：两个缓冲区交替使用，可以一边装入一边取出，并行性明显提高。</li>
+        <li><strong>循环缓冲</strong>：多个缓冲区组成环形队列，适合连续、高速的数据流。</li>
+        <li><strong>缓冲池</strong>：系统统一管理一组缓冲区，按需分配（空缓冲队列、输入队列、输出队列），供多个进程共享，利用率最高。</li>
+      </ul>`,
+    table: {
+      head: ['方式', '缓冲区数量', '并行性', '主要用途'],
+      rows: [
+        ['单缓冲', '1 个', '较低', '简单的中低速设备'],
+        ['双缓冲', '2 个', '较高', '一边输入一边处理'],
+        ['循环缓冲', '多个环形', '高', '连续数据流'],
+        ['缓冲池', '公用一组', '最高', '多进程共享，提高利用率']
+      ]
+    }
+  },
+  spool: {
+    title: 'SPOOLing（假脱机）技术',
+    html: `<p>SPOOLing 用磁盘上的<strong>输入井/输出井</strong>加内存缓冲区，把一台独占设备虚拟成多台共享设备。</p>
+      <ul>
+        <li>用户进程把输出写入<strong>输出井</strong>并排队，输出进程 SPo 再按队列逐张送到打印机；输入方向由 SPi 预读入输入井。</li>
+        <li>原来“申请—独占—释放”的打印机，变成“写入磁盘井即可返回”，把对低速设备的操作变成对磁盘的存取，<strong>提高了 I/O 速度</strong>。</li>
+        <li>SPOOLing 是典型的<strong>虚拟设备</strong>技术，需要多道程序、磁盘和通道/中断支持。</li>
+        <li>注意：它并没有让打印机真正并行打印，而是让多个进程可以“同时”提交打印请求。</li>
+      </ul>`,
+    fig: 'spool',
+    cap: 'SPOOLing：用磁盘井把独占打印机改造成共享设备'
+  },
+  diskstruct: {
+    title: '磁盘结构与访问时间',
+    html: `<p>磁盘由盘面、磁道、柱面、扇区组成：<strong>柱面号（寻道）+ 盘面号（选磁头）+ 扇区号（旋转定位）</strong>唯一确定一个数据块。</p>
+      <p><strong>访问时间 = 寻道时间 Ts + 旋转延迟 Tr + 传输时间 Tt</strong></p>
+      <ul>
+        <li>平均旋转延迟 = 转一周时间的一半 = <strong>1/(2r)</strong>，其中 r 为每秒转数；例如 7200 r/min = 120 r/s。</li>
+        <li>传输时间 Tt = 读取字节数 ÷ 数据传输率。</li>
+        <li>减少访问时间：提高转速、增大道密度和位密度、采用磁盘缓存、按柱面组织数据、连续存放、使用磁盘调度算法。</li>
+        <li>顺序访问和随机访问可能相差数百倍，因为随机访问每次都要重新寻道和旋转。</li>
+      </ul>`,
+    fig: 'accessTime',
+    cap: '访问时间的组成与顺序/随机访问对比'
+  },
+  disksched: {
+    title: '磁盘调度算法',
+    html: `<p>磁盘调度决定磁头服务请求的顺序，目标是<strong>使平均寻道时间最短</strong>。</p>
+      <ul>
+        <li><strong>FCFS</strong>：按请求到达顺序服务，公平、简单，但磁头来回移动，平均寻道时间长。</li>
+        <li><strong>SSTF</strong>：每次选离当前磁头最近的请求，平均寻道时间最短，但可能让远端请求<strong>饥饿</strong>。</li>
+        <li><strong>SCAN（电梯）</strong>：沿一个方向服务到端点再折返，兼顾效率与公平，不会饥饿。</li>
+        <li><strong>C-SCAN</strong>：只在一个方向服务，到端点后快速返回另一端，返回途中不服务，响应更均匀。</li>
+        <li><strong>LOOK / C-LOOK</strong>：不必到达物理端点，到该方向最后一个请求就折返。</li>
+      </ul>`,
+    table: {
+      head: ['算法', '移动方向', '优点', '缺点'],
+      rows: [
+        ['FCFS', '按到达顺序', '公平、实现简单', '平均寻道时间长'],
+        ['SSTF', '每次选最近', '平均寻道最短', '可能饥饿'],
+        ['SCAN', '一个方向到端点再折返', '效率高、不饥饿', '两端请求等待不均'],
+        ['C-SCAN', '单向服务，快速返回', '响应均匀', '返回开销固定']
+      ]
+    },
+    fig: 'sched',
+    cap: '同一请求串下 FCFS 与 SSTF 的磁头移动对比'
+  },
+  raid: {
+    title: 'RAID 各级别对比',
+    html: `<p>RAID 把多块磁盘组合成一个逻辑盘，目标是<strong>提高速度、增加容量、提供冗余</strong>；不同级别就是这三者的不同折中。</p>
+      <ul>
+        <li><strong>RAID 0</strong>：条带化，数据分散到各盘并行读写，速度最快、利用率 100%，但<strong>没有任何冗余</strong>，坏一块盘数据全部丢失。</li>
+        <li><strong>RAID 1</strong>：镜像，两份完全相同的数据；可靠性高、读性能好，但<strong>利用率只有 50%</strong>，写要写两份。</li>
+        <li><strong>RAID 2</strong>：位级条带 + 海明码纠错，已很少使用。</li>
+        <li><strong>RAID 3</strong>：位/字节级条带 + 专用校验盘，单盘校验，一次只能处理一个 I/O。</li>
+        <li><strong>RAID 4</strong>：块级条带 + 专用校验盘，校验盘容易成为写瓶颈。</li>
+        <li><strong>RAID 5</strong>：块级条带 + <strong>分布式校验</strong>，校验块轮流存放在各盘，没有专用校验盘；允许坏一块盘，利用率 (N-1)/N。</li>
+        <li><strong>RAID 6</strong>：双校验（P + Q），允许同时坏两块盘，可靠性最高，但写开销更大、利用率 (N-2)/N。</li>
+        <li><strong>RAID 10</strong>：先镜像再条带，兼有 RAID 1 的可靠和 RAID 0 的速度，利用率 50%。</li>
+      </ul>
+      <p>选型：追求速度选 RAID 0；追求可靠选 RAID 1/10；容量、速度、可靠性折中选 RAID 5；更高可靠选 RAID 6。</p>`,
+    table: {
+      head: ['级别', '技术', '最少盘数', '容错能力', '利用率', '特点'],
+      rows: [
+        ['RAID 0', '条带化', '2', '无', '100%', '速度最快，无冗余'],
+        ['RAID 1', '镜像', '2', '坏一块', '50%', '可靠，写入两份'],
+        ['RAID 2', '位级条带 + 海明码', '3', '可纠错', '较低', '已淘汰'],
+        ['RAID 3', '字节级条带 + 专用校验', '3', '坏一块', '(N-1)/N', '并行度低'],
+        ['RAID 4', '块级条带 + 专用校验', '3', '坏一块', '(N-1)/N', '校验盘成写瓶颈'],
+        ['RAID 5', '块级条带 + 分布式校验', '3', '坏一块', '(N-1)/N', '综合折中，最常用'],
+        ['RAID 6', '双校验 P+Q', '4', '坏两块', '(N-2)/N', '可靠性最高，写开销大'],
+        ['RAID 10', '先镜像再条带', '4', '坏一块（每组）', '50%', '速度快且可靠']
+      ]
+    },
+    fig: 'raid',
+    cap: 'RAID 0 / RAID 1 / RAID 5 的数据与校验布局'
+  },
+  devicealloc: {
+    title: '设备分配',
+    html: `<p>设备分配的任务是按进程请求分配设备、控制器和通道，并保证系统有序、安全地使用设备。</p>
+      <ul>
+        <li>数据结构：<strong>设备控制表 DCT</strong>、<strong>控制器控制表 COCT</strong>、<strong>通道控制表 CHCT</strong>、<strong>系统设备表 SDT</strong>；进程控制块 PCB 记录进程占用的设备，但它不是“设备分配的数据结构”。</li>
+        <li>分配依据：<strong>设备类型号 + 相对设备号</strong>（逻辑设备名经 LUT 转换）。</li>
+        <li><strong>安全分配</strong>：进程发出 I/O 请求后立即阻塞，直到 I/O 完成才唤醒；不会死锁，但 CPU 与设备并行性差。</li>
+        <li><strong>不安全分配</strong>：发出请求后继续运行，可同时申请多台设备；效率高，但可能死锁。</li>
+        <li>分配方式：静态分配（运行前一次分好）和动态分配（运行时申请）。</li>
+      </ul>`,
+    table: {
+      head: ['方式', '请求后进程状态', '能否同时申请多台', '死锁风险', '并行性'],
+      rows: [
+        ['安全分配', '立即阻塞', '不能', '无', '较差'],
+        ['不安全分配', '继续运行', '可以', '有', '较好']
+      ]
+    }
+  },
+  linuxfs: {
+    title: 'Linux 文件与目录命令',
+    html: `<p>实验 10 常用命令见下表。通配符 <code>*</code> 由 shell 展开；<code>cp</code> 复制目录、<code>rm</code> 删除目录都必须加递归选项 <code>-r</code>。</p>`,
+    table: {
+      head: ['功能', '命令', '说明'],
+      rows: [
+        ['显示当前目录', 'pwd', 'print working directory'],
+        ['长格式列出全部文件', 'ls -al', '-a 含隐藏文件，-l 长格式'],
+        ['进入上一级 / 主目录', 'cd .. / cd ~', '~ 表示当前用户主目录'],
+        ['递归创建多级目录', 'mkdir -p /home/stu/a/b', '-p 父目录不存在时自动创建'],
+        ['删除非空目录', 'rm -r 目录', '-r 递归删除'],
+        ['复制目录', 'cp -r 源 目标', '目录必须加 -r'],
+        ['移动或改名', 'mv 源 目标', '目标为目录时是移动'],
+        ['创建空文件', 'touch 文件名', '也可更新时间戳'],
+        ['统计行数', 'wc -l 文件', '-l 只统计行数'],
+        ['按名查找', 'find 路径 -name "*.conf"', '支持通配符'],
+        ['判断文件类型', 'file 文件名', '文本、目录、可执行文件等']
+      ]
+    }
+  },
+  linuxperm: {
+    title: 'Linux 权限与用户管理',
+    html: `<p>Linux 中每个文件有<strong>属主 u、属组 g、其他用户 o</strong> 三类用户，权限 r/w/x 对应数字 <strong>4/2/1</strong>。</p>
+      <ul>
+        <li><strong>数字法</strong>：chmod 755 = 属主 rwx(7)、属组 r-x(5)、其他 r-x(5)；chmod 644 = rw-r--r--。</li>
+        <li><strong>符号法</strong>：chmod u+x run.sh、chmod g-w file、chmod o=r file。</li>
+        <li>chown 修改属主（-R 递归），chgrp 修改属组；useradd 新建用户，passwd 设置密码，su 切换用户，whoami 查看当前用户，sudo 以超级用户执行单条命令。</li>
+        <li>ls -l 第一列首字符：d 表示目录，- 表示普通文件，l 表示链接，c/b 表示设备；新建文件的默认权限由 <strong>umask</strong> 决定。</li>
+        <li>用户账号信息在 <code>/etc/passwd</code>，加密后的密码在 <code>/etc/shadow</code>。</li>
+      </ul>`,
+    table: {
+      head: ['数字', '权限', '含义'],
+      rows: [
+        ['7', 'rwx', '读 + 写 + 执行'],
+        ['6', 'rw-', '读 + 写'],
+        ['5', 'r-x', '读 + 执行'],
+        ['4', 'r--', '只读'],
+        ['0', '---', '无权限']
+      ]
+    }
+  }
+};
+
+/* 每道题关联的知识点（未列出的按章节给默认值） */
+(function () {
+  const M = window.KPMAP = {};
+  const add = (keys, ids) => ids.forEach((id) => { M[id] = keys; });
+
+  add(['reloc'], ['ch5-1', 'ch5-2', 'ch5-11', 'ch5-22', 'f1']);
+  add(['link'], ['ch5-3', 'ch5-18', 'ch5-21']);
+  add(['paging'], ['ch5-4', 'ch5-7', 'ch5-14', 'ch5-16', 'ch5-26', 'ch5-32', 'ch5-36', 'f2', 'f3', 'k1']);
+  add(['paging', 'vm'], ['ch5-34']);
+  add(['segment'], ['ch5-5', 'ch5-6', 'ch5-10', 'ch5-15', 'ch5-20', 'ch5-28', 'ch5-30', 'ch5-33', 'f4']);
+  add(['segpage'], ['ch5-8', 'ch5-17', 'ch5-27', 'ch5-29', 'ch5-37', 'f6']);
+  add(['part'], ['ch5-9', 'ch5-12', 'ch5-13', 'ch5-19', 'ch5-23', 'ch5-24', 'ch5-25', 'ch5-31', 'ch5-35', 'f5']);
+
+  add(['vm'], ['ch6-1', 'f7']);
+  add(['demandpage'], ['ch6-3', 'ch6-4', 'ch6-12', 'ch6-21', 'ch6-24', 'ch6-26', 'f8', 'f9', 'f10']);
+  add(['replace'], ['ch6-5', 'ch6-6', 'ch6-7', 'ch6-8', 'ch6-13', 'ch6-14', 'ch6-15', 'ch6-16', 'ch6-22', 'ch6-28', 'ch6-31', 'ch6-36', 'f12', 'k2', 'k3', 'k4']);
+  add(['resident'], ['ch6-9', 'ch6-10', 'ch6-17', 'ch6-18', 'ch6-25', 'ch6-29', 'ch6-30', 'ch6-32', 'ch6-35', 'f11']);
+  add(['locality'], ['ch6-11']);
+  add(['demandseg'], ['ch6-2', 'ch6-19', 'ch6-20', 'ch6-23', 'ch6-27', 'ch6-33', 'ch6-34', 'ch6-37']);
+
+  add(['io'], ['ch7-1', 'ch7-2', 'ch7-3', 'ch7-7', 'ch7-11', 'ch7-12', 'ch7-17', 'ch7-26', 'ch7-32']);
+  add(['iocontrol'], ['ch7-4', 'ch7-5', 'ch7-10', 'ch7-20', 'ch7-24', 'ch7-30', 'ch7-31', 'f16', 'f17']);
+  add(['buffer'], ['ch7-14', 'ch7-21', 'ch7-23', 'ch7-28']);
+  add(['spool'], ['ch7-6', 'ch7-18', 'f18']);
+  add(['diskstruct'], ['ch7-13', 'ch7-19', 'ch7-22', 'f13', 'f14', 'k5', 'k6', 'k7']);
+  add(['disksched'], ['ch7-8', 'ch7-16', 'f15']);
+  add(['raid'], ['ch7-9', 'ch7-25']);
+  add(['devicealloc'], ['ch7-15', 'ch7-27', 'ch7-29']);
+
+  add(['linuxfs'], ['f19', 'f20', 'f21', 'f22', 'f23', 'f24', 's1', 's2', 's7']);
+  add(['linuxperm'], ['f25', 'f26', 'f27', 'f28', 'f29', 'f30', 'f31', 's3', 's4', 's5', 's6']);
+})();
+</script>
+
+<script>
+/* ============================================================
+   渲染引擎
+   ============================================================ */
+(function () {
+  const B = window.BANK;
+  const FIG = window.FIG;
+  const KP = window.KP || {};
+  const KPMAP = window.KPMAP || {};
+  const LETTER = ['A', 'B', 'C', 'D', 'E', 'F'];
+  const state = { answered: 0, right: 0, wrong: 0 };
+  const fstate = { kind: 'all', ch: 'all', wrong: false };
+
+  /* ---------- 做题记录 ---------- */
+  const STORE = 'osbank_rec_v1::' + (B.meta.store || 'final');
+  const ITEMS = {};
+  ['choice', 'fill', 'calc', 'code'].forEach((k) => (B[k] || []).forEach((it) => { ITEMS[it.id] = it; }));
+  let rec = {};
+  try { rec = JSON.parse(localStorage.getItem(STORE) || '{}') || {}; } catch (e) { rec = {}; }
+  function saveRec() { try { localStorage.setItem(STORE, JSON.stringify(rec)); } catch (e) {} }
+  function setRec(id, ok, extra) {
+    if (!id) return;
+    rec[id] = Object.assign({ ok: !!ok }, extra || {});
+    saveRec();
+  }
+  function syncScore() {
+    let a = 0, r = 0, w = 0;
+    Object.keys(rec).forEach((id) => {
+      const x = rec[id];
+      if (!ITEMS[id] || !x || typeof x.ok !== 'boolean') return;
+      a++; if (x.ok) r++; else w++;
+    });
+    state.answered = a; state.right = r; state.wrong = w;
+    updateScore();
+  }
+
+
+  const el = (tag, cls, html) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html != null) n.innerHTML = html;
+    return n;
+  };
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const rich = (s) => String(s)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>');
+
+  function figBox(key, cap) {
+    if (!key || !FIG[key]) return null;
+    const w = el('div', 'fig', FIG[key]);
+    if (cap) w.appendChild(el('div', 'figcap', cap));
+    return w;
+  }
+  function exBox(html) {
+    const d = el('div', 'ex', html);
+    d.hidden = true;
+    return d;
+  }
+
+  /* ---------- 相关知识点 ---------- */
+  function kpKeys(it) {
+    if (it.kp) return [].concat(it.kp);
+    if (KPMAP[it.id]) return KPMAP[it.id];
+    const byCh = { ch5: ['paging'], ch6: ['demandpage'], ch7: ['io'], exp10: ['linuxfs'], exp12: ['linuxperm'] };
+    return byCh[it.ch] || [];
+  }
+  function kpTable(t) {
+    const wrap = el('div', 'kptable');
+    wrap.innerHTML = '<table><thead><tr>' +
+      t.head.map((h) => '<th>' + rich(h) + '</th>').join('') +
+      '</tr></thead><tbody>' +
+      t.rows.map((r) => '<tr>' + r.map((c) => '<td>' + rich(c) + '</td>').join('') + '</tr>').join('') +
+      '</tbody></table>';
+    return wrap;
+  }
+  function kpBlock(it) {
+    const keys = kpKeys(it);
+    if (!keys.length) return null;
+    const box = el('div', 'kp');
+    box.appendChild(el('div', 'kptitle', '相关知识点'));
+    let n = 0;
+    keys.forEach((k) => {
+      const t = KP[k];
+      if (!t) return;
+      const item = el('div', 'kpitem');
+      item.appendChild(el('h5', null, t.title));
+      if (t.html) item.appendChild(el('div', 'kptext', t.html));
+      if (t.table) item.appendChild(kpTable(t.table));
+      if (t.fig && t.fig !== it.fig) {
+        const f = figBox(t.fig, t.cap);
+        if (f) item.appendChild(f);
+      }
+      box.appendChild(item);
+      n++;
+    });
+    return n ? box : null;
+  }
+
+
+  /* ---------- 题头 ---------- */
+  function head(no, text, tag) {
+    const h = el('div', 'qhead');
+    h.appendChild(el('span', 'qno', no));
+    const body = el('div', 'qbody');
+    const t = el('div', 'qtext', rich(text));
+    if (tag) t.appendChild(el('span', 'tag', tag));
+    body.appendChild(t);
+    h.appendChild(body);
+    return { head: h, body };
+  }
+
+  /* ---------- 选择题 ---------- */
+  function renderChoice(items) {
+    items.forEach((it, idx) => {
+      const card = el('article', 'q');
+      card.dataset.kind = 'choice';
+      card.dataset.ch = it.ch || '';
+      card.dataset.id = it.id;
+      const h = head('选 ' + (idx + 1), it.q, it.tag);
+      card.appendChild(h.head);
+
+      const wrap = el('div', 'opts' + (it.two ? ' two' : ''));
+      const btns = it.opts.map((txt, i) => {
+        const b = el('button', 'opt');
+        b.type = 'button';
+        b.appendChild(el('span', 'k', LETTER[i]));
+        b.appendChild(el('span', 'v', rich(txt)));
+        b.addEventListener('click', () => pick(it, i, btns, verdict, ex));
+        wrap.appendChild(b);
+        return b;
+      });
+      h.body.appendChild(wrap);
+
+      const verdict = el('div', 'verdict');
+      h.body.appendChild(verdict);
+
+      const ex = exBox(
+        '<h4>解析</h4>' +
+        (it.ex ? it.ex.split('\n').map((p) => '<p>' + rich(p) + '</p>').join('') : '') +
+        (it.why ? Object.keys(it.why).map((k) =>
+          '<div class="why' + (+k === it.ans ? ' ok' : ' bad') + '"><b>' + LETTER[+k] + '：</b>' + rich(it.why[k]) + '</div>'
+        ).join('') : '') +
+        (it.fig ? '' : '')
+      );
+      const f = figBox(it.fig, it.cap);
+      if (f) ex.appendChild(f);
+      const kp = kpBlock(it);
+      if (kp) ex.appendChild(kp);
+      h.body.appendChild(ex);
+
+      const r = rec[it.id];
+      const retry = fstate.wrong && r && r.ok === false;
+      if (r && !retry && typeof r.pick === 'number') paintChoice(it, r.pick, btns, verdict, ex);
+
+      document.getElementById('bank-sec-choice').appendChild(card);
+    });
+  }
+
+  function paintChoice(it, i, btns, verdict, ex) {
+    const ok = i === it.ans;
+    btns.forEach((b, k) => {
+      b.disabled = true;
+      if (k === it.ans) b.classList.add('ok');
+      else if (k === i) b.classList.add('bad');
+      else b.classList.add('dim');
+    });
+    verdict.className = 'verdict show ' + (ok ? 'ok' : 'bad');
+    verdict.textContent = ok ? '✓ 正确' : '✗ 错误 —— 正确答案是 ' + LETTER[it.ans];
+    ex.hidden = false;
+    return ok;
+  }
+
+  function pick(it, i, btns, verdict, ex) {
+    if (btns[0].disabled) return;
+    const ok = paintChoice(it, i, btns, verdict, ex);
+    setRec(it.id, ok, { pick: i });
+    syncScore();
+  }
+
+  /* ---------- 填空题 ---------- */
+  const norm = (s) => String(s).trim().toLowerCase()
+    .replace(/\s+/g, '')
+    .replace(/[，。、；：！？,.;:!?（）()《》"'"'「」]/g, '');
+
+  function renderFill(items) {
+    items.forEach((it, idx) => {
+      const card = el('article', 'q');
+      card.dataset.kind = 'fill';
+      card.dataset.ch = it.ch || '';
+      card.dataset.id = it.id;
+      const h = head('填 ' + (idx + 1), '', it.tag);
+      card.appendChild(h.head);
+
+      const holder = el('div', 'filltext');
+      const parts = it.q.split(/_{2,}/);
+      const inputs = [];
+      parts.forEach((p, i) => {
+        holder.appendChild(el('span', null, rich(p)));
+        if (i < parts.length - 1) {
+          const inp = document.createElement('input');
+          inp.className = 'blank';
+          inp.type = 'text';
+          inp.autocomplete = 'off';
+          inp.spellcheck = false;
+          inp.dataset.i = i;
+          inp.placeholder = '…';
+          if (it.w) inp.style.width = it.w;
+          holder.appendChild(inp);
+          inputs.push(inp);
+        }
+      });
+      h.body.appendChild(holder);
+
+      const acts = el('div', 'acts');
+      const bCheck = el('button', 'btn primary', '核对答案');
+      const bShow = el('button', 'btn', '直接看答案');
+      acts.appendChild(bCheck); acts.appendChild(bShow);
+      h.body.appendChild(acts);
+
+      const ex = exBox(
+        '<h4>答案与解析</h4>' +
+        '<p><b>答案：</b>' + it.ans.map((a) => a[0]).join(' ／ ') + '</p>' +
+        (it.ex ? it.ex.split('\n').map((p) => '<p>' + rich(p) + '</p>').join('') : '')
+      );
+      const f = figBox(it.fig, it.cap);
+      if (f) ex.appendChild(f);
+      const kp = kpBlock(it);
+      if (kp) ex.appendChild(kp);
+      h.body.appendChild(ex);
+
+      function check(silent) {
+        let all = true;
+        inputs.forEach((inp, k) => {
+          const okSet = (it.ans[k] || []).map(norm);
+          const ok = okSet.includes(norm(inp.value));
+          inp.classList.toggle('ok', ok);
+          inp.classList.toggle('bad', !ok);
+          if (!ok) all = false;
+        });
+        ex.hidden = false;
+        if (!silent) {
+          bCheck.dataset.done = '1';
+          setRec(it.id, all, { vals: inputs.map((x) => x.value) });
+          syncScore();
+        }
+        return all;
+      }
+
+      bCheck.addEventListener('click', () => check(false));
+      bShow.addEventListener('click', () => {
+        inputs.forEach((inp, k) => { inp.value = (it.ans[k] || [''])[0]; inp.classList.remove('bad'); inp.classList.add('ok'); });
+        ex.hidden = false;
+      });
+
+      const r = rec[it.id];
+      const retry = fstate.wrong && r && r.ok === false;
+      if (r && !retry && Array.isArray(r.vals)) {
+        r.vals.forEach((v, k) => { if (inputs[k]) inputs[k].value = v; });
+        bCheck.dataset.done = '1';
+        check(true);
+      }
+
+      document.getElementById('bank-sec-fill').appendChild(card);
+    });
+  }
+
+  /* ---------- 计算题 ---------- */
+  function renderCalc(items) {
+    items.forEach((it, idx) => {
+      const card = el('article', 'q calc');
+      card.dataset.kind = 'calc';
+      card.dataset.ch = it.ch || '';
+      card.dataset.id = it.id;
+      const h = head('算 ' + (idx + 1), it.q, '计算');
+      card.appendChild(h.head);
+
+      if (it.given && it.given.length) {
+        const kv = el('div', 'kv');
+        kv.appendChild(row('已知', it.given.map((s) => '<div>' + rich(s) + '</div>').join('')));
+        if (it.ask) kv.appendChild(row('要求', it.ask.map((s) => '<div>' + rich(s) + '</div>').join('')));
+        h.body.appendChild(kv);
+      }
+
+      const acts = el('div', 'acts');
+      const bBoard = el('button', 'btn', '✎ 收起画板');
+      const bCalc = el('button', 'btn', '🧮 计算器');
+      const bRev = el('button', 'btn primary', '▸ 看解析');
+      acts.appendChild(bBoard); acts.appendChild(bCalc); acts.appendChild(bRev);
+      h.body.appendChild(acts);
+
+      const board = buildBoard();
+      board.hidden = false;
+      h.body.appendChild(board);
+      bBoard.addEventListener('click', () => {
+        board.hidden = !board.hidden;
+        bBoard.textContent = board.hidden ? '✎ 打开画板' : '✎ 收起画板';
+        if (!board.hidden) board._resize();
+      });
+
+      const pad = buildCalc();
+      pad.hidden = true;
+      h.body.appendChild(pad);
+      bCalc.addEventListener('click', () => {
+        pad.hidden = !pad.hidden;
+        bCalc.textContent = pad.hidden ? '🧮 计算器' : '🧮 收起计算器';
+      });
+
+      const ex = exBox('');
+      ex.hidden = true;
+      if (it.formula && it.formula.length) {
+        ex.appendChild(el('h4', null, '相关公式 / 规则'));
+        const fml = el('div', 'fml');
+        it.formula.forEach(([n, e]) => {
+          const d = el('div', 'f');
+          d.appendChild(el('div', 'fn', n));
+          d.appendChild(el('div', 'fe', e));
+          fml.appendChild(d);
+        });
+        ex.appendChild(fml);
+      }
+      if (it.rules && it.rules.length) {
+        ex.appendChild(el('h4', null, '规则'));
+        ex.appendChild(el('ul', null, it.rules.map((r) => '<li>' + rich(r) + '</li>').join('')));
+      }
+      if (it.steps && it.steps.length) {
+        ex.appendChild(el('h4', null, '解题步骤'));
+        ex.appendChild(el('ol', 'steps', it.steps.map((s) => '<li>' + rich(s) + '</li>').join('')));
+      }
+      if (it.ans) {
+        const a = el('div', 'ansline');
+        a.appendChild(el('div', 'lbl', '答案'));
+        a.appendChild(el('div', 'val', it.ans));
+        ex.appendChild(a);
+      }
+      const f = figBox(it.fig, it.cap);
+      if (f) ex.appendChild(f);
+      const kp = kpBlock(it);
+      if (kp) ex.appendChild(kp);
+      h.body.appendChild(ex);
+      bRev.addEventListener('click', () => {
+        ex.hidden = !ex.hidden;
+        bRev.textContent = ex.hidden ? '▸ 看解析' : '▾ 收起解析';
+      });
+
+
+      document.getElementById('bank-sec-calc').appendChild(card);
+    });
+  }
+
+  function row(k, v) {
+    const r = el('div', 'row');
+    r.appendChild(el('div', 'k', k));
+    r.appendChild(el('div', 'v', v));
+    return r;
+  }
+
+  /* ---------- 计算器 ---------- */
+  function calcEval(s) {
+    const t = String(s)
+      .replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-')
+      .replace(/[^0-9+\-*/().%\s]/g, '');
+    if (!t.trim()) return '';
+    try {
+      const v = Function('"use strict";return (' + t + ')')();
+      if (typeof v !== 'number' || !isFinite(v)) return '错误';
+      return String(Math.round(v * 1e10) / 1e10);
+    } catch (e) { return '错误'; }
+  }
+
+  function buildCalc() {
+    const box = el('div', 'calcpad');
+    const disp = document.createElement('input');
+    disp.className = 'calcdisp';
+    disp.type = 'text';
+    disp.autocomplete = 'off';
+    disp.spellcheck = false;
+    disp.placeholder = '算式，如 (10+3*2)/2，按 = 计算';
+    disp.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); disp.value = calcEval(disp.value); }
+    });
+    box.appendChild(disp);
+
+    const grid = el('div', 'calckeys');
+    const keys = ['C', '⌫', '(', ')', '7', '8', '9', '÷', '4', '5', '6', '×', '1', '2', '3', '−', '0', '.', '±', '+'];
+    keys.forEach((k) => {
+      const b = el('button', 'ck', k);
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        if (k === 'C') disp.value = '';
+        else if (k === '⌫') disp.value = disp.value.slice(0, -1);
+        else if (k === '×') disp.value += '*';
+        else if (k === '÷') disp.value += '/';
+        else if (k === '−') disp.value += '-';
+        else if (k === '±') disp.value = disp.value.startsWith('-') ? disp.value.slice(1) : '-' + disp.value;
+        else disp.value += k;
+        disp.focus();
+      });
+      grid.appendChild(b);
+    });
+    const eq = el('button', 'ck eq', '=');
+    eq.type = 'button';
+    eq.addEventListener('click', () => { disp.value = calcEval(disp.value); disp.focus(); });
+    grid.appendChild(eq);
+    box.appendChild(grid);
+    return box;
+  }
+
+  /* ---------- 白板 ---------- */
+  function buildBoard() {
+    const box = el('div', 'board');
+    const tools = el('div', 'btools');
+    const cwrap = el('div', 'cwrap');
+    const cv = document.createElement('canvas');
+    cwrap.appendChild(cv);
+    const tip = el('div', 'tip', '鼠标 / 手指直接写；橡皮划过即擦掉整笔；写错了用「撤销」');
+
+    let tool = 'pen', w = 2.2, color = '#1d2321', strokes = [], cur = null, W = 1, H = 1, dpr = 1;
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) color = '#e8eae7';
+    const ctx = cv.getContext('2d');
+
+    function redraw() {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      strokes.forEach(draw);
+    }
+    function draw(s) {
+      if (!s.pts.length) return;
+      ctx.save();
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.strokeStyle = s.color; ctx.lineWidth = s.w;
+      if (s.pts.length === 1) {
+        const p = s.pts[0];
+        ctx.beginPath(); ctx.arc(p[0] * W, p[1] * H, s.w / 2, 0, Math.PI * 2);
+        ctx.fillStyle = s.color; ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(s.pts[0][0] * W, s.pts[0][1] * H);
+        for (let i = 1; i < s.pts.length; i++) ctx.lineTo(s.pts[i][0] * W, s.pts[i][1] * H);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+    function resize() {
+      const r = cwrap.getBoundingClientRect();
+      if (r.width < 8) return;
+      W = r.width; H = r.height;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = Math.round(W * dpr);
+      cv.height = Math.round(H * dpr);
+      redraw();
+    }
+    box._resize = resize;
+    new ResizeObserver(resize).observe(cwrap);
+    window.addEventListener('resize', resize);
+
+    const pos = (e) => {
+      const r = cv.getBoundingClientRect();
+      return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height];
+    };
+    cv.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      cv.setPointerCapture(e.pointerId);
+      const p = pos(e);
+      if (tool === 'erase') { eraseAt(p); return; }
+      cur = { color, w, pts: [p] };
+      strokes.push(cur);
+      redraw();
+    });
+    cv.addEventListener('pointermove', (e) => {
+      if (!cur && tool !== 'erase') return;
+      const p = pos(e);
+      if (tool === 'erase') { eraseAt(p); return; }
+      cur.pts.push(p);
+      redraw();
+    });
+    const stop = () => { cur = null; };
+    cv.addEventListener('pointerup', stop);
+    cv.addEventListener('pointercancel', stop);
+    cv.addEventListener('pointerleave', stop);
+
+    function eraseAt(p) {
+      const px = p[0] * W, py = p[1] * H, R = 14;
+      const before = strokes.length;
+      strokes = strokes.filter((s) => !s.pts.some((q) =>
+        Math.hypot(q[0] * W - px, q[1] * H - py) < R + s.w));
+      if (strokes.length !== before) redraw();
+    }
+
+    const mk = (label, fn, isOn) => {
+      const b = el('button', 'tbtn' + (isOn ? ' on' : ''), label);
+      b.type = 'button';
+      b.addEventListener('click', () => { fn(b); });
+      return b;
+    };
+    const bPen = mk('笔', () => { tool = 'pen'; setOn([bPen, bEr]); }, true);
+    const bEr = mk('橡皮', () => { tool = 'erase'; setOn([bPen, bEr]); }, false);
+    function setOn(list) { [bPen, bEr].forEach((b) => b.classList.toggle('on', list.includes(b))); }
+
+    const bThin = mk('细', () => { w = 1.4; setW(); });
+    const bMid = mk('中', () => { w = 2.4; setW(); }, true);
+    const bBold = mk('粗', () => { w = 4.2; setW(); });
+    function setW() { [bThin, bMid, bBold].forEach((b) => b.classList.toggle('on', b === (w === 1.4 ? bThin : w === 2.4 ? bMid : bBold))); }
+
+    const bRed = mk('红笔', () => { color = '#b03a2e'; setC(); });
+    const bInk = mk('墨', () => { color = document.documentElement.getAttribute('data-x') || (matchMedia('(prefers-color-scheme: dark)').matches ? '#e8eae7' : '#1d2321'); setC(); }, true);
+    function setC() { [bRed, bInk].forEach((b) => b.classList.toggle('on', b === (color === '#b03a2e' ? bRed : bInk))); }
+
+    const bUndo = mk('撤销', () => { strokes.pop(); redraw(); });
+    const bClr = mk('清空', () => { strokes = []; redraw(); });
+
+    [bPen, bEr, bThin, bMid, bBold, bRed, bInk, bUndo, bClr].forEach((b) => tools.appendChild(b));
+    box.appendChild(tools);
+    box.appendChild(cwrap);
+    box.appendChild(tip);
+    return box;
+  }
+
+  /* ---------- 代码题 ---------- */
+  function renderCode(items) {
+    items.forEach((it, idx) => {
+      const card = el('article', 'q');
+      card.dataset.kind = 'code';
+      card.dataset.ch = it.ch || '';
+      card.dataset.id = it.id;
+      const h = head('令 ' + (idx + 1), it.q, '命令');
+      card.appendChild(h.head);
+
+      const KEY = 'osbank_code_' + it.id;
+      let ta = null;
+      if (it.code) {
+        const pre = el('pre', 'code', it.code);
+        h.body.appendChild(pre);
+      }
+      h.body.appendChild(el('div', 'edlabel', '✎ 在这里写命令（草稿自动保存）'));
+      ta = document.createElement('textarea');
+      ta.className = 'codeedit';
+      ta.spellcheck = false;
+      ta.placeholder = '# 按题意写出命令，可分行\n';
+      try { ta.value = localStorage.getItem(KEY) || ''; } catch (e) {}
+      ta.addEventListener('input', () => { try { localStorage.setItem(KEY, ta.value); } catch (e) {} });
+      ta.addEventListener('keydown', (e) => {
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          const s = ta.selectionStart, t = ta.selectionEnd;
+          ta.value = ta.value.slice(0, s) + '    ' + ta.value.slice(t);
+          ta.selectionStart = ta.selectionEnd = s + 4;
+        }
+      });
+      h.body.appendChild(ta);
+      if (it.hints && it.hints.length) {
+        const ul = el('ul', null, it.hints.map((s) => '<li>' + rich(s) + '</li>').join(''));
+        ul.style.cssText = 'margin:10px 0 0;padding-left:18px;font-size:14px';
+        h.body.appendChild(ul);
+      }
+
+      const acts = el('div', 'acts');
+      const b = el('button', 'btn primary', '▸ 看参考命令');
+      const bClr = el('button', 'btn', '清空草稿');
+      bClr.addEventListener('click', () => {
+        ta.value = '';
+        try { localStorage.removeItem(KEY); } catch (e) {}
+        ta.focus();
+      });
+      acts.appendChild(b); acts.appendChild(bClr);
+      h.body.appendChild(acts);
+
+      const ex = exBox('<h4>参考命令</h4>' +
+        (it.ans ? '<pre class="code">' + it.ans + '</pre>' : '') +
+        (it.note ? it.note.split('\n').map((p) => '<p>' + rich(p) + '</p>').join('') : '') +
+        (it.out ? '<p><b>输出：</b><code>' + esc(it.out) + '</code></p>' : ''));
+      const kp = kpBlock(it);
+      if (kp) ex.appendChild(kp);
+      h.body.appendChild(ex);
+      b.addEventListener('click', () => {
+        ex.hidden = !ex.hidden;
+        b.textContent = ex.hidden ? '▸ 看参考命令' : '▾ 收起参考命令';
+      });
+
+
+      document.getElementById('bank-sec-code').appendChild(card);
+    });
+  }
+
+  /* ---------- 骨架 ---------- */
+  function buildSections() {
+    const bank = document.getElementById('bank');
+    const groups = [
+      { key: 'choice', id: 'bank-sec-choice', title: '一、选择题', hint: '第 5/6/7 章 · 点击选项立即判定' },
+      { key: 'fill', id: 'bank-sec-fill', title: '二、填空题', hint: '含实验 10/12 命令 · 横线处直接输入' },
+      { key: 'calc', id: 'bank-sec-calc', title: '三、计算题', hint: '公式 + 步骤 + 计算器 + 画板' },
+      { key: 'code', id: 'bank-sec-code', title: '四、命令题', hint: '实验 10/12 · 写出命令，参考命令可展开' }
+    ];
+    groups.forEach((g) => {
+      if (!B[g.key] || !B[g.key].length) return;
+      const sec = el('section', 'sec');
+      sec.id = g.id + '-wrap';
+      sec.dataset.kind = g.key;
+      const sh = el('div', 'sechead');
+      sh.appendChild(el('h2', null, g.title));
+      sh.appendChild(el('span', 'cnt', B[g.key].length + ' 题'));
+      sh.appendChild(el('span', 'hint', g.hint));
+      sec.appendChild(sh);
+      const list = el('div');
+      list.id = g.id;
+      sec.appendChild(list);
+      bank.appendChild(sec);
+    });
+  }
+
+  function updateScore() {
+    const s = document.getElementById('score');
+    s.innerHTML = '已作答 <b>' + state.answered + '</b> ／ 正确 <b>' + state.right +
+      '</b> ／ 错题 <b class="w">' + state.wrong + '</b>';
+  }
+
+  function applyFilter() {
+    document.querySelectorAll('.sec').forEach((sec) => {
+      let visible = 0;
+      sec.querySelectorAll('.q').forEach((card) => {
+        const okKind = fstate.kind === 'all' || card.dataset.kind === fstate.kind;
+        const okCh = fstate.ch === 'all' || card.dataset.ch === fstate.ch;
+        const r = rec[card.dataset.id];
+        const okWrong = !fstate.wrong || (r && r.ok === false);
+        const show = okKind && okCh && okWrong;
+        card.style.display = show ? '' : 'none';
+        if (show) visible++;
+      });
+      sec.style.display = visible ? '' : 'none';
+    });
+  }
+
+  function chips(host, map, key) {
+    map.forEach(([k, label], i) => {
+      const b = el('button', 'fbtn' + (i === 0 ? ' on' : ''), label);
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        host.querySelectorAll('.fbtn').forEach((x) => x.classList.remove('on'));
+        b.classList.add('on');
+        fstate[key] = k;
+        applyFilter();
+      });
+      host.appendChild(b);
+    });
+  }
+
+  function buildFilters() {
+    chips(document.getElementById('filters'),
+      [['all', '全部'], ['choice', '选择题'], ['fill', '填空题'], ['calc', '计算题'], ['code', '命令题']], 'kind');
+    chips(document.getElementById('chfilters'),
+      [['all', '全部章节'], ['ch5', '第 5 章 存储管理'], ['ch6', '第 6 章 虚拟存储'], ['ch7', '第 7 章 设备管理'], ['exp10', '实验 10 文件与目录'], ['exp12', '实验 12 用户与权限']], 'ch');
+  }
+
+  /* ---------- 记录工具条 ---------- */
+  function clearRecords(scope) {
+    Object.keys(rec).forEach((id) => {
+      const it = ITEMS[id];
+      if (!it || scope === 'all' || it.ch === scope) delete rec[id];
+    });
+    Object.keys(ITEMS).forEach((id) => {
+      if (scope === 'all' || ITEMS[id].ch === scope) {
+        try { localStorage.removeItem('osbank_code_' + id); } catch (e) {}
+      }
+    });
+    saveRec();
+    fstate.wrong = false;
+    document.querySelectorAll('#recfilters .fbtn').forEach((b) => b.classList.remove('on'));
+    renderAll();
+  }
+
+  function buildRecTools() {
+    const host = document.getElementById('recfilters');
+    const bWrong = el('button', 'fbtn', '错题重做');
+    bWrong.type = 'button';
+    bWrong.title = '只显示已做错的题';
+    bWrong.addEventListener('click', () => {
+      fstate.wrong = !fstate.wrong;
+      bWrong.classList.toggle('on', fstate.wrong);
+      renderAll();
+    });
+
+    const bCh = el('button', 'fbtn', '清除本章记录');
+    bCh.type = 'button';
+    bCh.addEventListener('click', () => {
+      const on = document.querySelector('#chfilters .fbtn.on');
+      const label = fstate.ch === 'all' ? '全部章节' : (on ? on.textContent : fstate.ch);
+      if (!confirm('确定清除「' + label + '」的做题记录？')) return;
+      clearRecords(fstate.ch);
+    });
+
+    const bAll = el('button', 'fbtn danger', '清除全部记录');
+    bAll.type = 'button';
+    bAll.addEventListener('click', () => {
+      if (!confirm('确定清除全部做题记录与命令题草稿？此操作不可恢复。')) return;
+      clearRecords('all');
+    });
+
+    [bWrong, bCh, bAll].forEach((b) => host.appendChild(b));
+  }
+
+  /* ---------- 重新渲染（清除记录后恢复未答状态） ---------- */
+  function renderAll() {
+    document.getElementById('bank').innerHTML = '';
+    buildSections();
+    renderChoice(B.choice);
+    renderFill(B.fill);
+    renderCalc(B.calc);
+    renderCode(B.code);
+    syncScore();
+    applyFilter();
+  }
+
+  function buildMeta() {
+    const m = B.meta, c = m.counts || {};
+    const host = document.getElementById('metaChips');
+    [[m.ch, m.name], ['出处', m.source],
+     ['选择题', (c.choice || 0) + ' 题'], ['填空题', (c.fill || 0) + ' 题'],
+     ['计算题', (c.calc || 0) + ' 题'], ['命令题', (c.code || 0) + ' 题']]
+      .forEach(([k, v]) => host.appendChild(el('span', 'chip', k + ' · ' + v)));
+  }
+
+  buildMeta();
+  buildSections();
+  buildFilters();
+  buildRecTools();
+  renderChoice(B.choice);
+  renderFill(B.fill);
+  renderCalc(B.calc);
+  renderCode(B.code);
+  syncScore();
+  applyFilter();
+})();
+</script>
+</body>
+</html>

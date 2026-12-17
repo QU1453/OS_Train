@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f2ee">
+<title>sum_range 在做什么 · 实验 3 多线程</title>
+<style>
+  :root{
+    --paper:#f4f2ee;
+    --card:#ffffff;
+    --ink:#17171b;
+    --muted:#66666e;
+    --line:rgba(23,23,27,.12);
+    --brand:#4b3fe3;
+    --brand-soft:#eeecff;
+    --brand-line:rgba(75,63,227,.35);
+    --bad:#b5392b;
+    --bad-soft:#fdf1ef;
+    --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    --r:12px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#121214;
+      --card:#1b1b1f;
+      --ink:#e9e9ec;
+      --muted:#a0a0a8;
+      --line:rgba(255,255,255,.13);
+      --brand:#8f87ff;
+      --brand-soft:#211d3d;
+      --brand-line:rgba(143,135,255,.4);
+      --bad:#ff8b7d;
+      --bad-soft:#2a1a18;
+    }
+    body{ -webkit-font-smoothing:antialiased; }
+  }
+  *{ box-sizing:border-box; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font:400 16px/1.72 var(--sans);
+    letter-spacing:.01em;
+  }
+  .wrap{
+    max-width:980px;
+    margin:0 auto;
+    padding:clamp(20px,4.5vw,56px) clamp(16px,4vw,32px) 64px;
+  }
+  code{
+    font-family:var(--mono);
+    font-size:.9em;
+    background:var(--brand-soft);
+    color:var(--brand);
+    padding:.12em .38em;
+    border-radius:5px;
+    white-space:nowrap;
+  }
+
+  /* ---------- 头部 ---------- */
+  .eyebrow{
+    margin:0 0 10px;
+    font-size:13px;
+    letter-spacing:.08em;
+    color:var(--muted);
+  }
+  h1{
+    margin:0 0 14px;
+    font-size:clamp(23px,5.2vw,34px);
+    line-height:1.3;
+    font-weight:650;
+    letter-spacing:-.01em;
+  }
+  h1 em{ font-style:normal; color:var(--brand); }
+  .lead{
+    margin:0;
+    max-width:62ch;
+    color:var(--muted);
+    font-size:clamp(15px,2.4vw,17px);
+  }
+
+  /* ---------- 章节 ---------- */
+  .sec{ margin-top:clamp(34px,6vw,56px); }
+  .sec > h2{
+    display:flex;
+    align-items:baseline;
+    gap:10px;
+    margin:0 0 18px;
+    font-size:clamp(17px,3vw,20px);
+    font-weight:600;
+    letter-spacing:-.01em;
+  }
+  .sec > h2 .num{
+    font-family:var(--mono);
+    font-size:12px;
+    font-weight:600;
+    color:var(--brand);
+    background:var(--brand-soft);
+    padding:2px 7px;
+    border-radius:6px;
+    transform:translateY(-2px);
+  }
+  .note{ color:var(--muted); font-size:15px; margin:0 0 16px; max-width:64ch; }
+
+  /* ---------- 线程卡片 ---------- */
+  .threads{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:10px;
+  }
+  @media (min-width:700px){
+    .threads{ grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+  }
+  .tcard{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--r);
+    padding:14px 16px;
+  }
+  .tid{
+    font-size:13px;
+    font-weight:600;
+    color:var(--brand);
+    letter-spacing:.04em;
+  }
+  .trange{
+    font-family:var(--mono);
+    font-size:13px;
+    margin:6px 0 2px;
+    word-break:break-word;
+  }
+  .tcap{ font-size:12px; color:var(--muted); }
+
+  .bus{
+    height:26px;
+    position:relative;
+  }
+  .bus::before{
+    content:"";
+    position:absolute;
+    left:50%; top:0;
+    width:1px; height:100%;
+    background:var(--line);
+  }
+  .bus::after{
+    content:"";
+    position:absolute;
+    left:50%; bottom:0;
+    width:7px; height:7px;
+    margin-left:-3px;
+    border-right:1px solid var(--muted);
+    border-bottom:1px solid var(--muted);
+    transform:rotate(45deg) translate(-1px,-1px);
+  }
+
+  .merge{
+    background:var(--brand-soft);
+    border:1px solid var(--brand-line);
+    border-radius:var(--r);
+    padding:16px;
+    text-align:center;
+  }
+  .merge .mline{
+    font-family:var(--mono);
+    font-size:clamp(12.5px,2.6vw,14px);
+    color:var(--ink);
+    word-break:break-word;
+  }
+  .merge .tag{
+    display:inline-block;
+    font-family:var(--sans);
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.06em;
+    color:#fff;
+    background:var(--brand);
+    padding:1px 7px;
+    border-radius:99px;
+    margin-right:6px;
+    vertical-align:1px;
+  }
+  .merge .mcap{
+    margin-top:6px;
+    font-size:12.5px;
+    color:var(--brand);
+  }
+
+  .result{
+    margin:14px auto 0;
+    max-width:420px;
+    border:1px dashed var(--line);
+    border-radius:var(--r);
+    padding:12px 14px;
+    text-align:center;
+  }
+  .result .rlabel{ display:block; font-size:11.5px; letter-spacing:.1em; color:var(--muted); }
+  .result .rvalue{
+    display:block;
+    margin-top:2px;
+    font-family:var(--mono);
+    font-size:clamp(14px,3vw,17px);
+    font-weight:600;
+    letter-spacing:.02em;
+  }
+
+  /* ---------- 代码 ---------- */
+  .codecard{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--r);
+    overflow:hidden;
+  }
+  .codecard .bar{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:9px 14px;
+    border-bottom:1px solid var(--line);
+    font-size:12px;
+    color:var(--muted);
+    font-family:var(--mono);
+  }
+  .codecard .bar i{
+    width:9px; height:9px; border-radius:50%;
+    background:var(--line);
+    display:inline-block;
+  }
+  pre{
+    margin:0;
+    padding:16px;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+    font-family:var(--mono);
+    font-size:13px;
+    line-height:1.85;
+    tab-size:4;
+  }
+  pre .c{ color:var(--muted); }
+  pre .k{ color:var(--brand); }
+  pre .hl{ background:var(--brand-soft); border-radius:4px; padding:0 3px; }
+  pre .warn{ background:var(--bad-soft); border-radius:4px; padding:0 3px; }
+
+  .steps{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:10px;
+    margin-top:16px;
+  }
+  @media (min-width:700px){
+    .steps{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+  }
+  .step{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--r);
+    padding:13px 15px;
+  }
+  .step b{
+    display:block;
+    font-size:12.5px;
+    color:var(--brand);
+    margin-bottom:5px;
+  }
+  .step p{ margin:0; font-size:14px; line-height:1.65; }
+
+  /* ---------- 锁的两个写法 ---------- */
+  .twocol{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:12px;
+  }
+  @media (min-width:760px){
+    .twocol{ grid-template-columns:1fr 1fr; }
+  }
+  .cmp{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--r);
+    padding:16px;
+  }
+  .cmp.bad{ border-color:color-mix(in srgb, var(--bad) 35%, transparent); }
+  .cmp.good{ border-color:var(--brand-line); }
+  .cmp .chip{
+    display:inline-block;
+    font-size:11.5px;
+    font-weight:600;
+    letter-spacing:.05em;
+    padding:2px 8px;
+    border-radius:99px;
+    margin-bottom:10px;
+  }
+  .cmp.bad .chip{ color:var(--bad); background:var(--bad-soft); }
+  .cmp.good .chip{ color:#fff; background:var(--brand); }
+  .cmp p{ margin:10px 0 0; font-size:14px; color:var(--muted); }
+  .cmp pre{ padding:0; font-size:12.5px; line-height:1.8; }
+
+  /* ---------- 结果校验表 ---------- */
+  .checklist{ border-top:1px solid var(--line); }
+  .crow{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:2px;
+    padding:12px 2px;
+    border-bottom:1px solid var(--line);
+  }
+  @media (min-width:700px){
+    .crow{ grid-template-columns:300px 1fr; gap:18px; align-items:baseline; }
+  }
+  .cq{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--ink);
+  }
+  .ca{ font-size:14px; color:var(--muted); }
+
+  /* ---------- 结论 ---------- */
+  .concl{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-left:3px solid var(--brand);
+    border-radius:var(--r);
+    padding:18px 20px;
+  }
+  .concl p{ margin:0 0 10px; font-size:15px; }
+  .concl p:last-child{ margin-bottom:0; }
+
+  footer{
+    margin-top:40px;
+    padding-top:16px;
+    border-top:1px solid var(--line);
+    color:var(--muted);
+    font-size:12.5px;
+    font-family:var(--mono);
+    word-break:break-all;
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header>
+    <p class="eyebrow">操作系统 · 第 2 章 进程与线程 · 实验 3</p>
+    <h1><em>sum_range()</em>:把 10 亿个数切成四份</h1>
+    <p class="lead">
+      它是一个普通的普通函数,却是 <code>threading.Thread(target=sum_range)</code> 里的 target ——
+      分蛋糕的是 <code>create_threads</code>,吃自己那块的是它。
+    </p>
+  </header>
+
+  <section class="sec">
+    <h2><span class="num">01</span>分工:一段区间,一个线程</h2>
+    <p class="note">四段首尾相接、互不重叠,合起来正好是 1 到 10 亿。这是并行求和能成立的前提 —— 每个数只被加一次。</p>
+
+    <div class="threads">
+      <article class="tcard">
+        <div class="tid">线程 0</div>
+        <div class="trange">1 ~ 250,000,000</div>
+        <div class="tcap">2.5 亿 次加法</div>
+      </article>
+      <article class="tcard">
+        <div class="tid">线程 1</div>
+        <div class="trange">250,000,001 ~ 500,000,000</div>
+        <div class="tcap">2.5 亿 次加法</div>
+      </article>
+      <article class="tcard">
+        <div class="tid">线程 2</div>
+        <div class="trange">500,000,001 ~ 750,000,000</div>
+        <div class="tcap">2.5 亿 次加法</div>
+      </article>
+      <article class="tcard">
+        <div class="tid">线程 3</div>
+        <div class="trange">750,000,001 ~ 1,000,000,000</div>
+        <div class="tcap">2.5 亿 次加法</div>
+      </article>
+    </div>
+
+    <div class="bus" aria-hidden="true"></div>
+
+    <div class="merge">
+      <div class="mline"><span class="tag">加锁</span>total_sum += partial_sum</div>
+      <div class="mcap">循环里全程不加锁,整段只加锁 4 次</div>
+    </div>
+
+    <div class="result">
+      <span class="rlabel">最终结果</span>
+      <span class="rvalue">500,000,000,500,000,000</span>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2><span class="num">02</span>函数体的三段式</h2>
+
+    <div class="codecard">
+      <div class="bar"><i></i><i></i><i></i><span>03-多线程程序.py</span></div>
+<pre><code><span class="k">def</span> sum_range(task_id, start, end):
+    <span class="k">global</span> total_sum          <span class="c"># 声明要用外面那个全局变量</span>
+    partial_sum = 0           <span class="c"># 局部变量,每个线程一份</span>
+    <span class="k">print</span>(f<span class="hl">"线程{task_id}: 起始 {start},结束 {end}"</span>)
+
+    <span class="k">for</span> i <span class="k">in</span> <span class="hl">range(start, end + 1)</span>:
+        partial_sum += i      <span class="c"># 只改自己的局部变量 → 无需加锁</span>
+
+    <span class="k">with</span> lock:
+        total_sum += partial_sum   <span class="c"># 唯一碰共享变量的地方</span></code></pre>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <b>① 认领</b>
+        <p><code>task_id</code> 只是编号,用来打印;<code>start</code>/<code>end</code> 是闭区间,<code>end + 1</code> 是因为 <code>range</code> 左闭右开。</p>
+      </div>
+      <div class="step">
+        <b>② 局部累加</b>
+        <p>2.5 亿次加法全落在 <code>partial_sum</code> 上。它是局部变量,线程各有一份,谁被切走都不影响别人,所以整段不用锁。</p>
+      </div>
+      <div class="step">
+        <b>③ 一次性汇总</b>
+        <p>只把「一个数」交给共享的 <code>total_sum</code>,并加锁保护这一步。读 → 加 → 写三步不能被时间片切开。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2><span class="num">03</span>锁的位置决定了快慢</h2>
+    <p class="note">两者结果一样,代价差 2.5 亿倍。锁的粒度从「每一次加法」放大到「每个线程一次」,这是这段示例真正的教学点。</p>
+
+    <div class="twocol">
+      <div class="cmp bad">
+        <span class="chip">反例 · 每加一次锁一次</span>
+<pre><code><span class="k">for</span> i <span class="k">in</span> range(start, end + 1):
+    <span class="k">with</span> lock:
+        total_sum += i</code></pre>
+        <p>10 亿次加锁解锁,4 个线程退化成排队串行,单核时间还要乘上锁的系统调用开销 —— 比单线程慢得多。</p>
+      </div>
+      <div class="cmp good">
+        <span class="chip">正解 · 先局部后汇总</span>
+<pre><code><span class="k">for</span> i <span class="k">in</span> range(start, end + 1):
+    partial_sum += i
+<span class="k">with</span> lock:
+    total_sum += partial_sum</code></pre>
+        <p>共享区只剩一句,锁从 10 亿次降到 4 次。这段耗时的绝大部分发生在无锁的私有变量上。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h2><span class="num">04</span>这个结果有什么意义</h2>
+    <p class="note">
+      答案本身没有业务含义 —— 它是<strong>故意无意义</strong>的纯计算负载。选 1+2+…+10⁹ 是为了造一把量尺:计算量恒定、结果唯一、还能手算校验。
+    </p>
+
+    <div class="checklist">
+      <div class="crow">
+        <div class="cq">= 500000000500000000</div>
+        <div class="ca">四段划分正确、没有漏数重数、加锁合并也没丢更新。</div>
+      </div>
+      <div class="crow">
+        <div class="cq">&lt; 理论值,且每次不同</div>
+        <div class="ca">丢了更新:<code>total_sum += partial_sum</code> 少了锁,线程互相覆盖了对方的写入。</div>
+      </div>
+      <div class="crow">
+        <div class="cq">固定少某一段的量</div>
+        <div class="ca">区间算错 —— <code>end + 1</code> 漏掉尾数,或 <code>i * range_per_thread + 1</code> 首尾重叠。</div>
+      </div>
+      <div class="crow">
+        <div class="cq">打印出来是 0 或只含部分</div>
+        <div class="ca">没 <code>join()</code> 就打印了,线程还没跑完,主线程先读了 <code>total_sum</code>。</div>
+      </div>
+    </div>
+
+    <p class="note" style="margin-top:16px">
+      所以这个数字是校验器,不是答案。真正的答案在它旁边那行「运算总时间」:线程从 1 加到 16,耗时并不会降到 1/16 ——
+      纯计算任务同一时刻只能有一个线程持有 GIL,多出来的线程只是在抢锁排队,还额外付了创建与切换的开销。
+    </p>
+  </section>
+
+  <section class="sec">
+    <h2><span class="num">05</span>一句话收束</h2>
+    <div class="concl">
+      <p><strong>sum_range 是「一段活」的封装:</strong>给定编号和区间,在一段自己独占的整数上求和,最后把这一个局部结果交出去。</p>
+      <p><strong>它的结果是「确定性」:</strong>5×10<sup>17</sup> 有闭式解 n(n+1)/2,跑对了只有一个值,跑错了必然不同 —— 并发程序最难得的就是这个。</p>
+      <p><strong>它测的是 GIL:</strong>CPU 密集型任务用多线程几乎不提速,I/O 密集型才会;想吃满多核,换 <code>multiprocessing</code>。</p>
+    </div>
+  </section>
+
+  <footer>
+    实验 3_进程和线程 / 03-多线程程序.py · 总量 10⁹,线程 4,每线程 2.5×10⁸
+  </footer>
+
+</main>
+</body>
+</html>
